@@ -1,6 +1,6 @@
 /* Thema 6: Dreiecke konstruieren mit SWS und WSW */
 var sA=[205,500],sB=[421,500],sC=[297.6,389.7];
-var sN=[["1. Gegeben aufschreiben, dazu","eine Planfigur skizzieren."],["2. Zeichne die Seite c = 6 cm.","Beschrifte A und B."],["3. Geodreieck an A: trage 50°","ab, zeichne den Strahl."],["4. Miss auf dem Strahl","b = 4 cm ab. Das ist C."],["5. Verbinde B mit C.","Fertig!"]];
+var sN=[["1. Gegeben aufschreiben, dazu","eine Planfigur skizzieren."],["2. Zeichne die Seite c = 6 cm.","Beschrifte A und B."],["3. Geodreieck an A: trage 50°","ab, zeichne den Schenkel."],["4. Miss auf dem Schenkel","b = 4 cm ab. Das ist C."],["5. Verbinde B mit C.","Fertig!"]];
 var sS=[
 async function(){await gegeben('gegeben: c = 6 cm, α = 50°, b = 4 cm');await planfigur(['b','c'],['alpha']);await note(0)},
 async function(){await eckenAB(sA,sB);await write(270,548,'c = 6 cm',{size:32,c:RED,bold:true});await note(1)},
@@ -9,7 +9,7 @@ async function(){await cross(sC[0],sC[1],GR);await write(sC[0]-10,sC[1]-18,'C',{
 async function(){await line2(sB,sC,BLUE);await write(384,436,'a',{size:32});await note(4);await wait(300);await merke('Merke: SWS – zwei Seiten und','der Winkel dazwischen.')}
 ];
 var wA=[205,500],wB=[421,500],wC=[332.9,347.5];
-var wN=[["1. Gegeben aufschreiben, dazu","eine Planfigur skizzieren."],["2. Zeichne die Seite c = 6 cm.","Beschrifte A und B."],["3. Geodreieck an A: trage 50°","ab, zeichne den Strahl."],["4. Geodreieck an B: trage 60°","ab, zeichne den Strahl."],["5. Die Strahlen treffen sich","in C. Fertig!"]];
+var wN=[["1. Gegeben aufschreiben, dazu","eine Planfigur skizzieren."],["2. Zeichne die Seite c = 6 cm.","Beschrifte A und B."],["3. Geodreieck an A: trage 50°","ab, zeichne den Schenkel."],["4. Geodreieck an B: trage 60°","ab, zeichne den Schenkel."],["5. Die Schenkel treffen sich","in C. Fertig!"]];
 var wS=[
 async function(){await gegeben('gegeben: c = 6 cm, α = 50°, β = 60°');await planfigur(['c'],['alpha','beta']);await note(0)},
 async function(){await eckenAB(wA,wB);await write(270,548,'c = 6 cm',{size:32,c:RED,bold:true});await note(1)},
