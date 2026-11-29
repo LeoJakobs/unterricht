@@ -41,6 +41,8 @@ css.textContent=[
 '#pz-thead{position:absolute;left:16px;top:14px;display:flex;gap:8px;align-items:center;z-index:2;font:600 17px/1 system-ui,sans-serif;color:#16192B}',
 '#pz-thead button{min-width:44px;height:44px;border-radius:12px;border:2px solid #D5DAEC;background:#fff;font:600 17px/1 system-ui,sans-serif;color:#16192B;padding:0 12px;cursor:pointer}',
 '#pz-thead button:disabled{opacity:.4}',
+'#pz-tbg button[aria-pressed=true]{background:#16192B!important;color:#fff!important}',
+'#pz-thead{flex-wrap:wrap;right:16px}',
 '#pz-thead .pz-pg{background:rgba(255,255,255,.9);padding:12px;border-radius:12px;border:2px solid #D5DAEC}',
 '#pz-bar{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:10px;font-family:system-ui,sans-serif}',
 '#pz-fab{width:58px;height:58px;border-radius:50%;border:0;background:#6D3FE8;color:#fff;box-shadow:0 8px 22px -8px rgba(20,30,90,.6);cursor:pointer;display:grid;place-items:center;padding:0}',
@@ -238,23 +240,29 @@ if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(siz
 
 /* Tafel: leere Karo-Seiten */
 var tafel=document.createElement('div');tafel.id='pz-tafel';tafel.hidden=true;
-tafel.innerHTML='<div id="pz-thead"><button type="button" id="pz-tclose" title="Tafel schließen (Esc)">✕ Schließen</button><button type="button" id="pz-tprev" title="Vorige Seite">‹</button><span class="pz-pg" id="pz-tpg">Seite 1 / 1</span><button type="button" id="pz-tnext" title="Nächste Seite">›</button><button type="button" id="pz-tnew" title="Neue leere Seite">+ Neue Seite</button><button type="button" id="pz-tzoom" title="Zoom zurücksetzen (zwei Finger zum Zoomen, ein Finger zum Verschieben)">100 %</button><button type="button" id="pz-tsave" title="Diese Seite als Bild speichern">Als Bild speichern</button><span id="pz-tmsg" style="font-size:14px;color:#5B6178"></span></div>';
+tafel.innerHTML='<div id="pz-thead"><button type="button" id="pz-tclose" title="Tafel schließen (Esc)">✕ Schließen</button><button type="button" id="pz-tprev" title="Vorige Seite">‹</button><span class="pz-pg" id="pz-tpg">Seite 1 / 1</span><button type="button" id="pz-tnext" title="Nächste Seite">›</button><button type="button" id="pz-tnew" title="Neue leere Seite">+ Neue Seite</button><span id="pz-tbg" role="group" aria-label="Papier" style="display:inline-flex;gap:0;border:2px solid #D5DAEC;border-radius:12px;overflow:hidden;background:#fff"><button type="button" data-bg="k" title="Kariert" style="border:0;border-radius:0">▦ Kariert</button><button type="button" data-bg="l" title="Liniert" style="border:0;border-radius:0;border-left:2px solid #D5DAEC">☰ Liniert</button><button type="button" data-bg="n" title="Leer" style="border:0;border-radius:0;border-left:2px solid #D5DAEC">▢ Leer</button></span><button type="button" id="pz-tzoom" title="Zoom zurücksetzen (zwei Finger zum Zoomen, ein Finger zum Verschieben)">100 %</button><button type="button" id="pz-tsave" title="Diese Seite als Bild speichern">Als Bild speichern</button><span id="pz-tmsg" style="font-size:14px;color:#5B6178"></span></div>';
 var tsv=mk('svg',{});tafel.appendChild(tsv);document.body.appendChild(tafel);
 var tw=mk('g',{},tsv),tv={z:1,x:0,y:0};
 var tbox=function(){return {left:tv.x,top:tv.y,width:0}};
 function tview(){tw.setAttribute('transform','translate('+tv.x+' '+tv.y+') scale('+tv.z+')');
- tafel.style.backgroundSize=(28*tv.z)+'px '+(28*tv.z)+'px';tafel.style.backgroundPosition=tv.x+'px '+tv.y+'px';
+ var bg=(pages[pi]&&pages[pi].bg)||'k',z=tv.z;
+ if(bg==='l'){tafel.style.backgroundImage='linear-gradient(#b9cde3 1px,transparent 1px)';tafel.style.backgroundSize='100% '+(36*z)+'px'}
+ else if(bg==='n'){tafel.style.backgroundImage='none'}
+ else{tafel.style.backgroundImage='';tafel.style.backgroundSize=(28*z)+'px '+(28*z)+'px'}
+ tafel.style.backgroundPosition=tv.x+'px '+tv.y+'px';
+ document.querySelectorAll('#pz-tbg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.bg===bg)});
  var zb=document.getElementById('pz-tzoom');if(zb)zb.textContent=Math.round(tv.z*100)+' %';if(sel)selBox()}
 function tzoom(nz,cx,cy){nz=Math.max(0.3,Math.min(5,nz));tv.x=cx-(cx-tv.x)/tv.z*nz;tv.y=cy-(cy-tv.y)/tv.z*nz;tv.z=nz;tview()}
-var tdata=load('tafel')||[[]],pages=tdata.map(function(d){return new Surface('tafel',tw,tbox,'z',d)}),pi=0;
-function saveTafel(){var any=pages.some(function(p){return p.strokes.length});store('tafel',any?pages.map(function(p){return p.dump()}):null)}
+var tdata=load('tafel')||[[]],tbgs=load('tafelbg')||[],pages=tdata.map(function(d,i){var p=new Surface('tafel',tw,tbox,'z',d);p.bg=tbgs[i]||'k';return p}),pi=0;
+function saveTafel(){var any=pages.some(function(p){return p.strokes.length});store('tafel',any?pages.map(function(p){return p.dump()}):null);store('tafelbg',any?pages.map(function(p){return p.bg||'k'}):null)}
 function showPage(){pages.forEach(function(p,i){p.show(i===pi)});
  document.getElementById('pz-tpg').textContent='Seite '+(pi+1)+' / '+pages.length;
- document.getElementById('pz-tprev').disabled=pi===0;document.getElementById('pz-tnext').disabled=pi===pages.length-1}
+ document.getElementById('pz-tprev').disabled=pi===0;document.getElementById('pz-tnext').disabled=pi===pages.length-1;tview()}
 document.getElementById('pz-tclose').onclick=function(){setTafel(false)};
 document.getElementById('pz-tprev').onclick=function(){clearSel();if(pi>0){pi--;showPage()}};
 document.getElementById('pz-tnext').onclick=function(){clearSel();if(pi<pages.length-1){pi++;showPage()}};
-document.getElementById('pz-tnew').onclick=function(){clearSel();pages.push(new Surface('tafel',tw,tbox,'z'));pi=pages.length-1;showPage()};
+document.getElementById('pz-tnew').onclick=function(){clearSel();var np=new Surface('tafel',tw,tbox,'z');np.bg=(pages[pi]&&pages[pi].bg)||'k';pages.push(np);pi=pages.length-1;showPage()};
+document.getElementById('pz-tbg').addEventListener('click',function(e){var b=e.target.closest('[data-bg]');if(!b)return;pages[pi].bg=b.dataset.bg;markDirty(pages[pi]);tview()});
 document.getElementById('pz-tzoom').onclick=function(){tv={z:1,x:0,y:0};tview()};
 document.getElementById('pz-tsave').onclick=function(){exportPage()};
 showPage();tview();
@@ -270,7 +278,7 @@ function exportPage(){var pg=pages[pi],m=document.getElementById('pz-tmsg');func
  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pg.strokes.forEach(function(s){s.pts.forEach(function(q){x0=Math.min(x0,q[0]-s.w);y0=Math.min(y0,q[1]-s.w);x1=Math.max(x1,q[0]+s.w);y1=Math.max(y1,q[1]+s.w)})});
  x0=Math.floor((x0-40)/28)*28;y0=Math.floor((y0-40)/28)*28;x1=Math.ceil((x1+40)/28)*28;y1=Math.ceil((y1+40)/28)*28;
  var W=x1-x0,H=y1-y0,S=Math.min(2,4000/Math.max(W,H));
- var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.round(W*S)+'" height="'+Math.round(H*S)+'" viewBox="'+x0+' '+y0+' '+W+' '+H+'"><defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c9dcec" stroke-width="1"/></pattern></defs><rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="#fff"/><rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="url(#g)"/>'+
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.round(W*S)+'" height="'+Math.round(H*S)+'" viewBox="'+x0+' '+y0+' '+W+' '+H+'"><defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c9dcec" stroke-width="1"/></pattern><pattern id="l" width="'+W+'" height="36" patternUnits="userSpaceOnUse"><path d="M0 0H'+W+'" fill="none" stroke="#b9cde3" stroke-width="1"/></pattern></defs><rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="#fff"/>'+(pg.bg==='n'?'':'<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="url(#'+(pg.bg==='l'?'l':'g')+')"/>')+
   pg.strokes.map(function(s){if(s.e){var c=s.el.cloneNode(true);c.removeAttribute('style');c.setAttribute('font-family',s.el.style.fontFamily||'sans-serif');if(s.el.style.fontWeight)c.setAttribute('font-weight',s.el.style.fontWeight);if(s.b===1)c.setAttribute('paint-order','stroke');return new XMLSerializer().serializeToString(c).replace(/ xmlns="[^"]*"/,'')}return '<path d="'+pathD(s.pts,s.l)+'" fill="none" stroke="'+s.c+'" stroke-width="'+s.w+'" stroke-linecap="round" stroke-linejoin="round"'+(s.m?' stroke-opacity="0.45"':'')+'/>'}).join('')+'</svg>';
  var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=Math.round(W*S);c.height=Math.round(H*S);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   c.toBlob(function(b){var d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');saveBlob(b,'Tafel_'+ds+'_Seite'+(pi+1)+'.png',msg)},'image/png')};
