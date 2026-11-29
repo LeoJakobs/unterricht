@@ -16,7 +16,7 @@ await write(x0,y+130,'0',{size:18,anchor:'middle'});await write(x0+10*s,y+130,'1
 var bx=x0+15.8*s/2;await ell(bx,y+70,15.8*s/2,14,'#3b3b3e');await fillEl('circle',{cx:x0+12,cy:y+66,r:2.5,fill:'#3b3b3e'});
 await stroke(linePts(x0+4,y+60,x0-4,y+38),{w:1.6,j:0.3,ms:150});await stroke(linePts(x0+10,y+58,x0+14,y+36),{w:1.6,j:0.3,ms:150});
 await stroke(linePts(x0,y+88,x0,y+94),{c:GR,w:2,j:0,ms:80});await stroke(linePts(x0+15.8*s,y+86,x0+15.8*s,y+94),{c:GR,w:2,j:0,ms:80});
-await write(x+IW/2,y+28,'1,58 mm',{size:28,anchor:'middle',bold:true});await cap(1,'Wasserfloh');await note(2)},
+await write(x+IW/2,y+28,'1,58 mm',{size:28,anchor:'middle',bold:true});await stroke(arcPts(x+120,y+52,9,0,360),{c:BLUE,w:2,j:0.1,ms:200});await stroke(linePts(x+126,y+59,x+133,y+67),{c:BLUE,w:3,j:0.1,ms:100});await cap(1,'Wasserfloh');await write(x+IW/2,y+206,'(vergrößert)',{size:21,c:'#555555',anchor:'middle'});await note(2)},
 async function(){var x=ix(2),y=IY,cx=x+67,cy=y+92;await stroke(rectPts(cx-8,y+18,16,12),{w:2,j:0.1,ms:200});await stroke(arcPts(cx,cy,56,0,360),{w:2.6,j:0.4,ms:700});
 await stroke(rectPts(cx-44,cy-20,88,40),{w:2,j:0.2,ms:400});await write(cx,cy+11,'12,35',{size:30,anchor:'middle',bold:true});await write(cx,cy+42,'s',{size:22,anchor:'middle'});await cap(2,'Stoppuhr');await note(3)},
 async function(){var x=ix(3),y=IY,tx=x+35;await fillEl('rect',{x:tx-5,y:y+60,width:10,height:85,fill:'#e57373'});await fillEl('circle',{cx:tx,cy:y+150,r:13,fill:'#e57373'});
