@@ -40,7 +40,7 @@ await merke('Merke: M ist von A, B und C','gleich weit entfernt.')}
 ];
 
 SCN={
-ms:{pre:'s',label:'Teil 1 · Mittelsenkrechte',notes:msNotes,ys:ysOf(msNotes),steps:msSteps,red:true,nextLabel:'Weiter: Umkreis',after:'uk',aria:'Animierte Konstruktion der Mittelsenkrechten einer Strecke AB mit Zirkel und Geodreieck'},
-uk:{pre:'u',label:'Teil 2 · Umkreis',notes:ukNotes,ys:ysOf(ukNotes),steps:ukSteps,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Konstruktion des Umkreises eines Dreiecks ABC mit Zirkel und Geodreieck'}
+ms:{pre:'s',title:'Die Mittelsenkrechte konstruieren',label:'Teil 1 · Mittelsenkrechte',notes:msNotes,ys:ysOf(msNotes),steps:msSteps,red:true,nextLabel:'Weiter: Umkreis',after:'uk',aria:'Animierte Konstruktion der Mittelsenkrechten einer Strecke AB mit Zirkel und Geodreieck'},
+uk:{pre:'u',title:'Den Umkreis konstruieren',label:'Teil 2 · Umkreis',notes:ukNotes,ys:ysOf(ukNotes),steps:ukSteps,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Konstruktion des Umkreises eines Dreiecks ABC mit Zirkel und Geodreieck'}
 };
 var SCN_ORDER=['ms','uk'];

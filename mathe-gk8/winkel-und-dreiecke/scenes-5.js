@@ -18,7 +18,7 @@ async function(){await write(20,555,'1 cm + 3 cm = 4 cm',{size:34,c:BLUE,bold:tr
 async function(){await write(300,515,'a=5, b=4, c=6:',{size:30});await write(300,555,'5 + 4 = 9 > 6  ✓',{size:34,c:'#2e7d32',bold:true});await note(4);await wait(300);await merke('Merke: Zwei Seiten zusammen müssen','länger sein als die dritte.')}
 ];
 SCN={
-sss:{pre:'p',label:'Teil 1 · Dreieck mit SSS',notes:pN,ys:ysOf(pN),steps:pS,red:false,nextLabel:'Weiter: Geht das Dreieck?',after:'du',aria:'Animierte Konstruktion eines Dreiecks aus drei Seiten mit Zirkel und Geodreieck'},
-du:{pre:'q',label:'Teil 2 · Geht das Dreieck?',notes:qN,ys:ysOf(qN),steps:qS,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Erklärung der Dreiecksungleichung'}
+sss:{pre:'p',title:'Ein Dreieck konstruieren mit SSS',label:'Teil 1 · Dreieck mit SSS',notes:pN,ys:ysOf(pN),steps:pS,red:false,nextLabel:'Weiter: Geht das Dreieck?',after:'du',aria:'Animierte Konstruktion eines Dreiecks aus drei Seiten mit Zirkel und Geodreieck'},
+du:{pre:'q',title:'Geht das Dreieck? Die Dreiecksungleichung',label:'Teil 2 · Geht das Dreieck?',notes:qN,ys:ysOf(qN),steps:qS,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Erklärung der Dreiecksungleichung'}
 };
 var SCN_ORDER=['sss','du'];

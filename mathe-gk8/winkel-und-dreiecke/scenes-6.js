@@ -18,7 +18,7 @@ async function(){await geoAn(wB,125,'l',60);await strahl(wB,-120,215,BLUE);await
 async function(){await cross(wC[0],wC[1],GR);await write(wC[0]-8,wC[1]-20,'C',{size:36});await note(4);await wait(300);await merke('Merke: WSW – eine Seite und die','zwei Winkel daran.')}
 ];
 SCN={
-sws:{pre:'h',label:'Teil 1 · SWS',notes:sN,ys:ysOf(sN),steps:sS,red:false,nextLabel:'Weiter: WSW',after:'wsw',aria:'Animierte Konstruktion eines Dreiecks aus zwei Seiten und dem eingeschlossenen Winkel'},
-wsw:{pre:'k',label:'Teil 2 · WSW',notes:wN,ys:ysOf(wN),steps:wS,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Konstruktion eines Dreiecks aus einer Seite und zwei Winkeln'}
+sws:{pre:'h',title:'Ein Dreieck konstruieren mit SWS',label:'Teil 1 · SWS',notes:sN,ys:ysOf(sN),steps:sS,red:false,nextLabel:'Weiter: WSW',after:'wsw',aria:'Animierte Konstruktion eines Dreiecks aus zwei Seiten und dem eingeschlossenen Winkel'},
+wsw:{pre:'k',title:'Ein Dreieck konstruieren mit WSW',label:'Teil 2 · WSW',notes:wN,ys:ysOf(wN),steps:wS,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Konstruktion eines Dreiecks aus einer Seite und zwei Winkeln'}
 };
 var SCN_ORDER=['sws','wsw'];

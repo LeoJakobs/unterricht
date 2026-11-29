@@ -18,7 +18,7 @@ async function(){await cross(xB2[0],xB2[1],GRN);await write(343,548,"B'",{size:3
 async function(){await write(372,380,'gleiche Winkel,',{size:32,c:GR,bold:true});await write(372,418,'verschieden groß!',{size:32,c:GR,bold:true});await note(4);await wait(300);await merke('Merke: Winkel allein reichen','nicht – es braucht eine Seite.')}
 ];
 SCN={
-ssw:{pre:'e',label:'Teil 1 · SsW',notes:eN,ys:ysOf(eN),steps:eS,red:false,nextLabel:'Weiter: WWW',after:'www',aria:'Animierte Konstruktion eines Dreiecks aus zwei Seiten und dem Winkel gegenüber der längeren Seite'},
-www:{pre:'x',label:'Teil 2 · WWW',notes:xN,ys:ysOf(xN),steps:xS,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Erklärung: drei Winkel bestimmen kein Dreieck eindeutig'}
+ssw:{pre:'e',title:'Ein Dreieck konstruieren mit SsW',label:'Teil 1 · SsW',notes:eN,ys:ysOf(eN),steps:eS,red:false,nextLabel:'Weiter: WWW',after:'www',aria:'Animierte Konstruktion eines Dreiecks aus zwei Seiten und dem Winkel gegenüber der längeren Seite'},
+www:{pre:'x',title:'Drei Winkel – reicht das? (WWW)',label:'Teil 2 · WWW',notes:xN,ys:ysOf(xN),steps:xS,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Erklärung: drei Winkel bestimmen kein Dreieck eindeutig'}
 };
 var SCN_ORDER=['ssw','www'];

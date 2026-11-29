@@ -27,6 +27,7 @@
 <main>
 <section class="sec" id="anim" style="margin-top:0">
 <div class="seg" id="scnbtns" role="group" aria-label="Teil der Erklärung"></div>
+<h2 class="animtitle" id="animtitle"></h2>
 <div class="paper">
 <svg id="sv" viewBox="0 0 1000 640" role="img" aria-label="Animierte Konstruktion mit Zirkel und Geodreieck">
 <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#c9dcec" stroke-width="1"/></pattern></defs>
@@ -54,7 +55,7 @@
 </div>
 <div class="pdfrow">
 <button type="button" class="pdf" id="pdfsave" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>PDF speichern</button>
-<a class="pdf alt" id="pdflink" href="pdf/4-mittelsenkrechte-und-umkreis.pdf" target="_blank" rel="noopener" hidden>PDF in neuem Tab öffnen</a>
+<a class="pdf alt" id="pdflink" href="pdf/4_Arbeitsplan_Mittelsenkrechte_und_Umkreis.pdf" target="_blank" rel="noopener" hidden>PDF in neuem Tab öffnen</a>
 <span class="hint" id="pdfmsg" role="status" style="margin:0"></span>
 </div>
 <div class="sheets" id="sheets">
@@ -355,6 +356,7 @@
 <script>
 (function(){
 var HASF=true,N=4,weg='orange',SLUG='4-mittelsenkrechte-und-umkreis',FNAME='Mittelsenkrechte_und_Umkreis';
+function PF(){return N+'_Arbeitsplan_'+FNAME+(weg==='orange'?'':'_Foerderweg')+'.pdf'}
 function fit(){document.querySelectorAll('[data-sheet]').forEach(function(w){if(w.hidden||w.offsetParent===null)return;var s=w.querySelector('.sheet'),k=w.clientWidth/794;if(!k)return;s.style.transform='scale('+k+')';w.style.height=(1123*k)+'px'})}
 window.addEventListener('resize',fit);
 if(window.ResizeObserver)new ResizeObserver(fit).observe(document.querySelector('.sheets'));
@@ -369,7 +371,7 @@ var seg=document.getElementById('weg');seg.hidden=false;
 seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;weg=b.dataset.w;
 seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
 document.getElementById('w-orange').hidden=weg!=='orange';document.getElementById('w-foerder').hidden=weg!=='foerder';
-document.getElementById('pdflink').href='pdf/'+SLUG+(weg==='orange'?'':'-foerderweg')+'.pdf';
+document.getElementById('pdflink').href='pdf/'+PF();
 document.getElementById('p2title').textContent='Seite 2 · Arbeitsplan ('+(weg==='orange'?'Orange Weg':'Förderweg')+')';
 fit()})}
 /* PDF: wenn das Speichern im Viewer erlaubt ist, als Button; sonst nur der Link */
@@ -377,8 +379,8 @@ var sv=document.getElementById('pdfsave'),lk=document.getElementById('pdflink'),
 lk.hidden=false;
 (async function(){try{var d=window.claude&&await claude.use('downloads');if(!d)return;sv.hidden=false;lk.hidden=true;
 sv.addEventListener('click',async function(){msg.textContent='';
-try{var r=await fetch('pdf/'+SLUG+(weg==='orange'?'':'-foerderweg')+'.pdf');if(!r.ok)throw 0;var bl=await r.blob();
-await d.save({filename:'Arbeitsplan_'+FNAME+(weg==='orange'?'':'_Foerderweg')+'.pdf',data:bl});msg.textContent='Gespeichert. Jetzt ausdrucken.'}
+try{var r=await fetch('pdf/'+PF());if(!r.ok)throw 0;var bl=await r.blob();
+await d.save({filename:PF(),data:bl});msg.textContent='Gespeichert. Jetzt ausdrucken.'}
 catch(e){msg.textContent=(e&&e.code==='declined')?'Abgebrochen.':'Das Speichern hat nicht geklappt. Bitte frag deine Lehrkraft nach dem Blatt.'}})}catch(e){}})();
 })();
 </script>

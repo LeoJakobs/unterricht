@@ -31,8 +31,8 @@ async function(){await fade(PRO,0);PRO.remove();HL.forEach(function(e){e.remove(
 async function(){await arcAt(S,50,-50,0);await greekAt(S,80,-25,'50°',GR,32);await note(4);await wait(300);await merke('Merke: Nimm die Skala, die beim','Schenkel mit 0 beginnt.')}
 ];
 SCN={
-wa:{pre:'a',label:'Teil 1 · Winkelarten',notes:aN,ys:ysOf(aN),steps:aS,red:false,nextLabel:'Weiter: Winkel messen',after:'me',aria:'Animierte Erklärung: spitze, rechte, stumpfe und gestreckte Winkel'},
-me:{pre:'m',label:'Teil 2 · Winkel messen',notes:mN,ys:ysOf(mN),steps:mS,red:false,nextLabel:'Weiter: Winkel zeichnen',after:'ze',aria:'Animierte Erklärung: einen Winkel mit dem Geodreieck messen'},
-ze:{pre:'z',label:'Teil 3 · Winkel zeichnen',notes:zN,ys:ysOf(zN),steps:zS,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Erklärung: einen Winkel von 50 Grad mit dem Geodreieck zeichnen'}
+wa:{pre:'a',title:'Winkelarten erkennen',label:'Teil 1 · Winkelarten',notes:aN,ys:ysOf(aN),steps:aS,red:false,nextLabel:'Weiter: Winkel messen',after:'me',aria:'Animierte Erklärung: spitze, rechte, stumpfe und gestreckte Winkel'},
+me:{pre:'m',title:'Winkel messen mit dem Geodreieck',label:'Teil 2 · Winkel messen',notes:mN,ys:ysOf(mN),steps:mS,red:false,nextLabel:'Weiter: Winkel zeichnen',after:'ze',aria:'Animierte Erklärung: einen Winkel mit dem Geodreieck messen'},
+ze:{pre:'z',title:'Winkel zeichnen mit dem Geodreieck',label:'Teil 3 · Winkel zeichnen',notes:zN,ys:ysOf(zN),steps:zS,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Erklärung: einen Winkel von 50 Grad mit dem Geodreieck zeichnen'}
 };
 var SCN_ORDER=['wa','me','ze'];

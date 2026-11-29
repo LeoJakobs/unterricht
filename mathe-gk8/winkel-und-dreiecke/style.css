@@ -91,3 +91,5 @@ main{padding-bottom:56px}
 .card.soon-card .big{background:var(--mut)}
 .hero{padding-block:22px 50px}
 svg{overflow:visible}
+
+.animtitle{font:600 clamp(19px,2.6vw,24px)/1.25 var(--display);color:var(--ink);margin:14px 0 10px;text-wrap:balance}

@@ -23,7 +23,7 @@ async function(){await valAt(P1,104,-30,'60°',-4);await valAt(P2,108,-30,'60°'
 async function(){await note(5);await write(60,605,'γ₁ = Scheitelwinkel von α₁',{size:34});await wait(300);await merke('Merke: Bei Parallelen sind Stufen-','und Wechselwinkel gleich groß.')}
 ];
 SCN={
-kr:{pre:'g',label:'Teil 1 · Scheitel- und Nebenwinkel',notes:gN,ys:ysOf(gN),steps:gS,red:false,nextLabel:'Weiter: Parallele Geraden',after:'pa',aria:'Animierte Erklärung: Scheitelwinkel und Nebenwinkel an zwei sich kreuzenden Geraden'},
-pa:{pre:'w',label:'Teil 2 · Stufen- und Wechselwinkel',notes:wN,ys:ysOf(wN),steps:wS,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Erklärung: Stufenwinkel und Wechselwinkel an parallelen Geraden'}
+kr:{pre:'g',title:'Scheitelwinkel und Nebenwinkel',label:'Teil 1 · Scheitel- und Nebenwinkel',notes:gN,ys:ysOf(gN),steps:gS,red:false,nextLabel:'Weiter: Parallele Geraden',after:'pa',aria:'Animierte Erklärung: Scheitelwinkel und Nebenwinkel an zwei sich kreuzenden Geraden'},
+pa:{pre:'w',title:'Stufenwinkel und Wechselwinkel',label:'Teil 2 · Stufen- und Wechselwinkel',notes:wN,ys:ysOf(wN),steps:wS,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Erklärung: Stufenwinkel und Wechselwinkel an parallelen Geraden'}
 };
 var SCN_ORDER=['kr','pa'];

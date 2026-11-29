@@ -6,7 +6,7 @@ function upd(){var n=steps().length,done=step>=n;$('prog').textContent=done?'Fer
 var want=false;
 function skipNow(){skip=true;if(cur)cur.pause();if(audioRes)audioRes()}
 function reset(){if(cur){cur.pause();cur=null}run++;busy=false;skip=false;want=false;seed=7;step=0;for(var k in G)G[k].innerHTML='';base();upd()}
-function pick(k){sc=k;$('sv').setAttribute('aria-label',SCN[k].aria);document.querySelectorAll('#scnbtns button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});reset()}
+function pick(k){sc=k;var ht=$('animtitle');if(ht)ht.textContent=SCN[k].title||SCN[k].label;$('sv').setAttribute('aria-label',SCN[k].aria);document.querySelectorAll('#scnbtns button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});reset()}
 async function next(){if(busy){want=true;skipNow();return}busy=true;await FONTS;want=false;if(step>=steps().length){busy=false;if(SCN[sc].after)pick(SCN[sc].after);else reset();return}upd();var my=run;try{var s=say(step);await steps()[step]();await s;if(run!==my)throw 0;step++}catch(e){}if(run===my){busy=false;skip=false;upd();if(want){want=false;if(step<steps().length)next()}}}
 async function playAll(){busy=true;await FONTS;reset();busy=true;upd();var my=run;try{while(step<steps().length){var s=say(step);await steps()[step]();await s;if(run!==my)throw 0;step++;skip=false;upd();if(step<steps().length)await wait(650)}}catch(e){}if(run===my){busy=false;upd()}}
 

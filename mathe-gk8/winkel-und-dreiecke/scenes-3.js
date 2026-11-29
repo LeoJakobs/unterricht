@@ -36,7 +36,7 @@ await merke('Merke: Im Viereck sind alle','Winkel zusammen 360°.')}
 ];
 
 SCN={
-dr:{pre:'d',label:'Teil 1 · Dreieck',notes:dNotes,ys:ysOf(dNotes),steps:dSteps,red:false,nextLabel:'Weiter: Viereck',after:'vi',aria:'Animierte Erklärung: Die Winkelsumme im Dreieck ist 180 Grad'},
-vi:{pre:'v',label:'Teil 2 · Viereck',notes:vNotes,ys:ysOf(vNotes),steps:vSteps,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Erklärung: Die Winkelsumme im Viereck ist 360 Grad'}
+dr:{pre:'d',title:'Winkelsumme im Dreieck',label:'Teil 1 · Dreieck',notes:dNotes,ys:ysOf(dNotes),steps:dSteps,red:false,nextLabel:'Weiter: Viereck',after:'vi',aria:'Animierte Erklärung: Die Winkelsumme im Dreieck ist 180 Grad'},
+vi:{pre:'v',title:'Winkelsumme im Viereck',label:'Teil 2 · Viereck',notes:vNotes,ys:ysOf(vNotes),steps:vSteps,red:false,nextLabel:'Von vorn',after:null,aria:'Animierte Erklärung: Die Winkelsumme im Viereck ist 360 Grad'}
 };
 var SCN_ORDER=['dr','vi'];
