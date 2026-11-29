@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>7 Dreiecke konstruieren mit SsW und WWW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="theme-color" content="#2447D6">
+<meta name="apple-mobile-web-app-title" content="Dreiecke">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="wrap"><div>
+<a class="back" href="index.html">← Alle Themen</a>
+<div class="eyebrow"><span class="numchip">7</span><span>Winkel und Dreiecke · Mathe 8</span></div>
+<h1>Dreiecke konstruieren mit SsW und WWW</h1><p>Zwei Seiten und ein Winkel, oder drei Winkel · Buch S. 84–87</p></div>
+<svg viewBox="0 0 180 160" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="80" r="64" stroke-width="3" opacity=".9"/><polygon points="40,118 150,104 84,24" stroke-width="3.5"/><line x1="62" y1="2" x2="116" y2="158" stroke-width="2.5" stroke-dasharray="2 8" opacity=".75"/><line x1="8" y1="48" x2="168" y2="118" stroke-width="2.5" stroke-dasharray="2 8" opacity=".75"/><circle cx="90" cy="80" r="5" fill="#fff" stroke="none"/></svg>
+</div></header>
+<div class="wrap">
+<nav class="jump" aria-label="Ansicht"><a href="#erklaerung" id="tab-e">Erklärung</a><a href="#arbeitsplan" id="tab-a">Arbeitsplan</a></nav>
+<main>
+<section class="sec" id="anim" style="margin-top:0">
+<div class="seg" id="scnbtns" role="group" aria-label="Teil der Erklärung"></div>
+<div class="paper">
+<svg id="sv" viewBox="0 0 1000 640" role="img" aria-label="Animierte Konstruktion mit Zirkel und Geodreieck">
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#c9dcec" stroke-width="1"/></pattern></defs>
+<rect width="1000" height="640" fill="url(#g)"/>
+<line x1="620" y1="0" x2="620" y2="640" stroke="#e4a2a2" stroke-width="1.5"/>
+<g id="tools"></g><g id="ink"></g><g id="txt"></g><g id="over"></g>
+</svg>
+</div>
+<div class="bar">
+<button class="pri" id="play">Alles abspielen</button>
+<button id="next">Nächster Schritt</button>
+<button id="reset">Neu starten</button>
+<button id="voice" aria-pressed="true">Vorlesen: an</button>
+<select id="spd" aria-label="Tempo"><option value="2.6">Langsam</option><option value="1.8" selected>Normal</option><option value="1">Schnell</option></select>
+<span class="prog" id="prog" aria-live="polite"></span>
+</div>
+<p class="hint">Mit Leertaste, Pfeil nach rechts oder einem Presenter geht es Schritt für Schritt weiter.</p>
+
+</section>
+
+<section class="sec" id="plan" style="margin-top:0" hidden>
+<div class="seg" id="weg" role="group" aria-label="Weg wählen" hidden>
+<button type="button" data-w="orange" aria-pressed="true">Orange Weg</button>
+<button type="button" data-w="foerder" aria-pressed="false">Förderweg</button>
+</div>
+<div class="pdfrow">
+<button type="button" class="pdf" id="pdfsave" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>PDF speichern</button>
+<a class="pdf alt" id="pdflink" href="pdf/7-dreiecke-konstruieren-ssw-www.pdf" target="_blank" rel="noopener" hidden>PDF in neuem Tab öffnen</a>
+<span class="hint" id="pdfmsg" role="status" style="margin:0"></span>
+</div>
+<div class="sheets" id="sheets">
+<div class="sh"><h3>Seite 1 · Erklärungen</h3><div class="sheetwrap" data-sheet><style>#t7main p{margin: 0;}
+#t7main .word b{display: block;}
+#t7main .pn{display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; font-size: 12px; line-height: 1.3;}
+#t7main .pn .no{width: 20px; height: 20px; border-radius: 50%; background: #333333; color: #ffffff; font-weight: 700; font-size: 11.5px; display: flex; align-items: center; justify-content: center;}
+#t7main .pn .pic{background: #FAFAF8; border: 1px solid #DADAD4; border-radius: 6px;}</style><div id="t7main" class="sheet" style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a"><div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 48px 36px 48px; display: flex; flex-direction: column; gap: 20px; background: #ffffff; font-size: 14px; line-height: 1.5;">
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <div style="align-self: flex-start; background: #2E7D4F; color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; padding: 5px 16px 5px 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);">ERKLÄRUNGEN</div>
+    <h1 style="margin: 0; font-size: 23px; font-weight: 700;">Dreiecke konstruieren mit SsW und WWW – so geht's!</h1>
+    <div style="font-size: 12px; color: #555555;">Mathe · Jahrgang 8 · Grundkurs · Buch S. 84–87</div>
+  </div>
+  <div style="background: #F1F7F2; border: 1px solid #B9D8C2; border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px;">
+    <div style="font-size: 12px; font-weight: 700; color: #2E7D4F; letter-spacing: 0.4px;">WICHTIGE WÖRTER</div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 6px; font-size: 12.5px; line-height: 1.35;"><div class="word"><b>SsW:</b>Seite – Seite – Winkel: der Winkel liegt gegenüber der <b style="display:inline">längeren</b> Seite</div><div class="word"><b>WWW:</b>Winkel – Winkel – Winkel: nur die drei Winkel sind bekannt</div><div class="word"><b>eindeutig:</b>es gibt genau ein Dreieck</div><div class="word"><b>Winkelsumme:</b>die drei Winkel im Dreieck sind zusammen 180°</div></div>
+  </div>
+  <div style="position: relative; border: 2px solid #2F6DB5; border-radius: 8px; padding: 14px 16px 14px 22px; display: flex; flex-direction: column; gap: 10px;">
+    <div style="position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 4px; background: #2F6DB5; color: #ffffff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center;">1</div>
+    <div style="font-size: 12.5px; font-weight: 700; color: #2F6DB5; letter-spacing: 0.4px;">SsW: ZWEI SEITEN UND EIN WINKEL – DER WINKEL LIEGT GEGENÜBER DER LÄNGEREN SEITE</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;"><div class="pn"><div class="no">1</div><div class="pic"><svg width="150" height="96" viewBox="0 0 150 96" role="img" aria-hidden="true"><line x1="34.0" y1="80.0" x2="78.0" y2="80.0" stroke="#2F6DB5" stroke-width="2" stroke-linecap="round"/><circle cx="34.0" cy="80.0" r="2.2" fill="#1a1a1a"/><circle cx="78.0" cy="80.0" r="2.2" fill="#1a1a1a"/><text x="27.0" y="92.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">A</text><text x="85.0" y="92.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">C</text><text x="56.0" y="92.0" font-size="10" fill="#1a1a1a" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">b = 4 cm</text></svg></div><div>Zeichne <b>b = 4 cm</b>. Beschrifte A und C.</div></div><div class="pn"><div class="no">2</div><div class="pic"><svg width="150" height="96" viewBox="0 0 150 96" role="img" aria-hidden="true"><line x1="34.0" y1="80.0" x2="78.0" y2="80.0" stroke="#2F6DB5" stroke-width="2" stroke-linecap="round"/><circle cx="34.0" cy="80.0" r="2.2" fill="#1a1a1a"/><circle cx="78.0" cy="80.0" r="2.2" fill="#1a1a1a"/><text x="27.0" y="92.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">A</text><text x="85.0" y="92.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">C</text><line x1="34.0" y1="80.0" x2="58.8" y2="11.8" stroke="#2F6DB5" stroke-width="2" stroke-linecap="round"/><polyline points="50.5,80.0 50.5,79.2 50.4,78.3 50.3,77.5 50.2,76.7 50.0,75.8 49.7,75.0 49.5,74.2 49.2,73.5 48.8,72.7 48.4,72.0 48.0,71.2 47.5,70.5 47.0,69.9 46.5,69.2 45.9,68.6 45.3,68.0 44.7,67.4 44.0,66.9 43.4,66.4 42.7,66.0 41.9,65.5 41.2,65.1 40.4,64.8 39.6,64.5" fill="none" stroke="#C62828" stroke-width="1.6"/><text x="55.6" y="68.9" font-size="11" fill="#C62828" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">α</text></svg></div><div>Trage bei <b>A</b> den Winkel <b>α = 70°</b> ab. Zeichne den Strahl.</div></div><div class="pn"><div class="no">3</div><div class="pic"><svg width="150" height="96" viewBox="0 0 150 96" role="img" aria-hidden="true"><line x1="34.0" y1="80.0" x2="78.0" y2="80.0" stroke="#2F6DB5" stroke-width="2" stroke-linecap="round"/><circle cx="34.0" cy="80.0" r="2.2" fill="#1a1a1a"/><circle cx="78.0" cy="80.0" r="2.2" fill="#1a1a1a"/><text x="27.0" y="92.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">A</text><text x="85.0" y="92.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">C</text><line x1="34.0" y1="80.0" x2="58.8" y2="11.8" stroke="#2F6DB5" stroke-width="2" stroke-linecap="round"/><polyline points="50.5,80.0 50.5,79.2 50.4,78.3 50.3,77.5 50.2,76.7 50.0,75.8 49.7,75.0 49.5,74.2 49.2,73.5 48.8,72.7 48.4,72.0 48.0,71.2 47.5,70.5 47.0,69.9 46.5,69.2 45.9,68.6 45.3,68.0 44.7,67.4 44.0,66.9 43.4,66.4 42.7,66.0 41.9,65.5 41.2,65.1 40.4,64.8 39.6,64.5" fill="none" stroke="#C62828" stroke-width="1.6"/><polyline points="67.7,14.8 66.7,15.0 65.8,15.1 64.8,15.3 63.9,15.5 63.0,15.7 62.0,16.0 61.1,16.2 60.2,16.5 59.3,16.7 58.3,17.0 57.4,17.3 56.5,17.6 55.6,17.9 54.7,18.2 53.8,18.6 52.9,19.0 52.0,19.3 51.2,19.7 50.3,20.1 49.4,20.5 48.6,20.9 47.7,21.4 46.8,21.8 46.0,22.3" fill="none" stroke="#C62828" stroke-width="1.5"/><circle cx="56.7" cy="17.5" r="2.2" fill="#1a1a1a"/><text x="48.7" y="17.5" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">B</text><text x="73.3" y="58.6" font-size="10" fill="#C62828" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">a = 6</text></svg></div><div>Zirkel auf <b>a = 6 cm</b>. Bogen um <b>C</b>. Schnittpunkt = <b>B</b>.</div></div><div class="pn"><div class="no">4</div><div class="pic"><svg width="150" height="96" viewBox="0 0 150 96" role="img" aria-hidden="true"><line x1="34.0" y1="80.0" x2="78.0" y2="80.0" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/><line x1="34.0" y1="80.0" x2="56.7" y2="17.5" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/><line x1="56.7" y1="17.5" x2="78.0" y2="80.0" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/><circle cx="34.0" cy="80.0" r="2.2" fill="#1a1a1a"/><circle cx="56.7" cy="17.5" r="2.2" fill="#1a1a1a"/><circle cx="78.0" cy="80.0" r="2.2" fill="#1a1a1a"/><text x="27.0" y="92.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">A</text><text x="85.0" y="92.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">C</text><text x="48.7" y="17.5" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">B</text><polyline points="50.5,80.0 50.5,79.2 50.4,78.3 50.3,77.5 50.2,76.7 50.0,75.8 49.7,75.0 49.5,74.2 49.2,73.5 48.8,72.7 48.4,72.0 48.0,71.2 47.5,70.5 47.0,69.9 46.5,69.2 45.9,68.6 45.3,68.0 44.7,67.4 44.0,66.9 43.4,66.4 42.7,66.0 41.9,65.5 41.2,65.1 40.4,64.8 39.6,64.5" fill="none" stroke="#C62828" stroke-width="1.6"/></svg></div><div>Verbinde <b>B</b> mit <b>C</b>.</div></div></div><div style="display: flex; gap: 16px; align-items: center;"><div style="flex: none;"><svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-hidden="true"><line x1="20" y1="70" x2="112" y2="70" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/><line x1="20" y1="70" x2="52" y2="16" stroke="#C62828" stroke-width="2.4" stroke-linecap="round"/><line x1="112" y1="70" x2="52" y2="16" stroke="#C62828" stroke-width="2.4" stroke-linecap="round"/><text x="66" y="83" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">c</text><text x="28" y="40" font-size="11" fill="#C62828" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">b</text><text x="88" y="38" font-size="11" fill="#C62828" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">a</text><text x="14" y="80" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">A</text><text x="118" y="80" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">B</text><text x="52" y="11" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">C</text><polyline points="28.2,56.2 29.0,56.8 29.9,57.4 30.7,58.1 31.4,58.8 32.1,59.5 32.8,60.4 33.4,61.2 33.9,62.1 34.4,63.0 34.8,63.9 35.2,64.9 35.5,65.9 35.7,66.9 35.9,67.9 36.0,69.0 36.0,70.0" fill="none" stroke="#C62828" stroke-width="1.8"/><text x="42" y="66" font-size="11" fill="#C62828" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">α</text></svg></div><div style="flex: 1; font-size: 13px; line-height: 1.5;"><b>Vor dem Zeichnen:</b><br>① Schreibe auf, was <b>gegeben</b> ist: a = 6 cm, b = 4 cm, α = 70°.<br>② Prüfe: α liegt gegenüber von <b>a</b>, und a ist die <b>längere</b> Seite.<br>③ Skizziere die Planfigur und konstruiere (Schritte 1–4).</div></div>
+  </div>
+  <div style="position: relative; border: 2px solid #C99A06; border-radius: 8px; padding: 14px 16px 14px 22px; display: flex; flex-direction: column; gap: 10px;">
+    <div style="position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 4px; background: #C99A06; color: #ffffff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center;">2</div>
+    <div style="font-size: 12.5px; font-weight: 700; color: #9A7500; letter-spacing: 0.4px;">WWW: DREI WINKEL – GENÜGT DAS?</div>
+<div style="display: flex; gap: 18px; align-items: center;"><div style="flex: none;"><svg width="170" height="104" viewBox="0 0 170 104" role="img" aria-hidden="true"><line x1="18.0" y1="92.0" x2="120.0" y2="92.0" stroke="#2F6DB5" stroke-width="2.2" stroke-linecap="round"/><line x1="18.0" y1="92.0" x2="78.4" y2="20.0" stroke="#2F6DB5" stroke-width="2.2" stroke-linecap="round"/><line x1="120.0" y1="92.0" x2="78.4" y2="20.0" stroke="#2F6DB5" stroke-width="2.2" stroke-linecap="round"/><line x1="18.0" y1="92.0" x2="86.0" y2="92.0" stroke="#2E7D32" stroke-width="2.2" stroke-linecap="round"/><line x1="86.0" y1="92.0" x2="58.3" y2="44.0" stroke="#2E7D32" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.0" cy="92.0" r="2.2" fill="#1a1a1a"/><text x="11.0" y="104.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">A</text><circle cx="120.0" cy="92.0" r="2.2" fill="#1a1a1a"/><text x="127.0" y="104.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">B</text><circle cx="78.4" cy="20.0" r="2.2" fill="#1a1a1a"/><text x="78.4" y="14.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">C</text><circle cx="86.0" cy="92.0" r="2.2" fill="#1a1a1a"/><text x="84.0" y="104.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">B'</text><circle cx="58.3" cy="44.0" r="2.2" fill="#1a1a1a"/><text x="49.3" y="42.0" font-size="11" fill="#1a1a1a" text-anchor="middle" font-style="italic" font-family="Arial,Helvetica,sans-serif">C'</text><polyline points="43.5,92.0 43.5,91.1 43.4,90.1 43.3,89.2 43.2,88.3 43.1,87.4 42.9,86.5 42.7,85.6 42.4,84.7 42.1,83.8 41.8,82.9 41.5,82.1 41.1,81.2 40.7,80.4 40.3,79.6 39.8,78.8 39.3,78.0 38.8,77.2 38.2,76.5 37.7,75.8 37.0,75.0 36.4,74.4 35.8,73.7 35.1,73.1 34.4,72.5" fill="none" stroke="#C62828" stroke-width="1.6"/><polyline points="107.2,69.9 106.3,70.5 105.4,71.1 104.5,71.8 103.6,72.5 102.8,73.2 102.0,74.0 101.2,74.8 100.5,75.6 99.8,76.5 99.1,77.4 98.5,78.3 97.9,79.2 97.4,80.2 96.9,81.2 96.4,82.2 96.0,83.3 95.7,84.3 95.4,85.4 95.1,86.5 94.9,87.6 94.7,88.7 94.6,89.8 94.5,90.9 94.5,92.0" fill="none" stroke="#C62828" stroke-width="1.6"/><polyline points="73.2,69.9 72.3,70.5 71.4,71.1 70.5,71.8 69.6,72.5 68.8,73.2 68.0,74.0 67.2,74.8 66.5,75.6 65.8,76.5 65.1,77.4 64.5,78.3 63.9,79.2 63.4,80.2 62.9,81.2 62.4,82.2 62.0,83.3 61.7,84.3 61.4,85.4 61.1,86.5 60.9,87.6 60.7,88.7 60.6,89.8 60.5,90.9 60.5,92.0" fill="none" stroke="#C62828" stroke-width="1.6"/></svg></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px;"><p>Sind nur die <b>Winkel</b> bekannt, gibt es <b>viele</b> Dreiecke: gleiche Winkel, aber verschieden groß. Du brauchst mindestens <b>eine Seite</b>.</p><div style="background: #FBF4DD; border-radius: 5px; padding: 7px 12px; text-align: center; font-size: 15px;"><b>α + β + γ = 180°</b> und trotzdem nicht eindeutig</div></div></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;"><div style="background: #F7F7F5; border-radius: 6px; padding: 9px 14px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.45;"><div style="font-size: 12px; font-weight: 700; color: #555555;">BEISPIEL 1: α = 50°, β = 60°, γ = 70°</div><div style="font-size: 15px;">50° + 60° + 70° = 180°</div><div style="color:#2E7D32; font-weight:700;">✓ Dreieck möglich – aber unendlich viele.</div></div><div style="background: #F7F7F5; border-radius: 6px; padding: 9px 14px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.45;"><div style="font-size: 12px; font-weight: 700; color: #555555;">BEISPIEL 2: α = 80°, β = 60°, γ = 50°</div><div style="font-size: 15px;">80° + 60° + 50° = 190°</div><div style="color:#C62828; font-weight:700;">✗ Das Dreieck gibt es nicht.</div></div></div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;"><div style="border: 1.5px solid #2F6DB5; border-radius: 8px; padding: 11px 12px; text-align: center; font-size: 14.5px; line-height: 1.4;"><b>SsW</b>: Winkel gegenüber der längeren Seite</div><div style="border: 1.5px solid #C99A06; border-radius: 8px; padding: 11px 12px; text-align: center; font-size: 14.5px; line-height: 1.4;"><b>WWW</b>: nur Winkel → viele Dreiecke</div></div>
+</div></div></div></div>
+<div class="sh"><h3 id="p2title">Seite 2 · Arbeitsplan</h3>
+<div class="sheetwrap" data-sheet id="w-orange"><style>#t7orange .grid{display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;}
+#t7orange .tile{position: relative; box-sizing: border-box; border: 2px solid; border-radius: 8px; padding: 8px 4px 9px 4px; text-align: center; background: #ffffff; display: flex; flex-direction: column; align-items: center;}
+#t7orange .to{border-color: #E07B1F;}
+#t7orange .tp{border-color: #C2185B;}
+#t7orange .tf{border-color: #E0AA00;}
+#t7orange .num{font-size: 32px; font-weight: 700; line-height: 1.05; margin-top: 4px;}
+#t7orange .no{color: #C05F0C;}
+#t7orange .np{color: #C2185B;}
+#t7orange .nf{color: #8A6A00;}
+#t7orange .pg{font-size: 10px; color: #777777; line-height: 1; margin-top: 1px;}
+#t7orange .lab{font-size: 11.5px; line-height: 1.25; min-height: 43px; display: flex; align-items: center; justify-content: center; margin: 3px 0 6px 0;}
+#t7orange .chk{display: flex; gap: 5px;}
+#t7orange .cb{display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; color: #C4C4C4; width: 18px; height: 18px; box-sizing: border-box; border: 1.5px solid #8A8A8A; border-radius: 3px;}
+#t7orange .step{display: flex; gap: 8px; align-items: center; border: 1.5px solid #D6D6D6; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.3;}
+#t7orange .sn{flex: none; width: 22px; height: 22px; border-radius: 50%; background: #333333; color: #ffffff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;}
+#t7orange .sub{display: flex; align-items: baseline; gap: 8px; margin: 2px 0 8px 0; font-size: 13.5px; font-weight: 700;}
+#t7orange .sub span{font-size: 12px; font-weight: 400; color: #666666;}</style><div id="t7orange" class="sheet" style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a"><div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 48px 36px 48px; display: flex; flex-direction: column; gap: 14px; background: #ffffff;">
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div style="background: #E07B1F; color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; padding: 5px 16px 5px 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);">ARBEITSPLAN</div>
+      <div style="font-size: 12.5px; padding-top: 4px;">Name: ______________________ &nbsp;&nbsp; Datum: ____________</div>
+    </div>
+    <h1 style="margin: 0; font-size: 23px; font-weight: 700;">Arbeitsplan: Dreiecke konstruieren mit SsW und WWW</h1>
+    <div style="font-size: 12px; color: #555555;">Mathe · Jahrgang 8 · Grundkurs · Buch S. 84–87</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+    <div class="step"><div class="sn">1</div><div><b>Start:</b> Lies die Vorderseite. Schau dir dann Buch S. 84 an.</div></div>
+    <div class="step"><div class="sn">2</div><div><b>Grundlagen</b> – das machen alle.</div></div>
+    <div class="step"><div class="sn">3</div><div><b>Zusatz</b> – danach übst du weiter.</div></div>
+  </div>
+  <div style="font-size: 12px; line-height: 1.5; color: #333333;">
+    1. Kästchen: <b>✓</b> = erledigt &nbsp;&nbsp;·&nbsp;&nbsp; 2. Kästchen: <b>✓</b> = kontrolliert &nbsp;&nbsp;(dann sind es zwei Häkchen: <b>✓✓</b>)</div>
+  <div style="border: 2px solid #E07B1F; border-radius: 10px; overflow: hidden;">
+    <div style="background: #E07B1F; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: baseline;"><div style="font-size: 15px; font-weight: 700; letter-spacing: 0.5px;">GRUNDLAGEN</div><div style="font-size: 12.5px;">Buch S. 85</div></div>
+    <div style="padding: 10px 12px 12px 12px;"><div class="sub">Grundlagen – alle 4 Aufgaben<span>der Reihe nach</span></div><div class="grid"><div class="tile to"><div class="num no">1</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile to"><div class="num no">2</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile to"><div class="num no">3</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile to"><div class="num no">4</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div></div></div>
+  </div>
+  <div style="border: 2px solid #4B5563; border-radius: 10px; overflow: hidden;">
+    <div style="background: #4B5563; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: baseline;"><div style="font-size: 15px; font-weight: 700; letter-spacing: 0.5px;">ZUSATZ</div><div style="font-size: 12.5px;">erst Orange, dann Pink</div></div>
+    <div style="padding: 10px 12px 12px 12px; display: flex; flex-direction: column; gap: 12px;">
+      <div>
+        <div class="sub" style="color: #C05F0C;">Weiter mit Orange – Buch S. 85<span>die Aufgaben, die noch fehlen</span></div>
+        <div class="grid"><div class="tile to"><div class="num no">5</div><div class="lab">Konstruieren und prüfen</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile to"><div class="num no">7</div><div class="lab">Konstruieren und prüfen</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div></div>
+      </div>
+      <div style="border-top: 1.5px dashed #BDBDBD; padding-top: 10px;">
+        <div class="sub" style="color: #C2185B;">Weiter mit Pink – Buch S. 86<span>zum Üben</span></div>
+        <div class="grid"><div class="tile tp"><div class="num np">1</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile tp"><div class="num np">2</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile tp"><div class="num np">6</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div style="border: 2px solid #444444; border-radius: 8px; padding: 12px 16px; font-size: 13px; line-height: 1.55;">
+    <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px;">Ich komme nicht weiter – was mache ich?</div>
+    <div>1. Ich lese die Aufgabe noch einmal gründlich durch.</div>
+    <div>2. Ich schaue auf die Vorderseite und gehe die Schritte nacheinander durch.</div>
+    <div>3. Habe ich die Planfigur gemacht? Liegt der Winkel gegenüber der längeren Seite?</div>
+    <div>4. Ich frage meine Nachbarin oder meinen Nachbarn – im Flüsterton.</div>
+    <div>5. Ich frage die Lehrkraft.</div>
+    <div style="margin-top: 6px; font-size: 12px; color: #333333;">Lösungen nutze ich erst <b>nach</b> der Aufgabe – zum Kontrollieren.</div>
+  </div>
+</div></div></div>
+<div class="sheetwrap" data-sheet id="w-foerder" hidden><style>#t7foerder .grid{display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;}
+#t7foerder .tile{position: relative; box-sizing: border-box; border: 2px solid; border-radius: 8px; padding: 8px 4px 9px 4px; text-align: center; background: #ffffff; display: flex; flex-direction: column; align-items: center;}
+#t7foerder .to{border-color: #E07B1F;}
+#t7foerder .tp{border-color: #C2185B;}
+#t7foerder .tf{border-color: #E0AA00;}
+#t7foerder .num{font-size: 32px; font-weight: 700; line-height: 1.05; margin-top: 4px;}
+#t7foerder .no{color: #C05F0C;}
+#t7foerder .np{color: #C2185B;}
+#t7foerder .nf{color: #8A6A00;}
+#t7foerder .pg{font-size: 10px; color: #777777; line-height: 1; margin-top: 1px;}
+#t7foerder .lab{font-size: 11.5px; line-height: 1.25; min-height: 43px; display: flex; align-items: center; justify-content: center; margin: 3px 0 6px 0;}
+#t7foerder .chk{display: flex; gap: 5px;}
+#t7foerder .cb{display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; color: #C4C4C4; width: 18px; height: 18px; box-sizing: border-box; border: 1.5px solid #8A8A8A; border-radius: 3px;}
+#t7foerder .step{display: flex; gap: 8px; align-items: center; border: 1.5px solid #D6D6D6; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.3;}
+#t7foerder .sn{flex: none; width: 22px; height: 22px; border-radius: 50%; background: #333333; color: #ffffff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;}
+#t7foerder .sub{display: flex; align-items: baseline; gap: 8px; margin: 2px 0 8px 0; font-size: 13.5px; font-weight: 700;}
+#t7foerder .sub span{font-size: 12px; font-weight: 400; color: #666666;}</style><div id="t7foerder" class="sheet" style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a"><div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 48px 36px 48px; display: flex; flex-direction: column; gap: 14px; background: #ffffff;">
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div style="background: #E07B1F; color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; padding: 5px 16px 5px 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);">ARBEITSPLAN</div>
+      <div style="font-size: 12.5px; padding-top: 4px;">Name: ______________________ &nbsp;&nbsp; Datum: ____________</div>
+    </div>
+    <h1 style="margin: 0; font-size: 23px; font-weight: 700;">Arbeitsplan: Dreiecke konstruieren mit SsW und WWW</h1>
+    <div style="font-size: 12px; color: #555555;">Mathe · Jahrgang 8 · Grundkurs · Förderheft S. 47–49 · Buch S. 85</div>
+  </div>
+  <div style="background: #F3F3F1; border-radius: 6px; padding: 10px 14px; font-size: 13.5px; line-height: 1.5;">
+    <b>Start:</b> Lies die Vorderseite genau durch.<br>
+    Du arbeitest im <b>Förderheft</b> (Block A). Wenn du dich sicher fühlst, darfst du <b>jederzeit</b> ins <b>Buch</b> wechseln (Block B).
+  </div>
+  <div style="font-size: 12px; line-height: 1.5; color: #333333;">
+    1. Kästchen: <b>✓</b> = erledigt &nbsp;&nbsp;·&nbsp;&nbsp; 2. Kästchen: <b>✓</b> = kontrolliert &nbsp;&nbsp;(dann sind es zwei Häkchen: <b>✓✓</b>)</div>
+  <div style="border: 2px solid #E0AA00; border-radius: 10px; overflow: hidden;">
+    <div style="background: #F2C230; color: #3A2E00; padding: 8px 14px; display: flex; justify-content: space-between; align-items: baseline;"><div style="font-size: 15px; font-weight: 700; letter-spacing: 0.5px;">A · FÖRDERHEFT</div><div style="font-size: 12.5px;">Seite 47–49</div></div>
+    <div style="padding: 10px 12px 12px 12px; display: flex; flex-direction: column; gap: 10px;"><div><div class="sub" style="color: #7A5C00;">Dreiecke mit SsW und WWW<span>Förderheft S. 47–49</span></div><div class="grid"><div class="tile tf"><div class="num nf">1</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile tf"><div class="num nf">2</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile tf"><div class="num nf">3</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile tf"><div class="num nf">5</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div></div></div></div>
+  </div>
+  <div style="border: 2px solid #E07B1F; border-radius: 10px; overflow: hidden;">
+    <div style="background: #E07B1F; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: baseline;"><div style="font-size: 15px; font-weight: 700; letter-spacing: 0.5px;">B · BUCH (ORANGE)</div><div style="font-size: 12.5px;">Seite 85 · wenn du dich sicher fühlst</div></div>
+    <div style="padding: 10px 12px 12px 12px;"><div class="grid"><div class="tile to"><div class="num no">1</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile to"><div class="num no">2</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile to"><div class="num no">3</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div><div class="tile to"><div class="num no">5</div><div class="lab">Dreieck konstruieren</div><div class="chk"><i class="cb"></i><i class="cb"></i></div></div></div></div>
+  </div>
+  <div style="border: 2px solid #444444; border-radius: 8px; padding: 12px 16px; font-size: 13px; line-height: 1.55;">
+    <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px;">Ich komme nicht weiter – was mache ich?</div>
+    <div>1. Ich lese die Aufgabe noch einmal gründlich durch.</div>
+    <div>2. Ich schaue auf die Vorderseite und gehe die Schritte nacheinander durch.</div>
+    <div>3. Habe ich die Planfigur gemacht? Liegt der Winkel gegenüber der längeren Seite?</div>
+    <div>4. Ich frage meine Nachbarin oder meinen Nachbarn – im Flüsterton.</div>
+    <div>5. Ich frage die Lehrkraft.</div>
+    <div style="margin-top: 6px; font-size: 12px; color: #333333;">Lösungen nutze ich erst <b>nach</b> der Aufgabe – zum Kontrollieren.</div>
+  </div>
+</div></div></div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+var HASF=true,N=7,weg='orange',SLUG='7-dreiecke-konstruieren-ssw-www',FNAME='Dreiecke_konstruieren_SsW_WWW';
+function fit(){document.querySelectorAll('[data-sheet]').forEach(function(w){if(w.hidden||w.offsetParent===null)return;var s=w.querySelector('.sheet'),k=w.clientWidth/794;if(!k)return;s.style.transform='scale('+k+')';w.style.height=(1123*k)+'px'})}
+window.addEventListener('resize',fit);
+if(window.ResizeObserver)new ResizeObserver(fit).observe(document.querySelector('.sheets'));
+function route(){var p=location.hash==='#arbeitsplan';
+document.getElementById('anim').hidden=p;document.getElementById('plan').hidden=!p;
+var e=document.getElementById('tab-e'),a=document.getElementById('tab-a');
+if(p){a.setAttribute('aria-current','page');e.removeAttribute('aria-current')}else{e.setAttribute('aria-current','page');a.removeAttribute('aria-current')}
+fit();setTimeout(fit,60);window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+if(HASF){
+var seg=document.getElementById('weg');seg.hidden=false;
+seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;weg=b.dataset.w;
+seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+document.getElementById('w-orange').hidden=weg!=='orange';document.getElementById('w-foerder').hidden=weg!=='foerder';
+document.getElementById('pdflink').href='pdf/'+SLUG+(weg==='orange'?'':'-foerderweg')+'.pdf';
+document.getElementById('p2title').textContent='Seite 2 · Arbeitsplan ('+(weg==='orange'?'Orange Weg':'Förderweg')+')';
+fit()})}
+/* PDF: wenn das Speichern im Viewer erlaubt ist, als Button; sonst nur der Link */
+var sv=document.getElementById('pdfsave'),lk=document.getElementById('pdflink'),msg=document.getElementById('pdfmsg');
+lk.hidden=false;
+(async function(){try{var d=window.claude&&await claude.use('downloads');if(!d)return;sv.hidden=false;lk.hidden=true;
+sv.addEventListener('click',async function(){msg.textContent='';
+try{var r=await fetch('pdf/'+SLUG+(weg==='orange'?'':'-foerderweg')+'.pdf');if(!r.ok)throw 0;var bl=await r.blob();
+await d.save({filename:'Arbeitsplan_'+FNAME+(weg==='orange'?'':'_Foerderweg')+'.pdf',data:bl});msg.textContent='Gespeichert. Jetzt ausdrucken.'}
+catch(e){msg.textContent=(e&&e.code==='declined')?'Abgebrochen.':'Das Speichern hat nicht geklappt. Bitte frag deine Lehrkraft nach dem Blatt.'}})}catch(e){}})();
+})();
+</script>
+<script src="anim.js"></script><script src="geo.js"></script><script src="konstr.js"></script><script src="scenes-7.js"></script><script src="anim-ui.js"></script>
+<script src="../../pen.js"></script>
+</body>
+</html>
