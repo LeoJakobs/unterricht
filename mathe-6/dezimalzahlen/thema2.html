@@ -54,7 +54,7 @@
 </div>
 <div class="pdfrow">
 <button type="button" class="pdf" id="pdfsave" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>PDF speichern</button>
-<a class="pdf alt" id="pdflink" href="pdf/thema2-orange.pdf" target="_blank" rel="noopener" hidden>PDF öffnen</a>
+<a class="pdf alt" id="pdflink" href="pdf/2-Arbeitsplan-Dezimalzahlen-vergleichen-und-runden.pdf" download="2-Arbeitsplan-Dezimalzahlen-vergleichen-und-runden.pdf" hidden>PDF herunterladen</a>
 <span class="hint" id="pdfmsg" role="status" style="margin:0"></span>
 </div>
 <div class="sheets" id="w-orange"><div class="sh"><h3>Seite 1 · Erklärungen</h3><div class="sheetwrap" data-sheet><style>#t2orange0 a{color:#2f6fd6}
@@ -323,7 +323,7 @@
 </div>
 <script>
 (function(){
-var N=2,weg='orange';
+var N=2,weg='orange';var PDF={orange:'2-Arbeitsplan-Dezimalzahlen-vergleichen-und-runden.pdf',foerder:'2-Arbeitsplan-Dezimalzahlen-vergleichen-und-runden-Foerderweg.pdf'};
 function fit(){document.querySelectorAll('[data-sheet]').forEach(function(w){if(w.offsetParent===null)return;var s=w.querySelector('.sheet'),k=w.clientWidth/794;if(!k)return;s.style.transform='scale('+k+')';w.style.height=(1123*k)+'px'})}
 window.addEventListener('resize',fit);
 if(window.ResizeObserver)document.querySelectorAll('.sheets').forEach(function(e){new ResizeObserver(fit).observe(e)});
@@ -337,14 +337,14 @@ var seg=document.getElementById('weg');
 seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;weg=b.dataset.w;
 seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
 document.getElementById('w-orange').hidden=weg!=='orange';document.getElementById('w-foerder').hidden=weg!=='foerder';
-document.getElementById('pdflink').href='pdf/thema'+N+'-'+weg+'.pdf';
+var lk0=document.getElementById('pdflink');lk0.href='pdf/'+PDF[weg];lk0.setAttribute('download',PDF[weg]);
 fit();setTimeout(fit,60)});
 var sv=document.getElementById('pdfsave'),lk=document.getElementById('pdflink'),msg=document.getElementById('pdfmsg');
 lk.hidden=false;
 (async function(){try{var d=window.claude&&await claude.use('downloads');if(!d)return;sv.hidden=false;lk.hidden=true;
 sv.addEventListener('click',async function(){msg.textContent='';
-try{var r=await fetch('pdf/thema'+N+'-'+weg+'.pdf');if(!r.ok)throw 0;var bl=await r.blob();
-await d.save({filename:'Dezimalzahlen_Thema'+N+'_'+(weg==='orange'?'Orange-Pink':'Foerderweg')+'.pdf',data:bl});msg.textContent='Gespeichert. Jetzt ausdrucken.'}
+try{var r=await fetch('pdf/'+PDF[weg]);if(!r.ok)throw 0;var bl=await r.blob();
+await d.save({filename:PDF[weg],data:bl});msg.textContent='Gespeichert. Jetzt ausdrucken.'}
 catch(e){msg.textContent=(e&&e.code==='declined')?'Abgebrochen.':'Das Speichern hat nicht geklappt. Bitte frag deine Lehrkraft nach dem Blatt.'}})}catch(e){}})();
 })();
 </script>

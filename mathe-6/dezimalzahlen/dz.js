@@ -24,3 +24,5 @@ async function boxAt(x,y,w,h,c){await stroke(rectPts(x,y,w,h),{c:c||BLUE,w:2.4,j
 /* letztes geschriebenes Textstück: Lage eines Zeichens */
 function lastChar(i){var t=G.txt.lastChild;try{var b=t.getExtentOfChar(i);return{x:b.x,y:b.y,w:b.width,h:b.height}}catch(e){return null}}
 async function strike(i,c){var b=lastChar(i);if(!b)return;await stroke(linePts(b.x+2,b.y+b.h*0.78,b.x+b.w-2,b.y+b.h*0.28),{c:c||GR,w:3,j:0.2,ms:300})}
+/* geschriebene Überschrift oben links */
+async function head(t){await write(40,54,t,{size:42,bold:true});var b=G.txt.lastChild.getBBox();await under(40,40+b.width,68,BLUE)}
