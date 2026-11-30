@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stift-Werkzeug</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, praktisch, wie ein Werkzeugkoffer-Beipackzettel
+   IDEA: ein Karoheft, auf dem man sofort schreiben kann
+   PICTURE: großes Karo-Blatt zum Ausprobieren, oben auf der Seite
+   COLOUR and TYPE: Weiß/Tinte, Violett als Akzent; Fredoka + Nunito
+   LAYOUT: Titel, Probierblatt, darunter Bedienung und Einbau in zwei Spalten */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#14162b);--ink:light-dark(#16192b,#eceefa);--mut:light-dark(#5b6178,#a3a9c8);--card:light-dark(#fff,#1c2040);--line:light-dark(#d5daec,#32386a);--acc:#6D3FE8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 90px}
+h1{font:700 clamp(32px,5vw,46px)/1.05 Fredoka,system-ui,sans-serif;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 20px;max-width:62ch}
+.sheet{position:relative;height:clamp(320px,52vh,520px);border-radius:16px;border:2px solid var(--line);background-color:#fdfdfa;background-image:linear-gradient(#c9dcec 1px,transparent 1px),linear-gradient(90deg,#c9dcec 1px,transparent 1px);background-size:28px 28px;box-shadow:0 12px 30px -18px rgba(20,30,90,.45)}
+.sheet p{position:absolute;left:22px;top:16px;margin:0;font:600 15px Nunito,sans-serif;color:#5b6178;max-width:60%}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px 22px}
+h2{font:600 22px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 10px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+dt{font-weight:700;white-space:nowrap}dd{margin:0;color:var(--mut)}
+kbd{font:700 13px ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;background:var(--bg)}
+pre{overflow-x:auto;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,monospace;margin:8px 0 12px}
+ol{margin:0;padding-left:1.2em}li{margin:0 0 8px}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+</style>
+</head>
+<body>
+<p style="margin:.6rem 1rem;font-family:system-ui,sans-serif"><a href="../" style="color:#3e7cb1;text-decoration:none">← Tools</a></p>
+<div class="wrap">
+<h1>Stift-Werkzeug</h1>
+<p class="lead">Stift, Textmarker, Laserpointer, Lasso, Lineal, Tafel und Präsentationsmodus für jede Webseite. Unten rechts öffnet der runde Knopf die Leiste. Probier es direkt auf dem Karoblatt aus.</p>
+
+<div class="sheet"><p>Probierblatt: Stift wählen, ein Dreieck aus drei Linien zeichnen und am Ende jeder Linie kurz still halten.</p></div>
+
+<div class="cols">
+<section class="card">
+<h2>Bedienung</h2>
+<dl>
+<dt>Stift <kbd>S</kbd></dt><dd>Am Ende kurz still halten: gerade Linie, rastet an Linienenden oder waagerecht/senkrecht ein. Geschlossene Form halten: Kreis, Ellipse, Dreieck, Rechteck.</dd>
+<dt>Wegkritzeln</dt><dd>Mit dem Stift im Zickzack über ein Wort kritzeln: das Darunterliegende verschwindet.</dd>
+<dt>Textmarker <kbd>M</kbd></dt><dd>Halbtransparent, liegt unter der Schrift.</dd>
+<dt>Laser <kbd>L</kbd></dt><dd>Roter Punkt; die Linie bleibt, solange der Stift aufliegt, und verblasst nach dem Abheben.</dd>
+<dt>Radierer <kbd>R</kbd></dt><dd>Striche antippen oder überwischen.</dd>
+<dt>Lasso <kbd>A</kbd></dt><dd>Einkreisen, dann verschieben, am Griff vergrößern, Farbe antippen, kopieren, ausschneiden, duplizieren oder löschen. Leere Stelle antippen: Einfügen (auch auf anderen Seiten und der Tafel).</dd>
+<dt>Lineal <kbd>G</kbd></dt><dd>Ziehen verschiebt, runder Griff dreht (rastet bei 15°-Schritten), Stift an der Kante zeichnet exakt gerade.</dd>
+<dt>Geodreieck <kbd>⇧G</kbd></dt><dd>cm-Skala mit 0 in der Mitte, Winkelskalen 0–180° an den Kanten (schwarz und lila gegenläufig). Richtet sich nach dem Karopapier: 2 Kästchen = 1 cm. Ziehen verschiebt, Griff an der Spitze dreht, Stift an einer Kante zeichnet exakt gerade.</dd>
+<dt>Zirkel <kbd>K</kbd></dt><dd>Nadel ziehen setzt den Mittelpunkt (rastet auf Kästchenecken ein), Mine ziehen stellt den Radius in cm ein, am schwarzen Griff drehen zeichnet einen Bogen, Doppeltipp auf den Griff den ganzen Kreis.</dd>
+<dt>Tafel <kbd>T</kbd></dt><dd>Leere Karo-Seiten, zwei Finger zoomen, als Bild speichern.</dd>
+<dt>Blatt groß</dt><dd>Knopf oben rechts auf jedem Arbeitsblatt: Blatt bildschirmfüllend, ein Finger verschiebt, zwei Finger zoomen, Notizen bleiben am Blatt.</dd>
+<dt>Präsentation <kbd>P</kbd></dt><dd>Blendet Überschriften aus, Vollbild.</dd>
+<dt>Textfeld <kbd>W</kbd></dt><dd>„T“-Knopf: mit Finger oder Stift auf die Seite tippen und schreiben, mit ✓ Fertig abschließen. Vorhandenes Textfeld antippen zum Bearbeiten. Größe über den Punkt-Knopf.</dd>
+<dt>Bild einfügen</dt><dd>Bild-Knopf mit Plus: Foto oder Datei wählen oder aus der Zwischenablage. Am Mac auch ⌘V oder Bild auf die Seite ziehen.</dd>
+<dt>Mit dem Finger verschieben</dt><dd>Lange auf einen Sticker, ein Textfeld oder ein Bild drücken: Es bleibt ausgewählt, ziehen verschiebt, der Griff ändert die Größe, die Leiste kopiert oder löscht. Daneben tippen beendet die Auswahl. Langes Drücken auf eine freie Stelle: Menü mit Einfügen, Zwischenablage, Textfeld.</dd>
+<dt>Farben</dt><dd>Bunter Kreis: Palette mit 24 Farben oder eigener Farbe; ersetzt die gewählte deiner 4 Lieblingsfarben.</dd>
+<dt>Sticker <kbd>E</kbd></dt><dd>Smiley-Knopf: Sticker, Weihnachts-Sticker oder Stempel wie „Super!“ wählen und auf die Seite tippen. Mit dem Lasso verschieben, vergrößern, löschen.</dd>
+<dt>Weitere</dt><dd><kbd>1</kbd>–<kbd>4</kbd> Farbe · <kbd>D</kbd> Stärke · <kbd>Z</kbd> Rückgängig · <kbd>Entf</kbd> Löschen · <kbd>Esc</kbd> aus</dd>
+</dl>
+<p class="note">iPad: Nur der Apple Pencil malt, der Finger scrollt und tippt Knöpfe. Beim Reinzoomen mit zwei Fingern bleibt die Leiste sichtbar. Notizen werden im Browser des jeweiligen Geräts gespeichert.</p>
+</section>
+<section class="card">
+<h2>In eine Webseite einbauen</h2>
+<ol>
+<li>Die Datei <a href="../../pen.js" download="pen.js"><b>pen.js</b> herunterladen</a> und neben die HTML-Datei legen.</li>
+<li>Vor <code>&lt;/body&gt;</code> diese Zeile einfügen:
+<pre>&lt;script src="pen.js"&gt;&lt;/script&gt;</pre></li>
+<li>Für Arbeitsblätter im A4-Format, auf denen Notizen am Blatt hängen sollen: das Blatt in ein Element mit <code>data-sheet</code> setzen (Seitenverhältnis 794 × 1123).</li>
+</ol>
+<p class="note">Seiten in diesem Repo laden die zentrale Datei mit <code>&lt;script src="../../pen.js"&gt;&lt;/script&gt;</code>. Änderungen an pen.js wirken dann sofort auf allen Seiten.</p>
+<p class="note">Bei neuen Webseiten von Claude reicht der Satz „mit Stift-Werkzeug“.</p>
+</section>
+</div>
+</div>
+<script src="../../pen.js"></script>
+</body>
+</html>
