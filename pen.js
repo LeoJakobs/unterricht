@@ -103,7 +103,7 @@ css.textContent=[
 '.pz-head{position:absolute;left:16px;top:14px;display:flex;gap:8px;align-items:center;z-index:4}',
 '.pz-head button{min-width:44px;height:44px;border-radius:12px;border:2px solid #D5DAEC;background:#fff;font:600 17px/1 system-ui,sans-serif;color:#16192B;padding:0 12px;cursor:pointer}',
 '.pz-big{position:absolute;right:8px;top:8px;z-index:6;height:34px;padding:0 12px;border-radius:10px;border:2px solid #D5DAEC;background:rgba(255,255,255,.95);font:600 14px/1 system-ui,sans-serif;color:#16192B;cursor:pointer;box-shadow:0 3px 10px -4px rgba(20,30,90,.4)}',
-'@media print{#pz-layer,#pz-laser,#pz-tafel,#pz-blatt,#pz-bar,#pz-ruler,.pz-ov,.pz-big{display:none!important}}'
+'@media print{#pz-layer,#pz-laser,#pz-tafel,#pz-blatt,#pz-bar,#pz-ruler,#pz-geo,.pz-ov,.pz-big{display:none!important}}'
 ].join('\n');
 document.head.appendChild(css);
 
@@ -315,12 +315,15 @@ function rview(){rul.style.transform='translate('+(RL.x-RL.L/2)+'px,'+(RL.y-RL.H
 function setRuler(on){RL.on=on;if(on&&!RL.x){RL.x=innerWidth/2;RL.y=innerHeight/2}rul.style.display=on?'block':'none';rview();sync()}
 function snapAng(a){var r=Math.round(a/15)*15;return Math.abs(a-r)<2.5?r:a}
 /* Kante in der Nähe? Liefert den Abstand der Kante von der Mittellinie */
-function rulHit(e){if(!RL.on||st.tafel&&false)return null;var t=RL.a*Math.PI/180,ux=Math.cos(t),uy=Math.sin(t),px=e.clientX-RL.x,py=e.clientY-RL.y;
+function rulerHit(e){if(!RL.on)return null;var t=RL.a*Math.PI/180,ux=Math.cos(t),uy=Math.sin(t),px=e.clientX-RL.x,py=e.clientY-RL.y;
  var along=px*ux+py*uy,off=-px*uy+py*ux;if(Math.abs(along)>RL.L/2+10)return null;
- var w=(st.mode==='mark'?st.mw:st.pw)/2+1;
- if(Math.abs(off+RL.H/2)<30)return {o:-RL.H/2-w};if(Math.abs(off-RL.H/2)<30)return {o:RL.H/2+w};return null}
-function rulProj(e,h){var t=RL.a*Math.PI/180,ux=Math.cos(t),uy=Math.sin(t),px=e.clientX-RL.x,py=e.clientY-RL.y,along=px*ux+py*uy;
- return [RL.x+along*ux-h.o*uy,RL.y+along*uy+h.o*ux]}
+ var w=(st.mode==='mark'?st.mw:st.pw)/2+1,o=null,d=99;
+ if(Math.abs(off+RL.H/2)<30){o=-RL.H/2-w;d=Math.abs(off+RL.H/2)}else if(Math.abs(off-RL.H/2)<30){o=RL.H/2+w;d=Math.abs(off-RL.H/2)}
+ if(o===null)return null;
+ return {d:d,proj:function(e){var t=RL.a*Math.PI/180,ux=Math.cos(t),uy=Math.sin(t),px=e.clientX-RL.x,py=e.clientY-RL.y,along=px*ux+py*uy;return [RL.x+along*ux-o*uy,RL.y+along*uy+o*ux]}}}
+/* Kante von Lineal oder Geodreieck in der Nähe? Die nähere gewinnt. */
+function rulHit(e){var a=rulerHit(e),b=gdHit(e);if(a&&b)return a.d<=b.d?a:b;return a||b}
+function rulProj(e,h){return h.proj(e)}
 var rg={};
 rul.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();
  /* Stift auf dem Lineal: an der Kante zeichnen */
@@ -338,6 +341,63 @@ function rEnd(e){if(rg.draw===e.pointerId){rg.draw=null;up(e,!!ovHost());return}
 rul.addEventListener('pointerup',rEnd);rul.addEventListener('pointercancel',rEnd);
 rul.addEventListener('wheel',function(e){e.preventDefault();e.stopPropagation();RL.a+=e.deltaY>0?1:-1;rview()},{passive:false});
 rul.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+
+/* ---------- Geodreieck ----------
+   Lange Seite mit cm-Skala (0 in der Mitte), Winkelskala 0–180° außen und innen gegenläufig.
+   Ziehen = verschieben, Griff an der Spitze = drehen, zwei Finger = drehen;
+   Stift an einer der drei Kanten zeichnet exakt an der Kante entlang. */
+var GD={on:false,x:0,y:0,a:0,L:640};GD.H=GD.L/2;
+var gd=document.createElement('div');gd.id='pz-geo';
+gd.style.cssText='position:fixed;left:0;top:0;width:'+GD.L+'px;height:'+GD.H+'px;z-index:70;display:none;touch-action:none;cursor:move;-webkit-user-select:none;user-select:none;transform-origin:50% 100%;clip-path:polygon(0 100%,100% 100%,50% 0)';
+(function(){var L=GD.L,H=GD.H,cx=L/2,t='',f='font-family="system-ui,sans-serif"';
+ /* cm-Skala auf der langen Seite: 1 cm = 40 px, mm-Striche */
+ for(var mm=-75;mm<=75;mm++){var x=cx+mm*4,cm=mm%10===0,h=cm?16:(mm%5===0?11:6);t+='<path d="M'+x+' '+H+'v-'+h+'" stroke="#2b3150" stroke-width="'+(cm?1.5:0.9)+'"/>';
+  if(cm&&mm!==0)t+='<text x="'+x+'" y="'+(H-20)+'" font-size="11" text-anchor="middle" fill="#2b3150" '+f+'>'+Math.abs(mm/10)+'</text>'}
+ t+='<text x="'+cx+'" y="'+(H-20)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#2b3150" '+f+'>0</text>';
+ /* Winkelskalen um den Mittelpunkt der langen Seite */
+ var r1=205,r2=168;
+ for(var g=0;g<=180;g++){var th=g*Math.PI/180,c=Math.cos(th),sn=Math.sin(th),big=g%10===0,mid=g%5===0,l=big?12:(mid?8:4);
+  t+='<path d="M'+(cx+r1*c)+' '+(H-r1*sn)+'L'+(cx+(r1-l)*c)+' '+(H-(r1-l)*sn)+'" stroke="#2b3150" stroke-width="'+(big?1.3:0.7)+'"/>';
+  if(big&&g>0&&g<180){t+='<text x="'+(cx+(r1-22)*c)+'" y="'+(H-(r1-22)*sn)+'" font-size="10" text-anchor="middle" dominant-baseline="central" fill="#2b3150" '+f+'>'+g+'</text>';
+   t+='<text x="'+(cx+(r2-12)*c)+'" y="'+(H-(r2-12)*sn)+'" font-size="9" text-anchor="middle" dominant-baseline="central" fill="#6D3FE8" '+f+'>'+(180-g)+'</text>'}}
+ t+='<path d="M'+(cx-r1)+' '+H+'A'+r1+' '+r1+' 0 0 1 '+(cx+r1)+' '+H+'" fill="none" stroke="#2b3150" stroke-width="1"/>';
+ t+='<path d="M'+(cx-r2)+' '+H+'A'+r2+' '+r2+' 0 0 1 '+(cx+r2)+' '+H+'" fill="none" stroke="#6D3FE8" stroke-width="0.8" stroke-dasharray="3 3"/>';
+ /* Mittelpunkt und Mittellinie */
+ t+='<path d="M'+cx+' '+H+'V'+(H-r1+14)+'" stroke="#2b3150" stroke-width="0.8"/><circle cx="'+cx+'" cy="'+H+'" r="5" fill="none" stroke="#d32f2f" stroke-width="1.5"/>';
+ gd.innerHTML='<svg width="'+L+'" height="'+H+'" style="display:block;overflow:visible;pointer-events:none"><path class="pz-gbody" d="M0 '+H+'L'+L+' '+H+'L'+cx+' 0Z" fill="rgba(240,244,255,.8)" stroke="#6D3FE8" stroke-width="2" stroke-linejoin="round"/><g style="pointer-events:none">'+t+
+ '<text id="pz-gang" x="'+cx+'" y="'+(H-r2+40)+'" font-size="17" font-weight="700" text-anchor="middle" fill="#6D3FE8" '+f+'>0°</text></g></svg>'+
+ '<div id="pz-grot" title="Drehen" style="position:absolute;left:50%;top:26px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#6D3FE8;color:#fff;display:grid;place-items:center;cursor:grab;pointer-events:auto;box-shadow:0 4px 12px -4px rgba(20,30,90,.5)">'+ic('<path d="M20 12a8 8 0 11-3-6.2"/><path d="M20 4v5h-5"/>')+'</div>'})();
+document.body.appendChild(gd);
+function gview(){gd.style.transform='translate('+(GD.x-GD.L/2)+'px,'+(GD.y-GD.H)+'px) rotate('+GD.a+'deg)';
+ var d=((Math.round(-GD.a)%360)+360)%360;if(d>180)d=d-360;document.getElementById('pz-gang').textContent=Math.abs(d)+'°'}
+function setGeo(on){GD.on=on;if(on&&!GD.x){GD.x=innerWidth/2;GD.y=innerHeight/2+GD.H/2}gd.style.display=on?'block':'none';gview();sync()}
+/* lokale Koordinaten: u entlang der langen Seite, v Richtung Spitze */
+function gLocal(e){var t=GD.a*Math.PI/180,c=Math.cos(t),s_=Math.sin(t),px=e.clientX-GD.x,py=e.clientY-GD.y;return [px*c+py*s_,px*s_-py*c]}
+function gScreen(u,v){var t=GD.a*Math.PI/180,c=Math.cos(t),s_=Math.sin(t);return [GD.x+u*c+v*s_,GD.y+u*s_-v*c]}
+function gdHit(e){if(!GD.on)return null;var p=gLocal(e),L=GD.L,H=GD.H,w=(st.mode==='mark'?st.mw:st.pw)/2+1,r=Math.SQRT1_2;
+ /* Kanten: A, B (lokal) und Normale nach außen */
+ var E=[[[-L/2,0],[L/2,0],[0,-1]],[[-L/2,0],[0,H],[-r,r]],[[L/2,0],[0,H],[r,r]]],best=null;
+ E.forEach(function(k){var A=k[0],B=k[1],n=k[2],dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy),tx=dx/len,ty=dy/len,
+  along=(p[0]-A[0])*tx+(p[1]-A[1])*ty,dist=(p[0]-A[0])*n[0]+(p[1]-A[1])*n[1];
+  if(along<-10||along>len+10||Math.abs(dist)>30)return;if(best&&best.d<=Math.abs(dist))return;
+  best={d:Math.abs(dist),proj:function(ev){var q=gLocal(ev),al=(q[0]-A[0])*tx+(q[1]-A[1])*ty;al=Math.max(0,Math.min(len,al));return gScreen(A[0]+al*tx+n[0]*w,A[1]+al*ty+n[1]*w)}}});
+ return best}
+var gg={};
+gd.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();
+ if(inkMode()&&(e.pointerType==='pen'||(e.pointerType==='mouse'&&gdHit(e)&&!e.target.closest('#pz-grot')))){gd.setPointerCapture(e.pointerId);gg.draw=e.pointerId;down(e,!!ovHost());return}
+ gd.setPointerCapture(e.pointerId);gg[e.pointerId]=[e.clientX,e.clientY];gg.rot=!!e.target.closest('#pz-grot');gg.two=null});
+gd.addEventListener('pointermove',function(e){
+ if(gg.draw===e.pointerId){moveEv(e);return}
+ var o=gg[e.pointerId];if(!o)return;var ids=Object.keys(gg).filter(function(k){return /^\d+$/.test(k)});
+ if(gg.rot){GD.a=snapAng(Math.atan2(e.clientY-GD.y,e.clientX-GD.x)*180/Math.PI+90);gview();return}
+ if(ids.length>=2){gg[e.pointerId]=[e.clientX,e.clientY];var a=gg[ids[0]],b=gg[ids[1]],ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI,cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;
+  if(gg.two){GD.a0+=ang-gg.two.ang;GD.a=snapAng(GD.a0);GD.x+=cx-gg.two.cx;GD.y+=cy-gg.two.cy;gview()}else GD.a0=GD.a;gg.two={ang:ang,cx:cx,cy:cy};return}
+ GD.x+=e.clientX-o[0];GD.y+=e.clientY-o[1];gg[e.pointerId]=[e.clientX,e.clientY];gview()});
+function gEnd(e){if(gg.draw===e.pointerId){gg.draw=null;up(e,!!ovHost());return}delete gg[e.pointerId];gg.two=null;gg.rot=false}
+gd.addEventListener('pointerup',gEnd);gd.addEventListener('pointercancel',gEnd);
+gd.addEventListener('wheel',function(e){e.preventDefault();e.stopPropagation();GD.a+=e.deltaY>0?1:-1;gview()},{passive:false});
+gd.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+
 
 /* ---------- Blatt-Ansicht: Arbeitsblatt bildschirmfüllend mit eigenem Zoom ----------
    Die Notizen-Ebene des Blatts wird hierher verschoben, es gibt also nur einen Datenstand. */
@@ -572,8 +632,8 @@ function textTap(e,onOv){if(ed){edCommit();return}
 var INTER='button,a,select,input,textarea,label,summary,[role=button]';
 var act=null,lastPt=[innerWidth/2,innerHeight/2];
 addEventListener('pointermove',function(e){lastPt=[e.clientX,e.clientY]},true);
-function under(e){var host=hostEl(),pe=host.style.pointerEvents,rp=rul.style.pointerEvents;host.style.pointerEvents='none';rul.style.pointerEvents='none';
- var el=document.elementFromPoint(e.clientX,e.clientY);host.style.pointerEvents=pe;rul.style.pointerEvents=rp;return el}
+function under(e){var host=hostEl(),pe=host.style.pointerEvents,rp=rul.style.pointerEvents,gv=gd.style.visibility;host.style.pointerEvents='none';rul.style.pointerEvents='none';gd.style.visibility='hidden';
+ var el=document.elementFromPoint(e.clientX,e.clientY);host.style.pointerEvents=pe;rul.style.pointerEvents=rp;gd.style.visibility=gv;return el}
 function fireTap(e){var el=under(e);if(!el)return false;var t=el.closest(INTER);if(!t||t.closest('#pz-bar'))return false;
  if(t.tagName==='SELECT'||t.tagName==='INPUT'||t.tagName==='TEXTAREA'){t.focus();return true}t.click();return true}
 function down(e,onTafel){
@@ -702,6 +762,7 @@ B('id="pz-sbtn" aria-expanded="false"','Sticker (E)','Sticker',I.sticker)+
 B('id="pz-wbtn" aria-expanded="false"','Strichstärke (D)','Strichstärke','<svg viewBox="0 0 24 24" aria-hidden="true"><circle id="pz-wdot" cx="12" cy="12" r="3" fill="currentColor"/></svg>')+
 B('id="pz-undo"','Rückgängig (Z)','Rückgängig',I.undo)+
 B('id="pz-clear"','Löschen: Auswahl oder alles, was gerade zu sehen ist (Entf) – mit Rückgängig zurückholbar','Löschen',I.trash)+
+B('id="pz-gbtn"','Geodreieck (Umschalt+G)','Geodreieck',ic('<path d="M3 18h18L12 6z"/><path d="M8 18a4 4 0 018 0" stroke-width="1.4"/><path d="M12 18v-3" stroke-width="1.4"/>'))+
 B('id="pz-rbtn"','Lineal mit Winkelanzeige (G)','Lineal',ic('<rect x="2" y="8" width="20" height="8" rx="1.5" transform="rotate(-30 12 12)"/><path d="M7.5 13.8l-1-1.7M10.6 12l-1-1.7M13.7 10.2l-1-1.7M16.8 8.4l-1-1.7" transform="rotate(0)"/>'))+
 '<div id="pz-cpop" class="pz-pop" hidden><p class="pz-hint">Ersetzt die gewählte deiner 4 Farben.</p><div class="pz-grid">'+PALETTE.map(function(c){return '<button type="button" data-pc="'+c+'" style="background:'+c+'" aria-label="Farbe '+c+'"></button>'}).join('')+'</div><label><input type="color" id="pz-ccustom"> Eigene Farbe</label></div>'+
 '<div id="pz-spop" class="pz-pop" hidden><p class="pz-hint">Antippen, dann auf die Seite tippen. Größe über den Punkt-Knopf.</p><div class="pz-grid">'+STICKERS.map(function(t){return '<button type="button" data-st="'+t+'" aria-label="Sticker '+t+'">'+t+'</button>'}).join('')+'</div><div class="pz-badges">'+BADGES.map(function(t){return '<button type="button" data-st="'+t+'">'+t+'</button>'}).join('')+'</div></div>'+
@@ -716,7 +777,7 @@ function sync(){
  var mk_=st.mode==='mark';
  panel.querySelectorAll('[data-c]').forEach(function(b){var i=+b.dataset.c;b.style.background=mk_?MARK[i]:COLORS[i][0];b.setAttribute('aria-pressed',i===st.color)});
  document.getElementById('pz-tafel-btn').setAttribute('aria-pressed',st.tafel);
- var rb=document.getElementById('pz-rbtn');if(rb)rb.setAttribute('aria-pressed',RL.on);
+ var rb=document.getElementById('pz-rbtn');if(rb)rb.setAttribute('aria-pressed',RL.on);var gb=document.getElementById('pz-gbtn');if(gb)gb.setAttribute('aria-pressed',GD.on);
  var pb=document.getElementById('pz-pres-btn');pb.setAttribute('aria-pressed',st.pres);pb.innerHTML=st.pres?I.presOff:I.pres;
  var w=st[wKey()];document.getElementById('pz-wdot').setAttribute('r',Math.max(2,Math.min(10,1.5+w/2.5)));
  document.getElementById('pz-wdot').setAttribute('fill',mk_?MARK[st.color]:COLORS[st.color][0]);
@@ -755,6 +816,7 @@ panel.addEventListener('click',function(e){var b=e.target.closest('button');if(!
  else if(b.id==='pz-clear')clearAll();
  else if(b.id==='pz-tafel-btn')setTafel(!st.tafel);
  else if(b.id==='pz-rbtn')setRuler(!RL.on);
+ else if(b.id==='pz-gbtn')setGeo(!GD.on);
  else if(b.id==='pz-pres-btn')setPres(!st.pres)});
 wr.addEventListener('input',function(){st[wKey()]=+wr.value;saveSettings();sync()});
 document.getElementById('pz-ccustom').addEventListener('input',function(e){setSlotColor(e.target.value)});
@@ -774,8 +836,9 @@ document.addEventListener('keydown',function(e){
  else if(k==='e')setMode(st.mode==='sticker'?'off':'sticker');
  else if(k==='w')setMode(st.mode==='text'?'off':'text');
  else if(k==='t')setTafel(!st.tafel);
+ else if(k==='g'&&e.shiftKey)setGeo(!GD.on);
  else if(k==='g')setRuler(!RL.on);
- else if((k==='['||k===']')&&RL.on){RL.a+=k===']'?1:-1;rview()}
+ else if((k==='['||k===']')&&(RL.on||GD.on)){if(GD.on){GD.a+=k===']'?1:-1;gview()}else{RL.a+=k===']'?1:-1;rview()}}
  else if(k==='p')setPres(!st.pres);
  else if(k==='d'){var wk=wKey(),pr=PRE[wk],i=0;while(i<pr.length&&pr[i]<=st[wk])i++;st[wk]=pr[i%pr.length];saveSettings();sync()}
  else if(k>='1'&&k<='4')pickColor(+k-1);
