@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#2447D6">
 <meta name="apple-mobile-web-app-title" content="Dezimalzahlen">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ueben.css">
 <style>.sheetwrap .sheet.cb *{box-sizing:content-box}</style>
 </head>
 <body>
@@ -24,7 +25,7 @@
 <svg viewBox="0 0 180 160" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M10 112h160" stroke-width="3"/><path d="M162 104l10 8-10 8" stroke-width="3"/><path d="M20 100v24M84 100v24M148 100v24" stroke-width="3"/><path d="M32.8 106v12M45.6 106v12M58.4 106v12M71.2 106v12M96.8 106v12M109.6 106v12M122.4 106v12M135.2 106v12" stroke-width="2"/><circle cx="109.6" cy="112" r="6" fill="#fff" stroke="none"/><text x="90" y="72" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-size="58" font-weight="700" fill="#fff" stroke="none">0,7</text></svg>
 </div></header>
 <div class="wrap">
-<nav class="jump" aria-label="Ansicht"><a href="#erklaerung" id="tab-e">Erklärung</a><a href="#arbeitsplan" id="tab-a">Arbeitsplan</a></nav>
+<nav class="jump" aria-label="Ansicht"><a href="#erklaerung" id="tab-e">Erklärung</a><a href="#arbeitsplan" id="tab-a">Arbeitsplan</a><a href="#ueben" id="tab-u">Üben</a></nav>
 <main>
 <section class="sec" id="anim" style="margin-top:0">
 <div class="seg" id="scnbtns" role="group" aria-label="Teil der Erklärung"></div>
@@ -339,6 +340,18 @@
   </div>
 </div></div></div></div></div>
 </section>
+<section class="sec" id="ueben" style="margin-top:0" hidden>
+<div class="seg lv" role="group" aria-label="Farbe wählen">
+<button type="button" data-l="gelb" aria-pressed="false"><i style="background:#F2C230"></i>Gelb</button>
+<button type="button" data-l="orange" aria-pressed="false"><i style="background:#E07B1F"></i>Orange</button>
+<button type="button" data-l="pink" aria-pressed="false"><i style="background:#C2306F"></i>Pink</button>
+</div>
+<div class="seg md" role="group" aria-label="Art wählen" hidden>
+<button type="button" data-m="screen" aria-pressed="true">Am Bildschirm üben</button>
+<button type="button" data-m="heft" aria-pressed="false">Aufgaben fürs Heft</button>
+</div>
+<div id="u-stage"></div>
+</section>
 </main>
 </div>
 <script>
@@ -347,10 +360,9 @@ var N=1,weg='orange';var PDF={orange:'1-Arbeitsplan-Dezimalzahlen-kennenlernen.p
 function fit(){document.querySelectorAll('[data-sheet]').forEach(function(w){if(w.offsetParent===null)return;var s=w.querySelector('.sheet'),k=w.clientWidth/794;if(!k)return;s.style.transform='scale('+k+')';w.style.height=(1123*k)+'px'})}
 window.addEventListener('resize',fit);
 if(window.ResizeObserver)document.querySelectorAll('.sheets').forEach(function(e){new ResizeObserver(fit).observe(e)});
-function route(){var p=location.hash==='#arbeitsplan';
-document.getElementById('anim').hidden=p;document.getElementById('plan').hidden=!p;
-var e=document.getElementById('tab-e'),a=document.getElementById('tab-a');
-if(p){a.setAttribute('aria-current','page');e.removeAttribute('aria-current')}else{e.setAttribute('aria-current','page');a.removeAttribute('aria-current')}
+function route(){var v=location.hash==='#arbeitsplan'?'a':location.hash==='#ueben'?'u':'e';
+document.getElementById('anim').hidden=v!=='e';document.getElementById('plan').hidden=v!=='a';document.getElementById('ueben').hidden=v!=='u';
+['e','a','u'].forEach(function(k){var t=document.getElementById('tab-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
 fit();setTimeout(fit,60);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 var seg=document.getElementById('weg');
@@ -368,6 +380,6 @@ await d.save({filename:PDF[weg],data:bl});msg.textContent='Gespeichert. Jetzt au
 catch(e){msg.textContent=(e&&e.code==='declined')?'Abgebrochen.':'Das Speichern hat nicht geklappt. Bitte frag deine Lehrkraft nach dem Blatt.'}})}catch(e){}})();
 })();
 </script>
-<script src="anim.js"></script><script src="fr.js"></script><script src="dz.js"></script><script src="scenes-1.js"></script><script src="anim-ui.js"></script><script src="../../pen.js"></script>
+<script src="anim.js"></script><script src="fr.js"></script><script src="dz.js"></script><script src="scenes-1.js"></script><script src="anim-ui.js"></script><script src="ueben-1.js"></script><script src="ueben.js"></script><script src="../../pen.js"></script>
 </body>
 </html>
