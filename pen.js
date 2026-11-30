@@ -578,7 +578,7 @@ pasteBar.style.cssText=selBar.style.cssText;pasteBar.innerHTML=sbtn('paste','Ein
  b.addEventListener('click',function(e){e.stopPropagation();var t=e.target.closest('button');if(!t)return;var a=t.dataset.a;
   if(a==='copy'){copySel();clearSel()}else if(a==='cut'){copySel();deleteSel()}else if(a==='dup')dupSel();else if(a==='del')deleteSel();
   else if(a==='paste'){hidePaste();pasteAt(b._x,b._y)}
-  else if(a==='clip'){hidePaste();ctxPt=[b._x,b._y];pasteFromClipboard()}
+  else if(a==='clip'){ctxPt=[b._x,b._y];if(CAN_READ){hidePaste();pasteFromClipboard()}else{b.innerHTML='<div data-pzpaste="1" contenteditable="true" style="padding:8px 12px;border:2px dashed #fff;border-radius:8px;color:#fff;font:600 14px system-ui,sans-serif;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;min-width:220px">Hier lange drücken → „Einfügen“</div>'}}
   else if(a==='text'){hidePaste();var sf=surfAt({clientX:b._x,clientY:b._y});if(sf){setMode('text');edOpen(sf,null,b._x,b._y)}}})});
 /* Größe ändern: Griff unten rechts, Ecke oben links bleibt stehen */
 var rs=null;
@@ -633,7 +633,7 @@ function lassoEnd(){if(lassoG)lassoG.remove();lassoG=null}
    Antippen: neues Textfeld; vorhandenes Textfeld antippen: bearbeiten. Fertig mit ✓, Tippen daneben oder ⌘/Strg+Enter. */
 var ed=null,edBox=document.createElement('div');
 edBox.style.cssText='position:absolute;z-index:4;display:none;flex-direction:column;align-items:flex-start;gap:4px';
-edBox.innerHTML='<textarea id="pz-ta" rows="1" spellcheck="true" style="min-width:160px;max-width:70vw;padding:4px 6px;border:2px dashed #6D3FE8;border-radius:8px;background:rgba(255,255,255,.92);outline:none;resize:none;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:600;line-height:1.25;white-space:pre;-webkit-user-select:text;user-select:text"></textarea>'+
+edBox.innerHTML='<textarea id="pz-ta" rows="1" spellcheck="true" style="min-width:160px;max-width:70vw;padding:4px 6px;border:2px dashed #6D3FE8;border-radius:8px;background:rgba(255,255,255,.92);outline:none;resize:none;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:600;line-height:1.25;white-space:pre;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default"></textarea>'+
  '<div style="display:flex;gap:4px"><button type="button" data-ed="ok" style="height:36px;padding:0 14px;border:0;border-radius:9px;background:#16192B;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer">✓ Fertig</button><button type="button" data-ed="x" style="height:36px;padding:0 12px;border:2px solid #D5DAEC;border-radius:9px;background:#fff;color:#16192B;font:600 14px system-ui,sans-serif;cursor:pointer">Abbrechen</button></div>';
 var ta=edBox.querySelector('textarea');
 ['pointerdown','pointerup','pointermove','touchmove','contextmenu'].forEach(function(t){edBox.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
@@ -664,6 +664,8 @@ function textTap(e,onOv){if(ed){edCommit();return}
  if(!onOv){var u=under(e),t=u&&u.closest(INTER);if(t&&!t.closest('#pz-bar')){fireTap(e);return}}
  var s=surfAt(e);if(!s)return;var h=textHit(s,e);edOpen(h.s,h.hit,h.x,h.y)}
 
+/* Direktes Lesen der Zwischenablage geht auf normalen Webseiten (Safari zeigt „Einfügen“), in Claude-Artefakten nicht */
+var CAN_READ=!!(navigator.clipboard&&navigator.clipboard.read)&&!window.claude&&!/claude/.test(location.hostname);
 /* ---------- Bilder einfügen ----------
    Bilder werden verkleinert und in IndexedDB abgelegt; die Notiz speichert nur einen Verweis (img:ID). */
 var IMG,idbP;
@@ -687,6 +689,8 @@ function insertImg(url,w,h){hidePops();var id='i'+Date.now().toString(36)+Math.r
 function imgMsg(t){var m=document.getElementById('pz-imsg');if(m){m.textContent=t;setTimeout(function(){m.textContent=''},4000)}}
 function hidePops(){if(typeof closePops==='function')closePops()}
 /* Zwischenablage: erst direkt lesen (geht nicht überall), sonst Einfügefeld zum langen Drücken */
+/* nach dem Einfügen: Felder zurücksetzen, Menü schließen */
+function pasteDone(){hidePaste();var b=document.getElementById('pz-pastebox');if(b){if(CAN_READ)b.hidden=true;b.innerHTML='📋 Aus der Zwischenablage: hier lange drücken und „Einfügen“ wählen.';b.blur()}closePops()}
 function pasteFromClipboard(){var box=document.getElementById('pz-pastebox');
  if(navigator.clipboard&&navigator.clipboard.read){navigator.clipboard.read().then(function(items){
    for(var i=0;i<items.length;i++){var t=items[i].types.filter(function(x){return /^image\//.test(x)})[0];if(t){return items[i].getType(t).then(function(b){readImg(new File([b],'bild',{type:t}))})}}
@@ -697,12 +701,12 @@ function pasteFromClipboard(){var box=document.getElementById('pz-pastebox');
 function insertText(t){var p=ctxPt||lastPt;ctxPt=null;var surf=surfAt({clientX:p[0],clientY:p[1]})||visible()[0];
  var it=surf.make([surf.pt({clientX:p[0],clientY:p[1]})],COLORS[st.color][0],r1(st.tw*surf.unit()),0,0,t.slice(0,2000),2);push({parts:[{s:surf,add:it}]});markDirty(surf);
  clearSel();sel={items:[{s:surf,list:[it]}]};setTimeout(selBox,0)}
-document.addEventListener('paste',function(e){var t=e.target,isBox=t&&t.id==='pz-pastebox';
+document.addEventListener('paste',function(e){var t=e.target,isBox=!!(t&&t.closest&&t.closest('[data-pzpaste]'));
  if(!isBox&&t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
  var it=e.clipboardData&&e.clipboardData.items;if(!it)return;
- for(var i=0;i<it.length;i++){if(/^image\//.test(it[i].type)){e.preventDefault();readImg(it[i].getAsFile());var b=document.getElementById('pz-pastebox');if(b){b.hidden=true;b.textContent=''}return}}
+ for(var i=0;i<it.length;i++){if(/^image\//.test(it[i].type)){e.preventDefault();readImg(it[i].getAsFile());pasteDone();return}}
  var tx=(e.clipboardData.getData('text/plain')||'').trim(),act_=st.mode!=='off'||ovHost();
- if(isBox){e.preventDefault();var bx=document.getElementById('pz-pastebox');bx.hidden=true;if(tx)insertText(tx);else imgMsg('Die Zwischenablage ist leer.');return}
+ if(isBox){e.preventDefault();pasteDone();if(tx)insertText(tx);else imgMsg('Die Zwischenablage ist leer.');return}
  /* kein Bild: erst eigene Zwischenablage (kopierte Striche), sonst Text als Textfeld */
  if(clip&&act_){e.preventDefault();pasteAt(lastPt[0],lastPt[1])}else if(tx&&act_){e.preventDefault();insertText(tx)}});
 document.addEventListener('dragover',function(e){if(e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],'Files')>=0)e.preventDefault()});
@@ -868,7 +872,7 @@ B('id="pz-gbtn"','Geodreieck (Umschalt+G)','Geodreieck',ic('<path d="M3 18h18L12
 B('id="pz-rbtn"','Lineal mit Winkelanzeige (G)','Lineal',ic('<rect x="2" y="8" width="20" height="8" rx="1.5" transform="rotate(-30 12 12)"/><path d="M7.5 13.8l-1-1.7M10.6 12l-1-1.7M13.7 10.2l-1-1.7M16.8 8.4l-1-1.7" transform="rotate(0)"/>'))+
 '<div id="pz-cpop" class="pz-pop" hidden><p class="pz-hint">Ersetzt die gewählte deiner 4 Farben.</p><div class="pz-grid">'+PALETTE.map(function(c){return '<button type="button" data-pc="'+c+'" style="background:'+c+'" aria-label="Farbe '+c+'"></button>'}).join('')+'</div><label><input type="color" id="pz-ccustom"> Eigene Farbe</label></div>'+
 '<div id="pz-spop" class="pz-pop" hidden><p class="pz-hint">Antippen, dann auf die Seite tippen. Größe über den Punkt-Knopf.</p><div class="pz-grid">'+STICKERS.map(function(t){return '<button type="button" data-st="'+t+'" aria-label="Sticker '+t+'">'+t+'</button>'}).join('')+'</div><p class="pz-hint" style="margin-top:6px">Weihnachten</p><div class="pz-grid">'+Object.keys(XMAS).map(function(id){return '<button type="button" data-st="svg:'+id+'" aria-label="Weihnachts-Sticker"><img src="'+xmUrl(id)+'" alt="" style="width:26px;height:26px"></button>'}).join('')+XMAS_EMOJI.map(function(t){return '<button type="button" data-st="'+t+'" aria-label="Sticker '+t+'">'+t+'</button>'}).join('')+'</div><div class="pz-badges">'+BADGES.map(function(t){return '<button type="button" data-st="'+t+'">'+t+'</button>'}).join('')+'</div></div>'+
-'<div id="pz-ipop" class="pz-pop" hidden><p class="pz-hint">Bild einfügen</p><label class="pz-ibig" style="display:flex;align-items:center;gap:8px;margin:8px 0;padding:10px;border-radius:10px;background:#F1F3FB;cursor:pointer">🖼️ Foto oder Datei wählen<input type="file" id="pz-ifile" accept="image/*" style="display:none"></label><button type="button" id="pz-iclip" style="width:100%!important;height:auto!important;display:flex!important;justify-content:flex-start;gap:8px;padding:10px!important;font:600 14px system-ui,sans-serif;border-radius:10px">📋 Aus der Zwischenablage</button><div id="pz-pastebox" contenteditable="true" hidden style="margin-top:8px;padding:10px;border:2px dashed #6D3FE8;border-radius:10px;font:500 13px system-ui,sans-serif;color:#5B6178;-webkit-user-select:text;user-select:text">Hier lange drücken und „Einfügen“ wählen.</div><p class="pz-hint" style="margin-top:8px">Am Mac auch: ⌘V oder Bild auf die Seite ziehen.</p><p class="pz-hint" id="pz-imsg" style="color:#d32f2f"></p></div>'+
+'<div id="pz-ipop" class="pz-pop" hidden><p class="pz-hint">Bild einfügen</p><label class="pz-ibig" style="display:flex;align-items:center;gap:8px;margin:8px 0;padding:10px;border-radius:10px;background:#F1F3FB;cursor:pointer">🖼️ Foto oder Datei wählen<input type="file" id="pz-ifile" accept="image/*" style="display:none"></label>'+(CAN_READ?'<button type="button" id="pz-iclip" style="width:100%!important;height:auto!important;display:flex!important;justify-content:flex-start;gap:8px;padding:10px!important;font:600 14px system-ui,sans-serif;border-radius:10px">📋 Aus der Zwischenablage</button>':'')+'<div id="pz-pastebox" data-pzpaste="1" contenteditable="true"'+(CAN_READ?' hidden':'')+' style="margin-top:8px;padding:10px;border:2px dashed #6D3FE8;border-radius:10px;font:500 13px system-ui,sans-serif;color:#5B6178;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default">📋 Aus der Zwischenablage: hier lange drücken und „Einfügen“ wählen.</div><p class="pz-hint" style="margin-top:8px">Am Mac auch: ⌘V oder Bild auf die Seite ziehen.</p><p class="pz-hint" id="pz-imsg" style="color:#d32f2f"></p></div>'+
 '<div id="pz-wpop" hidden><div id="pz-wlab"></div><input type="range" id="pz-wrange" min="1" max="30" step="1" aria-label="Strichstärke"><div class="pz-prev"><span id="pz-wprev"></span></div></div>'+
 '</div>';
 document.body.appendChild(bar);
