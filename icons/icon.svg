@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#1F2933"/>
+<rect x="96" y="96" width="150" height="150" rx="26" fill="#2447D6"/>
+<rect x="266" y="96" width="150" height="150" rx="26" fill="#E07B1F"/>
+<rect x="96" y="266" width="150" height="150" rx="26" fill="#A23B24"/>
+<rect x="266" y="266" width="150" height="150" rx="26" fill="#2F5BD0"/>
+<text x="171" y="196" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="84" fill="#fff">+</text>
+<text x="341" y="196" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="84" fill="#fff">÷</text>
+<path d="M131 386 L131 330 L151 316 L151 386 Z M161 386 L161 300 L181 300 L181 386 Z M191 386 L191 340 L211 330 L211 386 Z" fill="#fff"/>
+<path d="M300 336 L382 336 L376 392 L306 392 Z" fill="#fff"/>
+<rect x="326" y="296" width="30" height="48" rx="4" fill="#fff" stroke="#2F5BD0" stroke-width="6"/>
+</svg>
