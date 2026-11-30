@@ -680,6 +680,8 @@ function showPaste(x,y,full){if(!clip&&!full)return;var host=hostEl();if(pasteBa
  pasteBar._x=x;pasteBar._y=y;pasteBar.style.display='flex';var H=hostR(),bw=pasteBar.offsetWidth||300,lx=Math.max(8,Math.min(x-bw/2,innerWidth-bw-8)),ly=y-64<8?y+24:y-64;
  pasteBar.style.left=(lx-H.left)+'px';pasteBar.style.top=(ly-H.top)+'px'}
 function hidePaste(){pasteBar.style.display='none'}
+/* Menü schließen, sobald irgendwo anders hingetippt wird (auch ohne aktives Werkzeug) */
+document.addEventListener('pointerdown',function(e){if(pasteBar.style.display!=='none'&&!pasteBar.contains(e.target))hidePaste()},true);
 function inSel(e){if(!sel)return false;var H=hostR(),x=e.clientX-H.left,y=e.clientY-H.top;return x>=sel.b[0]&&x<=sel.b[2]&&y>=sel.b[1]&&y<=sel.b[3]}
 /* Lage der Ebene, in der Auswahl, Leisten und Textfeld liegen (robust bei Scrollen und Zoomen) */
 function hostR(){return hostEl().getBoundingClientRect()}
