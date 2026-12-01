@@ -186,3 +186,34 @@ ol.heft .btn { margin-top: 8px; }
   ol.heft > li { break-inside: avoid; }
   ol.heft .loes[hidden] { display: none; }
 }
+
+/* Stellenwerttafel */
+table.tafel { border-collapse: collapse; margin: 10px 0; font-size: 28px; }
+table.tafel th { padding: 4px 6px; font-size: 20px; color: var(--grau); font-weight: 700; min-width: 46px; text-align: center; }
+table.tafel td { border: 2px solid var(--linie); text-align: center; min-width: 54px; height: 52px; background: #fff; }
+table.tafel td.komma, table.tafel.eingabe td.komma { border: 0; background: transparent; font-weight: 700; min-width: 22px; padding: 0 2px; }
+table.tafel.eingabe td { border: 0; padding: 0 3px; background: transparent; }
+table.tafel.eingabe th { min-width: 70px; }
+.feld.klein { min-width: 64px; width: 64px; padding: 6px 4px; text-align: center; font-size: 30px; }
+.hilfe-kopf { margin: 14px 0 4px; font-size: 18px; border-top: 1px solid #ecd9a0; padding-top: 10px; }
+.zstrahl { display: block; width: 100%; max-width: 720px; height: auto; margin: 8px 0 4px; color: var(--text); }
+.themakarte.gruppe { border-width: 2.5px; }
+
+/* Grafiken (SVG) */
+svg.grafik{display:block;width:100%;max-width:420px;height:auto;margin:8px 0;color:var(--text,#1f2937)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.tasten .btn.minus{grid-column:1/-1;min-height:56px;font-size:22px}
+
+svg.grafik.koord{max-width:380px}
+svg.grafik.winkelart{max-width:280px}
+svg.grafik.quader,svg.grafik.rechteck,svg.grafik.lform{max-width:340px}
+
+.pkt{font-weight:700;font-size:16px;white-space:nowrap}
+.plus{color:#0f766e;font-weight:700}
+.punktebox{background:var(--karte,#fff);border:2px solid var(--linie,#ddd);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.pb-kopf{display:flex;justify-content:space-between;font-size:18px;margin-bottom:6px}
+.pb-info{font-size:14px;color:#555;margin-top:6px}
+.pb-code{margin-top:8px;font-size:15px}
+.pb-code summary{cursor:pointer}
+.codezeile{font-size:22px;letter-spacing:2px}
+#codefeld{font-size:18px;padding:8px;border:2px solid var(--linie,#ccc);border-radius:10px;width:140px;text-transform:uppercase}

@@ -90,6 +90,17 @@
     // 7: 'Klasse 7',   <- für Jahrgang 7 einfach einkommentieren
   };
 
+
+  /* ---------- Oberthemen (Kacheln auf der Startseite) ----------
+     Jedes Thema unten hat ein Feld gruppe: '<id>'. Neue Oberthemen hier ergänzen. */
+  window.GRUPPEN = [
+    { id: 'rechnen5', ord: 2, klasse: 5, icon: '🧮', titel: 'Grundrechenarten', kurz: 'Einmaleins, Rest, schriftlich rechnen' },
+    { id: 'runden5', ord: 3, klasse: 5, icon: '📏', titel: 'Runden und Größen', kurz: 'Runden, Überschlag, Einheiten umrechnen' },
+    { id: 'teilbarkeit', ord: 1, klasse: 6, icon: '🔢', titel: 'Teilbarkeit', kurz: 'Teilbarkeitsregeln 2, 3, 4, 5, 9, 10' },
+    { id: 'brueche', ord: 2, klasse: 6, icon: '🍕', titel: 'Brüche', kurz: 'Erweitern, kürzen, vergleichen' },
+    { id: 'dezimal', ord: 3, klasse: 6, icon: '🔟', titel: 'Dezimalzahlen', kurz: 'Stellenwerte, Vergleichen, Runden, Rechnen' },
+  ];
+
   const THEMEN = [];
 
   /* ============================================================
@@ -99,6 +110,7 @@
   /* 1 Einmaleins */
   THEMEN.push({
     id: 'einmaleins',
+    gruppe: 'rechnen5',
     klasse: 5,
     icon: '✖️',
     titel: 'Einmaleins',
@@ -133,6 +145,7 @@
   /* 2 Geteilt rechnen mit Rest */
   THEMEN.push({
     id: 'rest',
+    gruppe: 'rechnen5',
     klasse: 5,
     icon: '➗',
     titel: 'Geteilt rechnen mit Rest',
@@ -165,6 +178,7 @@
   /* 3 Schriftlich addieren und subtrahieren */
   THEMEN.push({
     id: 'schriftl-addsub',
+    gruppe: 'rechnen5',
     klasse: 5,
     icon: '➕',
     titel: 'Schriftlich addieren und subtrahieren',
@@ -252,6 +266,7 @@
   }
   THEMEN.push({
     id: 'schriftl-mal',
+    gruppe: 'rechnen5',
     klasse: 5,
     icon: '✖️',
     titel: 'Schriftlich multiplizieren',
@@ -280,6 +295,7 @@
   /* 5 Schriftlich dividieren */
   THEMEN.push({
     id: 'schriftl-geteilt',
+    gruppe: 'rechnen5',
     klasse: 5,
     icon: '➗',
     titel: 'Schriftlich dividieren',
@@ -315,6 +331,7 @@
   };
   THEMEN.push({
     id: 'groessen',
+    gruppe: 'runden5',
     klasse: 5,
     icon: '📏',
     titel: 'Größen umrechnen',
@@ -380,6 +397,7 @@
   }
   THEMEN.push({
     id: 'runden',
+    gruppe: 'runden5',
     klasse: 5,
     icon: '🎯',
     titel: 'Runden und Überschlag',
@@ -417,10 +435,11 @@
   /* 8 Teilbarkeit */
   THEMEN.push({
     id: 'teilbarkeit',
+    gruppe: 'teilbarkeit',
     klasse: 6,
     icon: '🔢',
-    titel: 'Teilbarkeit',
-    kurz: 'Teilbarkeitsregeln 2, 3, 4, 5, 9, 10',
+    titel: 'Teilbarkeitsregeln',
+    kurz: 'Durch 2, 3, 4, 5, 9, 10 teilbar?',
     hilfe: `
       <p><b>Durch 2:</b> letzte Ziffer ist 0, 2, 4, 6 oder 8.</p>
       <p><b>Durch 5:</b> letzte Ziffer ist 0 oder 5.</p>
@@ -495,6 +514,7 @@
   }
   THEMEN.push({
     id: 'brueche-ek',
+    gruppe: 'brueche',
     klasse: 6,
     icon: '🍕',
     titel: 'Brüche erweitern und kürzen',
@@ -545,77 +565,7 @@
     },
   });
 
-  /* 10 Dezimalzahlen vergleichen und runden */
-  function runden2(v, kEin, kAus) {
-    // v ganze Zahl mit kEin Nachkommastellen → auf kAus Stellen runden
-    const p = Math.pow(10, kEin - kAus);
-    return Math.floor((v + p / 2) / p);
-  }
-  const NK = { 0: 'ganze Zahlen', 1: 'Zehntel', 2: 'Hundertstel' };
-  THEMEN.push({
-    id: 'dezimal-vr',
-    klasse: 6,
-    icon: '🔟',
-    titel: 'Dezimalzahlen vergleichen und runden',
-    kurz: 'Größer, kleiner, gleich – und runden',
-    hilfe: `
-      <p><b>Vergleichen:</b> Vergleiche zuerst die ganzen Zahlen, dann Zehntel, dann Hundertstel …</p>
-      <p><b>Tipp:</b> Hänge Nullen an, bis beide gleich viele Nachkommastellen haben.<br>
-      0,5 = 0,50 und 0,35 → 50 Hundertstel &gt; 35 Hundertstel, also 0,5 &gt; 0,35.</p>
-      <p><b>Runden:</b> Schau auf die Ziffer direkt hinter der Rundungsstelle.<br>
-      0–4 abrunden, 5–9 aufrunden. 4,567 auf Hundertstel gerundet: 4,57.</p>`,
-    aufgabe(s) {
-      if (s === 1) {
-        let a, b;
-        do { a = ri(10, 99); b = ri(10, 99); } while (a === b && Math.random() < 0.8);
-        const ax = dez(a, 1), ay = dez(b, 1);
-        const z = a < b ? '<' : a > b ? '>' : '=';
-        return W(`Setze das richtige Zeichen:<br><b>${ax} &nbsp;○&nbsp; ${ay}</b>`, ['<', '=', '>'], z,
-          `Vergleiche zuerst die ganzen Zahlen, dann die Zehntel.<br>${ax} ${z} ${ay}`);
-      }
-      if (s === 2) {
-        const v = ri(1, 3);
-        if (v === 1) {
-          const gleich = Math.random() < 0.2;
-          if (gleich) {
-            const x = ri(1, 9) * 10 + ri(0, 9) * 100;
-            const ax = dez(x, 2), ay = disp(x);
-            return W(`Setze das richtige Zeichen:<br><b>${ax} &nbsp;○&nbsp; ${ay}</b>`, ['<', '=', '>'], '=',
-              `Eine Null am Ende ändert den Wert nicht: ${ax} = ${ay}.`);
-          }
-          const x = ri(100, 900);
-          let y = x + ri(-40, 40);
-          if (y === x || y < 10) y = x + 7;
-          const ax = disp(x), ay = disp(y);
-          const z = x < y ? '<' : '>';
-          return W(`Setze das richtige Zeichen:<br><b>${ax} &nbsp;○&nbsp; ${ay}</b>`, ['<', '=', '>'], z,
-            `Gleiche die Stellenzahl an: ${dez(x, 2)} und ${dez(y, 2)}.<br>${x} Hundertstel ${z} ${y} Hundertstel, also ${ax} ${z} ${ay}.`);
-        }
-        const kAus = pick([0, 1]);
-        const v2 = ri(101, 9999);
-        const e = runden2(v2, 2, kAus);
-        const dg = kAus === 0 ? Math.floor(v2 / 10) % 10 : v2 % 10;
-        return Z(`Runde ${dez(v2, 2)} auf ${NK[kAus]}.`, dez(e, kAus),
-          `Die Ziffer hinter der Rundungsstelle ist ${dg}. ${dg < 5 ? 'Ab' : 'Auf'}runden.<br>${dez(v2, 2)} ≈ ${dez(e, kAus)}`);
-      }
-      if (Math.random() < 0.5) {
-        const kAus = pick([1, 2]);
-        const v3 = ri(1001, 99999);
-        const e = runden2(v3, 3, kAus);
-        const dg = kAus === 1 ? Math.floor(v3 / 10) % 10 : v3 % 10;
-        return Z(`Runde ${dez(v3, 3)} auf ${NK[kAus]}.`, dez(e, kAus),
-          `Die Ziffer hinter der Rundungsstelle ist ${dg}. ${dg < 5 ? 'Ab' : 'Auf'}runden.<br>${dez(v3, 3)} ≈ ${dez(e, kAus)}`);
-      }
-      const set = new Set();
-      while (set.size < 4) set.add(ri(100, 999));
-      const werte = [...set];
-      const gross = Math.random() < 0.5;
-      const ziel = gross ? Math.max(...werte) : Math.min(...werte);
-      const opts = werte.map(disp);
-      return W(`Welche Zahl ist die ${gross ? 'größte' : 'kleinste'}?`, opts, disp(ziel),
-        `Gleiche die Stellen an: ${[...werte].sort((a, b) => a - b).map((x) => dez(x, 2)).join(' &lt; ')}<br>Die ${gross ? 'größte' : 'kleinste'} Zahl ist ${disp(ziel)}.`);
-    },
-  });
-
+  // Für weitere Dateien (themen-dezimal.js usw.): gleiche Helfer verwenden
+  window.TH = { ri, pick, shuffle, gcd, fmt, dez, disp, br, quersumme, spalte, Z, F, B, W, M };
   window.THEMEN = THEMEN;
 })();
