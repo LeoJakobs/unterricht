@@ -537,9 +537,11 @@ function openBlatt(s){if(!s||!s.wrap)return;clearSel();hidePaste();if(st.tafel)s
  var src=s.wrap.querySelector('.sheet')||s.wrap.firstElementChild,cl=src.cloneNode(true);cl.classList.add('pz-clone');
  bv.className=s.wrap.className;
  bv.innerHTML='';bv.appendChild(cl);
- var ov=s.g.parentNode;bOld={s:s,ov:ov,box:s.box};bv.appendChild(ov);s.box=function(){return bv.getBoundingClientRect()};
+ var ov=s.g.parentNode;bOld={s:s,ov:ov,box:s.box,m:st.mode,ph:panel.hidden};bv.appendChild(ov);s.box=function(){return bv.getBoundingClientRect()};
  st.blatt=s;blatt.hidden=false;if(st.mode==='off'||st.mode==='erase'&&false)st.mode='pen';openPanel();bfit(innerWidth<innerHeight);sync()}
-function closeBlatt(){if(!st.blatt)return;setTimeout(gScale,0);clearSel();hidePaste();var o=bOld;o.s.wrap.appendChild(o.ov);o.s.box=o.box;bv.innerHTML='';st.blatt=null;blatt.hidden=true;bOld=null;act=null;sync()}
+function closeBlatt(){if(!st.blatt)return;setTimeout(gScale,0);clearSel();hidePaste();var o=bOld;o.s.wrap.appendChild(o.ov);o.s.box=o.box;bv.innerHTML='';st.blatt=null;blatt.hidden=true;bOld=null;act=null;bt={};bt0=null;
+ /* Modus von vorher wiederherstellen: war der Stift aus, ist er wieder aus und die Seite scrollt normal */
+ if(o.m==='off'){st.mode='off';if(o.ph){panel.hidden=true;fab.setAttribute('aria-expanded','false')}}sync()}
 document.getElementById('pz-bclose').onclick=closeBlatt;
 document.getElementById('pz-bfit').onclick=function(){bfit(false)};
 document.getElementById('pz-bwide').onclick=function(){bfit(true)};
