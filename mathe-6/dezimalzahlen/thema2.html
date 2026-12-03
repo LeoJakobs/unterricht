@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#2447D6">
 <meta name="apple-mobile-web-app-title" content="Dezimalzahlen">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ueben.css">
 <style>.sheetwrap .sheet.cb *{box-sizing:content-box}</style>
 </head>
 <body>
@@ -24,7 +25,7 @@
 <svg viewBox="0 0 180 160" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M10 112h160" stroke-width="3"/><path d="M162 104l10 8-10 8" stroke-width="3"/><path d="M20 100v24M84 100v24M148 100v24" stroke-width="3"/><path d="M32.8 106v12M45.6 106v12M58.4 106v12M71.2 106v12M96.8 106v12M109.6 106v12M122.4 106v12M135.2 106v12" stroke-width="2"/><circle cx="109.6" cy="112" r="6" fill="#fff" stroke="none"/><text x="90" y="72" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-size="58" font-weight="700" fill="#fff" stroke="none">0,7</text></svg>
 </div></header>
 <div class="wrap">
-<nav class="jump" aria-label="Ansicht"><a href="#erklaerung" id="tab-e">Erklärung</a><a href="#arbeitsplan" id="tab-a">Arbeitsplan</a></nav>
+<nav class="jump" aria-label="Ansicht"><a href="#erklaerung" id="tab-e">Erklärung</a><a href="#arbeitsplan" id="tab-a">Arbeitsplan</a><a href="#ueben" id="tab-u">Üben</a></nav>
 <main>
 <section class="sec" id="anim" style="margin-top:0">
 <div class="seg" id="scnbtns" role="group" aria-label="Teil der Erklärung"></div>
@@ -51,6 +52,8 @@
 <div class="seg" id="weg" role="group" aria-label="Weg wählen">
 <button type="button" data-w="orange" aria-pressed="true">Orange/Pink</button>
 <button type="button" data-w="foerder" aria-pressed="false">Förderweg</button>
+<button type="button" data-w="blatt" aria-pressed="false">Arbeitsblatt</button>
+<button type="button" data-w="loesung" aria-pressed="false">Lösung Arbeitsblatt</button>
 </div>
 <div class="pdfrow">
 <button type="button" class="pdf" id="pdfsave" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>PDF speichern</button>
@@ -318,25 +321,258 @@
     <div style="font-size: 8.5pt; color: #444444; margin-top: 4px">Lösungen nutze ich erst <b>nach</b> der Aufgabe – zum Kontrollieren.</div>
   </div>
 </div></div></div></div></div>
+<div class="sheets" id="w-blatt" hidden><div class="sh"><h3>Seite 1 · Orange</h3><div class="sheetwrap" data-sheet><style>#t2blatt0 a{color:#2f6fd6}
+#t2blatt0 a:hover{color:#1d4fa3}
+#t2blatt0 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.05}
+#t2blatt0 .fr > span:first-child{border-bottom:1.4px solid currentColor;padding:0 3px 1px}
+#t2blatt0 .fr > span:last-child{padding:1px 3px 0}
+#t2blatt0 .big .fr{font-size:13pt}
+#t2blatt0 .bsp{font-size:8pt;font-weight:700;color:#555555;letter-spacing:0.05em;margin-right:6px}
+#t2blatt0 .bx{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #555555;border-radius:3px;vertical-align:middle;font-weight:700;color:#1f5fbf;font-size:11.5pt;box-sizing:border-box}
+#t2blatt0 .fr.bxf > span:first-child{padding:0 2px 3px;white-space:nowrap}
+#t2blatt0 .fr.bxf > span:last-child{padding:3px 2px 0}
+#t2blatt0 .sec{display:flex;align-items:center;gap:10px;margin:0 0 7px}
+#t2blatt0 .sec .no{flex:0 0 auto;border:1.5px solid #333333;border-radius:4px;padding:2px 8px;font-weight:700;font-size:9.5pt;letter-spacing:0.04em}
+#t2blatt0 .sec .tx{font-size:11.5pt;font-weight:700}
+#t2blatt0 .items{display:grid;gap:12px 20px;margin-left:4px}
+#t2blatt0 .it{display:flex;align-items:center;gap:7px;font-size:12pt}
+#t2blatt0 .it .l{font-weight:700;width:18px}
+#t2blatt0 .big .fr{font-size:13pt}
+#t2blatt0 .mus{border:2px solid #333333;border-radius:8px;padding:10px 16px 12px;margin:0 0 22px;position:relative}
+#t2blatt0 .mus .lab{position:absolute;top:-10px;left:12px;background:#ffffff;padding:0 6px;font-size:8.5pt;font-weight:700;letter-spacing:0.08em}
+#t2blatt0 .grid{height:44px;flex:1;min-width:120px;background-image:linear-gradient(#d6d6d6 1px,transparent 1px),linear-gradient(90deg,#d6d6d6 1px,transparent 1px);background-size:14px 14px;border:1px solid #d6d6d6}
+#t2blatt0 .sl{color:#1f5fbf;font-weight:700}
+#t2blatt0 .heft{border:1.5px dashed #777777;border-radius:8px;padding:8px 14px 10px}
+#t2blatt0 .bogen .bx{width:19px;height:19px;font-size:9.5pt}
+#t2blatt0 .ln{display:inline-block;min-width:78px;border-bottom:1.5px solid #555555;text-align:center;font-weight:700;color:#1f5fbf;height:22px;line-height:22px;vertical-align:bottom}
+#t2blatt0 .ln.w{min-width:240px}
+#t2blatt0 .ln.m{min-width:130px}
+#t2blatt0 .ln.s{min-width:54px}
+#t2blatt0 .bxf .bx{height:22px}
+#t2blatt0 .items{gap:7px 20px}
+#t2blatt0 .mus{margin:0 0 14px;padding:8px 16px 10px}
+#t2blatt0 table.st th,#t2blatt0 table.st td{height:24px}
+#t2blatt0 table.st{border-collapse:collapse;font-size:12pt}
+#t2blatt0 table.st th,#t2blatt0 table.st td{border:1.4px solid #333333;width:34px;text-align:center;padding:0}
+#t2blatt0 table.st th{font-size:9.5pt;background:#f2f2f2}
+#t2blatt0 table.st th.n{color:#1f5fbf}
+#t2blatt0 table.st td.lab{width:auto;padding:0 8px;text-align:left;font-weight:700;border:none}
+#t2blatt0 table.st td.v{color:#1f5fbf;font-weight:700}
+#t2blatt0 table.st td.wd{width:auto;min-width:260px;text-align:left;padding:0 8px;font-size:10.5pt;color:#1f5fbf}
+#t2blatt0 .bx.w2{width:40px}
+#t2blatt0 .bx.w3{width:52px}
+#t2blatt0 .lvl{display:inline-block;color:#ffffff;font-weight:700;font-size:8pt;letter-spacing:0.08em;padding:4px 10px;border-radius:3px}
+#t2blatt0 .cmp{font-size:12.5pt;white-space:nowrap}
+#t2blatt0 .cmp .bx{width:26px;height:24px;vertical-align:middle;margin:0 4px;font-size:13pt;line-height:22px}
+#t2blatt0 .ln.xl{min-width:300px;text-align:left;padding-left:6px}
+#t2blatt0 .ck2{display:inline-block;width:15px;height:15px;border:1.5px solid #555555;border-radius:2px;vertical-align:middle;margin:0 3px 0 8px;text-align:center;line-height:13px;font-size:11pt;color:#1f5fbf;font-weight:700}</style><div id="t2blatt0" class="sheet"><div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 49px 42px; background: #ffffff; color: #1a1a1a; font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.38; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start">
+    <span><span style="display: inline-block; border: 1.5px solid #333333; color: #1a1a1a; font-weight: 700; font-size: 8pt; letter-spacing: 0.08em; padding: 4px 10px">ÜBEN</span> <span class="lvl" style="background: #e07a2e">ORANGE</span></span>
+    <span style="font-size: 9pt; color: #555555; margin-top: 4px">Name: ______________________ &nbsp; Datum: __________</span>
+  </div>
+  <h1 style="font-size: 18pt; margin: 6px 0 2px">Dezimalzahlen vergleichen und runden</h1>
+  <p style="color: #555555; font-size: 9.5pt; margin: 0 0 12px">Vorderseite: Orange · Buch S. 62–65</p>
+<div class="mus"><span class="lab">MUSTER – SO GEHT'S</span><div style="display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px; margin-top: 4px; font-size: 10pt">
+<div><div style="display: flex; gap: 10px; align-items: center"><div style="font-family: 'Courier New', monospace; font-size: 12pt; font-weight: 700; line-height: 1.2">3,<u>4</u>7<br>3,<u>5</u>0</div><div>Komma unter Komma, von <b>links</b> vergleichen: 4 &lt; 5<br>→ <b>3,47 &lt; 3,5</b></div></div></div>
+<div>Am Zahlenstrahl liegt die <b>größere</b> Zahl weiter <b>rechts</b>.<br>Zwischen 2 und 3 sind 10 Teile:<br>ein Teil = 0,1.</div>
+<div>Runden auf Zehntel:<br><span style="font-size: 12pt">2,6<u>8</u> ≈ <b>2,7</b></span><br>Ziffer danach 0–4: abrunden,<br><b>5–9: aufrunden</b>.</div></div></div><div style="margin: 0 0 21px"><div class="sec"><span class="no">1</span><span class="tx">Setze &lt;, &gt; oder = ein.</span></div><div class="items" style="grid-template-columns: repeat(4, minmax(0, 1fr))"><div class="it"><span class="l">a)</span><span class="cmp">0,7<span class="bx"></span>0,5</span></div><div class="it"><span class="l">b)</span><span class="cmp">2,3<span class="bx"></span>2,31</span></div><div class="it"><span class="l">c)</span><span class="cmp">4,08<span class="bx"></span>4,8</span></div><div class="it"><span class="l">d)</span><span class="cmp">0,6<span class="bx"></span>0,60</span></div><div class="it"><span class="l">e)</span><span class="cmp">5,19<span class="bx"></span>5,2</span></div><div class="it"><span class="l">f)</span><span class="cmp">12,05<span class="bx"></span>12,005</span></div><div class="it"><span class="l">g)</span><span class="cmp">0,99<span class="bx"></span>1</span></div><div class="it"><span class="l">h)</span><span class="cmp">7,4<span class="bx"></span>7,399</span></div></div></div><div style="margin: 0 0 21px"><div class="sec"><span class="no">2</span><span class="tx">Ordne der Größe nach. Beginne mit der kleinsten Zahl.</span></div><div style="display: flex; flex-direction: column; gap: 12px; margin-left: 30px; font-size: 12pt"><div style="display: flex; align-items: flex-end; gap: 10px"><b>a)</b><span style="white-space: nowrap; min-width: 220px">0,5 · 0,35 · 0,7 · 0,08</span>→ <span class="ln xl"></span></div><div style="display: flex; align-items: flex-end; gap: 10px"><b>b)</b><span style="white-space: nowrap; min-width: 220px">2,4 · 2,04 · 2,44 · 2,404</span>→ <span class="ln xl"></span></div></div></div><div style="margin: 0 0 21px"><div class="sec"><span class="no">3</span><span class="tx">Finde eine Zahl, die dazwischen liegt.</span></div><div class="items" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>0,3 &lt; <span class="ln s"></span> &lt; 0,4</div><div class="it"><span class="l">b)</span>1,7 &lt; <span class="ln s"></span> &lt; 1,8</div><div class="it"><span class="l">c)</span>2,5 &lt; <span class="ln s"></span> &lt; 2,51</div></div></div><div style="margin: 0 0 21px"><div class="sec"><span class="no">4</span><span class="tx">Lies die Zahlen ab. Trage dann 2,4 und 2,75 mit einem Pfeil ein.</span></div><div style="display: flex; align-items: center; gap: 14px"><svg width="500" height="78" viewBox="0 0 500 78" aria-hidden="true" style="display:block"><line x1="12" y1="40" x2="490" y2="40" stroke="#1a1a1a" stroke-width="1.6"/><path d="M490 35 L498 40 L490 45Z" fill="#1a1a1a"/><line x1="24.0" y1="29" x2="24.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><line x1="69.2" y1="34" x2="69.2" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="114.4" y1="34" x2="114.4" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="159.6" y1="34" x2="159.6" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="204.8" y1="34" x2="204.8" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="250.0" y1="29" x2="250.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><line x1="295.2" y1="34" x2="295.2" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="340.4" y1="34" x2="340.4" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="385.6" y1="34" x2="385.6" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="430.8" y1="34" x2="430.8" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="476.0" y1="29" x2="476.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><text x="24.0" y="67" text-anchor="middle" font-size="13" font-family="Arial">2</text><text x="250.0" y="67" text-anchor="middle" font-size="13" font-family="Arial">2,5</text><text x="476.0" y="67" text-anchor="middle" font-size="13" font-family="Arial">3</text><path d="M69.2 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="69.2" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">A</text><path d="M295.2 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="295.2" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">B</text><path d="M430.8 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="430.8" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">C</text></svg><div style="display: flex; flex-direction: column; gap: 6px; font-size: 11.5pt"><span><b>A</b> = <span class="ln s"></span></span><span><b>B</b> = <span class="ln s"></span></span><span><b>C</b> = <span class="ln s"></span></span></div></div></div><div style="margin: 0 0 10px"><div class="sec"><span class="no">5</span><span class="tx">Runde.</span></div><div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 20px; margin-left: 30px"><div><b>auf Zehntel</b></div><div><b>auf Einer</b></div><div><b>auf Hundertstel</b></div><div>3,46 ≈ <span class="ln s"></span></div><div>4,6 ≈ <span class="ln s"></span></div><div>2,345 ≈ <span class="ln s"></span></div><div>0,82 ≈ <span class="ln s"></span></div><div>9,49 ≈ <span class="ln s"></span></div><div>0,618 ≈ <span class="ln s"></span></div><div>12,349 ≈ <span class="ln s"></span></div><div>0,5 ≈ <span class="ln s"></span></div><div>5,071 ≈ <span class="ln s"></span></div><div>7,95 ≈ <span class="ln s"></span></div><div>19,7 ≈ <span class="ln s"></span></div><div>3,996 ≈ <span class="ln s"></span></div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">6</span><span class="tx">Runde auf ganze Euro.</span></div><div class="items" style="grid-template-columns: repeat(4, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>2,49 € ≈ <span class="ln s"></span></div><div class="it"><span class="l">b)</span>7,50 € ≈ <span class="ln s"></span></div><div class="it"><span class="l">c)</span>0,95 € ≈ <span class="ln s"></span></div><div class="it"><span class="l">d)</span>19,99 € ≈ <span class="ln s"></span></div></div></div><div class="heft"><div style="font-weight: 700; font-size: 10.5pt; margin-bottom: 6px">Fürs Heft: a) Ordne. &nbsp;b)–d) Runde auf Zehntel.</div><div class="items" style="grid-template-columns: repeat(4, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>1,2 · 1,02 · 1,22 · 1,202</div><div class="it"><span class="l">b)</span>6,74</div><div class="it"><span class="l">c)</span>2,05</div><div class="it"><span class="l">d)</span>9,96</div></div></div>
+</div></div></div></div><div class="sh"><h3>Seite 2 · Pink</h3><div class="sheetwrap" data-sheet><style>#t2blatt1 a{color:#2f6fd6}
+#t2blatt1 a:hover{color:#1d4fa3}
+#t2blatt1 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.05}
+#t2blatt1 .fr > span:first-child{border-bottom:1.4px solid currentColor;padding:0 3px 1px}
+#t2blatt1 .fr > span:last-child{padding:1px 3px 0}
+#t2blatt1 .big .fr{font-size:13pt}
+#t2blatt1 .bsp{font-size:8pt;font-weight:700;color:#555555;letter-spacing:0.05em;margin-right:6px}
+#t2blatt1 .bx{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #555555;border-radius:3px;vertical-align:middle;font-weight:700;color:#1f5fbf;font-size:11.5pt;box-sizing:border-box}
+#t2blatt1 .fr.bxf > span:first-child{padding:0 2px 3px;white-space:nowrap}
+#t2blatt1 .fr.bxf > span:last-child{padding:3px 2px 0}
+#t2blatt1 .sec{display:flex;align-items:center;gap:10px;margin:0 0 7px}
+#t2blatt1 .sec .no{flex:0 0 auto;border:1.5px solid #333333;border-radius:4px;padding:2px 8px;font-weight:700;font-size:9.5pt;letter-spacing:0.04em}
+#t2blatt1 .sec .tx{font-size:11.5pt;font-weight:700}
+#t2blatt1 .items{display:grid;gap:12px 20px;margin-left:4px}
+#t2blatt1 .it{display:flex;align-items:center;gap:7px;font-size:12pt}
+#t2blatt1 .it .l{font-weight:700;width:18px}
+#t2blatt1 .big .fr{font-size:13pt}
+#t2blatt1 .mus{border:2px solid #333333;border-radius:8px;padding:10px 16px 12px;margin:0 0 22px;position:relative}
+#t2blatt1 .mus .lab{position:absolute;top:-10px;left:12px;background:#ffffff;padding:0 6px;font-size:8.5pt;font-weight:700;letter-spacing:0.08em}
+#t2blatt1 .grid{height:44px;flex:1;min-width:120px;background-image:linear-gradient(#d6d6d6 1px,transparent 1px),linear-gradient(90deg,#d6d6d6 1px,transparent 1px);background-size:14px 14px;border:1px solid #d6d6d6}
+#t2blatt1 .sl{color:#1f5fbf;font-weight:700}
+#t2blatt1 .heft{border:1.5px dashed #777777;border-radius:8px;padding:8px 14px 10px}
+#t2blatt1 .bogen .bx{width:19px;height:19px;font-size:9.5pt}
+#t2blatt1 .ln{display:inline-block;min-width:78px;border-bottom:1.5px solid #555555;text-align:center;font-weight:700;color:#1f5fbf;height:22px;line-height:22px;vertical-align:bottom}
+#t2blatt1 .ln.w{min-width:240px}
+#t2blatt1 .ln.m{min-width:130px}
+#t2blatt1 .ln.s{min-width:54px}
+#t2blatt1 .bxf .bx{height:22px}
+#t2blatt1 .items{gap:7px 20px}
+#t2blatt1 .mus{margin:0 0 14px;padding:8px 16px 10px}
+#t2blatt1 table.st th,#t2blatt1 table.st td{height:24px}
+#t2blatt1 table.st{border-collapse:collapse;font-size:12pt}
+#t2blatt1 table.st th,#t2blatt1 table.st td{border:1.4px solid #333333;width:34px;text-align:center;padding:0}
+#t2blatt1 table.st th{font-size:9.5pt;background:#f2f2f2}
+#t2blatt1 table.st th.n{color:#1f5fbf}
+#t2blatt1 table.st td.lab{width:auto;padding:0 8px;text-align:left;font-weight:700;border:none}
+#t2blatt1 table.st td.v{color:#1f5fbf;font-weight:700}
+#t2blatt1 table.st td.wd{width:auto;min-width:260px;text-align:left;padding:0 8px;font-size:10.5pt;color:#1f5fbf}
+#t2blatt1 .bx.w2{width:40px}
+#t2blatt1 .bx.w3{width:52px}
+#t2blatt1 .lvl{display:inline-block;color:#ffffff;font-weight:700;font-size:8pt;letter-spacing:0.08em;padding:4px 10px;border-radius:3px}
+#t2blatt1 .cmp{font-size:12.5pt;white-space:nowrap}
+#t2blatt1 .cmp .bx{width:26px;height:24px;vertical-align:middle;margin:0 4px;font-size:13pt;line-height:22px}
+#t2blatt1 .ln.xl{min-width:300px;text-align:left;padding-left:6px}
+#t2blatt1 .ck2{display:inline-block;width:15px;height:15px;border:1.5px solid #555555;border-radius:2px;vertical-align:middle;margin:0 3px 0 8px;text-align:center;line-height:13px;font-size:11pt;color:#1f5fbf;font-weight:700}</style><div id="t2blatt1" class="sheet"><div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 49px 42px; background: #ffffff; color: #1a1a1a; font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.38; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start">
+    <span><span style="display: inline-block; border: 1.5px solid #333333; color: #1a1a1a; font-weight: 700; font-size: 8pt; letter-spacing: 0.08em; padding: 4px 10px">ÜBEN</span> <span class="lvl" style="background: #c2306f">PINK</span></span>
+    <span style="font-size: 9pt; color: #555555; margin-top: 4px">Name: ______________________ &nbsp; Datum: __________</span>
+  </div>
+  <h1 style="font-size: 18pt; margin: 6px 0 2px">Dezimalzahlen vergleichen und runden</h1>
+  <p style="color: #555555; font-size: 9.5pt; margin: 0 0 12px">Rückseite: Pink · Buch S. 62–65</p>
+<div class="mus"><span class="lab">MUSTER – SO GEHT'S</span><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 4px; font-size: 10pt">
+<div class="big"><span class="fr"><span>3</span><span>4</span></span> = <span class="fr"><span>75</span><span>100</span></span> = 0,75<div style="margin-top: 3px">Brüche erst als Dezimalzahl schreiben, dann vergleichen.</div></div>
+<div><span style="font-size: 12pt">9,9<u>6</u> ≈ <b>10,0</b></span><br>Aus 9 + 1 wird 10: Es geht <b>eine Stelle weiter</b> nach vorne.</div>
+<div><span style="font-size: 12pt">2,3<u>6</u>8 m ≈ <b>2,37 m</b></span><br>Auf cm runden heißt auf <b>Hundertstel</b> Meter runden.</div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">1</span><span class="tx">Setze &lt;, &gt; oder = ein.</span></div><div class="items" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><div class="it"><span class="l">a)</span><span class="cmp">0,5<span class="bx"></span><span class="fr"><span>1</span><span>2</span></span></span></div><div class="it"><span class="l">b)</span><span class="cmp">0,3<span class="bx"></span><span class="fr"><span>1</span><span>4</span></span></span></div><div class="it"><span class="l">c)</span><span class="cmp"><span class="fr"><span>3</span><span>10</span></span><span class="bx"></span>0,03</span></div><div class="it"><span class="l">d)</span><span class="cmp">4,099<span class="bx"></span>4,1</span></div><div class="it"><span class="l">e)</span><span class="cmp">0,909<span class="bx"></span>0,99</span></div><div class="it"><span class="l">f)</span><span class="cmp"><span class="fr"><span>3</span><span>4</span></span><span class="bx"></span>0,750</span></div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">2</span><span class="tx">Ordne der Größe nach. Beginne mit der kleinsten Zahl.</span></div><div style="display: flex; flex-direction: column; gap: 12px; margin-left: 30px; font-size: 12pt"><div style="display: flex; align-items: flex-end; gap: 10px"><b>a)</b><span style="white-space: nowrap; min-width: 220px">1,5 · 1,05 · 1,505 · 1,55 · 1,055</span>→ <span class="ln xl"></span></div><div style="display: flex; align-items: flex-end; gap: 10px"><b>b)</b><span style="white-space: nowrap; min-width: 220px">0,4 · <span class="fr"><span>3</span><span>10</span></span> · 0,45 · <span class="fr"><span>1</span><span>2</span></span> · 0,04</span>→ <span class="ln xl"></span></div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">3</span><span class="tx">Welche Ziffern passen? Finde <b>alle</b>.</span></div><div class="items" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>3,■7 &gt; 3,86 &nbsp;■ = <span class="ln s"></span></div><div class="it"><span class="l">b)</span>0,4■ &lt; 0,42 &nbsp;■ = <span class="ln s"></span></div><div class="it"><span class="l">c)</span>5,■2 &lt; 5,13 &nbsp;■ = <span class="ln s"></span></div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">4</span><span class="tx">Bilde aus den Kärtchen <b>2</b>, <b>6</b>, <b>8</b>, <b>4</b> und einem Komma: die größte Zahl <span class="ln s"></span> und die kleinste Zahl <span class="ln s"></span>.</span></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">5</span><span class="tx">Lies die Zahlen ab. Trage dann 1,24 und 1,285 mit einem Pfeil ein.</span></div><div style="display: flex; align-items: center; gap: 14px"><svg width="500" height="78" viewBox="0 0 500 78" aria-hidden="true" style="display:block"><line x1="12" y1="40" x2="490" y2="40" stroke="#1a1a1a" stroke-width="1.6"/><path d="M490 35 L498 40 L490 45Z" fill="#1a1a1a"/><line x1="24.0" y1="29" x2="24.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><line x1="69.2" y1="34" x2="69.2" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="114.4" y1="34" x2="114.4" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="159.6" y1="34" x2="159.6" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="204.8" y1="34" x2="204.8" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="250.0" y1="29" x2="250.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><line x1="295.2" y1="34" x2="295.2" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="340.4" y1="34" x2="340.4" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="385.6" y1="34" x2="385.6" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="430.8" y1="34" x2="430.8" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="476.0" y1="29" x2="476.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><text x="24.0" y="67" text-anchor="middle" font-size="13" font-family="Arial">1,2</text><text x="476.0" y="67" text-anchor="middle" font-size="13" font-family="Arial">1,3</text><path d="M69.2 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="69.2" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">A</text><path d="M295.2 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="295.2" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">B</text><path d="M430.8 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="430.8" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">C</text></svg><div style="display: flex; flex-direction: column; gap: 6px; font-size: 11.5pt"><span><b>A</b> = <span class="ln s"></span></span><span><b>B</b> = <span class="ln s"></span></span><span><b>C</b> = <span class="ln s"></span></span></div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">6</span><span class="tx">Nina hat gerundet. Kreuze an und verbessere, wenn nötig.</span></div><div class="items" style="grid-template-columns: repeat(1, minmax(0, 1fr))"><div class="it"><span class="l">a)</span><span style="display: inline-block; width: 250px">4,96 auf Zehntel ≈ 4,10</span><span class="ck2"></span>richtig <span class="ck2"></span>falsch &nbsp;→ <span class="ln s"></span></div><div class="it"><span class="l">b)</span><span style="display: inline-block; width: 250px">2,349 auf Zehntel ≈ 2,4</span><span class="ck2"></span>richtig <span class="ck2"></span>falsch &nbsp;→ <span class="ln s"></span></div><div class="it"><span class="l">c)</span><span style="display: inline-block; width: 250px">7,05 auf Einer ≈ 7</span><span class="ck2"></span>richtig <span class="ck2"></span>falsch &nbsp;→ <span class="ln s"></span></div><div class="it"><span class="l">d)</span><span style="display: inline-block; width: 250px">0,995 auf Hundertstel ≈ 1,00</span><span class="ck2"></span>richtig <span class="ck2"></span>falsch &nbsp;→ <span class="ln s"></span></div></div></div><div style="margin: 0 0 10px"><div class="sec"><span class="no">7</span><span class="tx">Runde sinnvoll.</span></div><div class="items" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>2,368 m auf ganze cm ≈ <span class="ln s"></span></div><div class="it"><span class="l">b)</span>14,95 € auf ganze Euro ≈ <span class="ln s"></span></div></div></div><div class="heft"><div style="font-weight: 700; font-size: 10.5pt; margin-bottom: 6px">Fürs Heft: Begründe kurz.</div><div class="items" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>Nenne drei Zahlen zwischen 0,99 und 1.</div><div class="it"><span class="l">b)</span>Runde 19,996 auf Hundertstel.</div><div class="it"><span class="l">c)</span>Ist 0,8 &gt; 0,75? Erkläre mit dem Zahlenstrahl.</div></div></div>
+</div></div></div></div></div>
+<div class="sheets" id="w-loesung" hidden><div class="sh"><h3>Lösung Seite 1 · Orange</h3><div class="sheetwrap" data-sheet><style>#t2lsg0 a{color:#2f6fd6}
+#t2lsg0 a:hover{color:#1d4fa3}
+#t2lsg0 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.05}
+#t2lsg0 .fr > span:first-child{border-bottom:1.4px solid currentColor;padding:0 3px 1px}
+#t2lsg0 .fr > span:last-child{padding:1px 3px 0}
+#t2lsg0 .big .fr{font-size:13pt}
+#t2lsg0 .bsp{font-size:8pt;font-weight:700;color:#555555;letter-spacing:0.05em;margin-right:6px}
+#t2lsg0 .bx{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #555555;border-radius:3px;vertical-align:middle;font-weight:700;color:#1f5fbf;font-size:11.5pt;box-sizing:border-box}
+#t2lsg0 .fr.bxf > span:first-child{padding:0 2px 3px;white-space:nowrap}
+#t2lsg0 .fr.bxf > span:last-child{padding:3px 2px 0}
+#t2lsg0 .sec{display:flex;align-items:center;gap:10px;margin:0 0 7px}
+#t2lsg0 .sec .no{flex:0 0 auto;border:1.5px solid #333333;border-radius:4px;padding:2px 8px;font-weight:700;font-size:9.5pt;letter-spacing:0.04em}
+#t2lsg0 .sec .tx{font-size:11.5pt;font-weight:700}
+#t2lsg0 .items{display:grid;gap:12px 20px;margin-left:4px}
+#t2lsg0 .it{display:flex;align-items:center;gap:7px;font-size:12pt}
+#t2lsg0 .it .l{font-weight:700;width:18px}
+#t2lsg0 .big .fr{font-size:13pt}
+#t2lsg0 .mus{border:2px solid #333333;border-radius:8px;padding:10px 16px 12px;margin:0 0 22px;position:relative}
+#t2lsg0 .mus .lab{position:absolute;top:-10px;left:12px;background:#ffffff;padding:0 6px;font-size:8.5pt;font-weight:700;letter-spacing:0.08em}
+#t2lsg0 .grid{height:44px;flex:1;min-width:120px;background-image:linear-gradient(#d6d6d6 1px,transparent 1px),linear-gradient(90deg,#d6d6d6 1px,transparent 1px);background-size:14px 14px;border:1px solid #d6d6d6}
+#t2lsg0 .sl{color:#1f5fbf;font-weight:700}
+#t2lsg0 .heft{border:1.5px dashed #777777;border-radius:8px;padding:8px 14px 10px}
+#t2lsg0 .bogen .bx{width:19px;height:19px;font-size:9.5pt}
+#t2lsg0 .ln{display:inline-block;min-width:78px;border-bottom:1.5px solid #555555;text-align:center;font-weight:700;color:#1f5fbf;height:22px;line-height:22px;vertical-align:bottom}
+#t2lsg0 .ln.w{min-width:240px}
+#t2lsg0 .ln.m{min-width:130px}
+#t2lsg0 .ln.s{min-width:54px}
+#t2lsg0 .bxf .bx{height:22px}
+#t2lsg0 .items{gap:7px 20px}
+#t2lsg0 .mus{margin:0 0 14px;padding:8px 16px 10px}
+#t2lsg0 table.st th,#t2lsg0 table.st td{height:24px}
+#t2lsg0 table.st{border-collapse:collapse;font-size:12pt}
+#t2lsg0 table.st th,#t2lsg0 table.st td{border:1.4px solid #333333;width:34px;text-align:center;padding:0}
+#t2lsg0 table.st th{font-size:9.5pt;background:#f2f2f2}
+#t2lsg0 table.st th.n{color:#1f5fbf}
+#t2lsg0 table.st td.lab{width:auto;padding:0 8px;text-align:left;font-weight:700;border:none}
+#t2lsg0 table.st td.v{color:#1f5fbf;font-weight:700}
+#t2lsg0 table.st td.wd{width:auto;min-width:260px;text-align:left;padding:0 8px;font-size:10.5pt;color:#1f5fbf}
+#t2lsg0 .bx.w2{width:40px}
+#t2lsg0 .bx.w3{width:52px}
+#t2lsg0 .lvl{display:inline-block;color:#ffffff;font-weight:700;font-size:8pt;letter-spacing:0.08em;padding:4px 10px;border-radius:3px}
+#t2lsg0 .cmp{font-size:12.5pt;white-space:nowrap}
+#t2lsg0 .cmp .bx{width:26px;height:24px;vertical-align:middle;margin:0 4px;font-size:13pt;line-height:22px}
+#t2lsg0 .ln.xl{min-width:300px;text-align:left;padding-left:6px}
+#t2lsg0 .ck2{display:inline-block;width:15px;height:15px;border:1.5px solid #555555;border-radius:2px;vertical-align:middle;margin:0 3px 0 8px;text-align:center;line-height:13px;font-size:11pt;color:#1f5fbf;font-weight:700}</style><div id="t2lsg0" class="sheet"><div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 49px 42px; background: #ffffff; color: #1a1a1a; font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.38; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start">
+    <span><span style="display: inline-block; border: 1.5px solid #333333; color: #1a1a1a; font-weight: 700; font-size: 8pt; letter-spacing: 0.08em; padding: 4px 10px">ÜBEN · LÖSUNG</span> <span class="lvl" style="background: #e07a2e">ORANGE</span></span>
+    <span style="font-size: 9pt; color: #555555; margin-top: 4px">Name: ______________________ &nbsp; Datum: __________</span>
+  </div>
+  <h1 style="font-size: 18pt; margin: 6px 0 2px">Dezimalzahlen vergleichen und runden</h1>
+  <p style="color: #555555; font-size: 9.5pt; margin: 0 0 12px">Vorderseite: Orange · Buch S. 62–65</p>
+<div class="mus"><span class="lab">MUSTER – SO GEHT'S</span><div style="display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px; margin-top: 4px; font-size: 10pt">
+<div><div style="display: flex; gap: 10px; align-items: center"><div style="font-family: 'Courier New', monospace; font-size: 12pt; font-weight: 700; line-height: 1.2">3,<u>4</u>7<br>3,<u>5</u>0</div><div>Komma unter Komma, von <b>links</b> vergleichen: 4 &lt; 5<br>→ <b>3,47 &lt; 3,5</b></div></div></div>
+<div>Am Zahlenstrahl liegt die <b>größere</b> Zahl weiter <b>rechts</b>.<br>Zwischen 2 und 3 sind 10 Teile:<br>ein Teil = 0,1.</div>
+<div>Runden auf Zehntel:<br><span style="font-size: 12pt">2,6<u>8</u> ≈ <b>2,7</b></span><br>Ziffer danach 0–4: abrunden,<br><b>5–9: aufrunden</b>.</div></div></div><div style="margin: 0 0 21px"><div class="sec"><span class="no">1</span><span class="tx">Setze &lt;, &gt; oder = ein.</span></div><div class="items" style="grid-template-columns: repeat(4, minmax(0, 1fr))"><div class="it"><span class="l">a)</span><span class="cmp">0,7<span class="bx">&gt;</span>0,5</span></div><div class="it"><span class="l">b)</span><span class="cmp">2,3<span class="bx">&lt;</span>2,31</span></div><div class="it"><span class="l">c)</span><span class="cmp">4,08<span class="bx">&lt;</span>4,8</span></div><div class="it"><span class="l">d)</span><span class="cmp">0,6<span class="bx">=</span>0,60</span></div><div class="it"><span class="l">e)</span><span class="cmp">5,19<span class="bx">&lt;</span>5,2</span></div><div class="it"><span class="l">f)</span><span class="cmp">12,05<span class="bx">&gt;</span>12,005</span></div><div class="it"><span class="l">g)</span><span class="cmp">0,99<span class="bx">&lt;</span>1</span></div><div class="it"><span class="l">h)</span><span class="cmp">7,4<span class="bx">&gt;</span>7,399</span></div></div></div><div style="margin: 0 0 21px"><div class="sec"><span class="no">2</span><span class="tx">Ordne der Größe nach. Beginne mit der kleinsten Zahl.</span></div><div style="display: flex; flex-direction: column; gap: 12px; margin-left: 30px; font-size: 12pt"><div style="display: flex; align-items: flex-end; gap: 10px"><b>a)</b><span style="white-space: nowrap; min-width: 220px">0,5 · 0,35 · 0,7 · 0,08</span>→ <span class="ln xl">0,08 &lt; 0,35 &lt; 0,5 &lt; 0,7</span></div><div style="display: flex; align-items: flex-end; gap: 10px"><b>b)</b><span style="white-space: nowrap; min-width: 220px">2,4 · 2,04 · 2,44 · 2,404</span>→ <span class="ln xl">2,04 &lt; 2,4 &lt; 2,404 &lt; 2,44</span></div></div></div><div style="margin: 0 0 21px"><div class="sec"><span class="no">3</span><span class="tx">Finde eine Zahl, die dazwischen liegt.</span></div><div class="items" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>0,3 &lt; <span class="ln s">z. B. 0,35</span> &lt; 0,4</div><div class="it"><span class="l">b)</span>1,7 &lt; <span class="ln s">z. B. 1,75</span> &lt; 1,8</div><div class="it"><span class="l">c)</span>2,5 &lt; <span class="ln s">z. B. 2,505</span> &lt; 2,51</div></div></div><div style="margin: 0 0 21px"><div class="sec"><span class="no">4</span><span class="tx">Lies die Zahlen ab. Trage dann 2,4 und 2,75 mit einem Pfeil ein.</span></div><div style="display: flex; align-items: center; gap: 14px"><svg width="500" height="78" viewBox="0 0 500 78" aria-hidden="true" style="display:block"><line x1="12" y1="40" x2="490" y2="40" stroke="#1a1a1a" stroke-width="1.6"/><path d="M490 35 L498 40 L490 45Z" fill="#1a1a1a"/><line x1="24.0" y1="29" x2="24.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><line x1="69.2" y1="34" x2="69.2" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="114.4" y1="34" x2="114.4" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="159.6" y1="34" x2="159.6" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="204.8" y1="34" x2="204.8" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="250.0" y1="29" x2="250.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><line x1="295.2" y1="34" x2="295.2" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="340.4" y1="34" x2="340.4" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="385.6" y1="34" x2="385.6" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="430.8" y1="34" x2="430.8" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="476.0" y1="29" x2="476.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><text x="24.0" y="67" text-anchor="middle" font-size="13" font-family="Arial">2</text><text x="250.0" y="67" text-anchor="middle" font-size="13" font-family="Arial">2,5</text><text x="476.0" y="67" text-anchor="middle" font-size="13" font-family="Arial">3</text><path d="M69.2 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="69.2" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">A</text><path d="M295.2 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="295.2" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">B</text><path d="M430.8 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="430.8" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">C</text><path d="M204.8 48 l-5 9 h10 Z" fill="#1f5fbf"/><text x="204.8" y="71" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f5fbf" font-family="Arial">2,4</text><path d="M363.0 48 l-5 9 h10 Z" fill="#1f5fbf"/><text x="363.0" y="71" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f5fbf" font-family="Arial">2,75</text></svg><div style="display: flex; flex-direction: column; gap: 6px; font-size: 11.5pt"><span><b>A</b> = <span class="ln s">2,1</span></span><span><b>B</b> = <span class="ln s">2,6</span></span><span><b>C</b> = <span class="ln s">2,9</span></span></div></div></div><div style="margin: 0 0 10px"><div class="sec"><span class="no">5</span><span class="tx">Runde.</span></div><div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 20px; margin-left: 30px"><div><b>auf Zehntel</b></div><div><b>auf Einer</b></div><div><b>auf Hundertstel</b></div><div>3,46 ≈ <span class="ln s">3,5</span></div><div>4,6 ≈ <span class="ln s">5</span></div><div>2,345 ≈ <span class="ln s">2,35</span></div><div>0,82 ≈ <span class="ln s">0,8</span></div><div>9,49 ≈ <span class="ln s">9</span></div><div>0,618 ≈ <span class="ln s">0,62</span></div><div>12,349 ≈ <span class="ln s">12,3</span></div><div>0,5 ≈ <span class="ln s">1</span></div><div>5,071 ≈ <span class="ln s">5,07</span></div><div>7,95 ≈ <span class="ln s">8,0</span></div><div>19,7 ≈ <span class="ln s">20</span></div><div>3,996 ≈ <span class="ln s">4,00</span></div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">6</span><span class="tx">Runde auf ganze Euro.</span></div><div class="items" style="grid-template-columns: repeat(4, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>2,49 € ≈ <span class="ln s">2 €</span></div><div class="it"><span class="l">b)</span>7,50 € ≈ <span class="ln s">8 €</span></div><div class="it"><span class="l">c)</span>0,95 € ≈ <span class="ln s">1 €</span></div><div class="it"><span class="l">d)</span>19,99 € ≈ <span class="ln s">20 €</span></div></div></div><div class="heft"><div style="font-weight: 700; font-size: 10.5pt; margin-bottom: 6px">Fürs Heft: a) Ordne. &nbsp;b)–d) Runde auf Zehntel.</div><div class="items" style="grid-template-columns: repeat(4, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>1,2 · 1,02 · 1,22 · 1,202</div><div class="it"><span class="l">b)</span>6,74</div><div class="it"><span class="l">c)</span>2,05</div><div class="it"><span class="l">d)</span>9,96</div></div></div>
+</div></div></div></div><div class="sh"><h3>Lösung Seite 2 · Pink</h3><div class="sheetwrap" data-sheet><style>#t2lsg1 a{color:#2f6fd6}
+#t2lsg1 a:hover{color:#1d4fa3}
+#t2lsg1 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.05}
+#t2lsg1 .fr > span:first-child{border-bottom:1.4px solid currentColor;padding:0 3px 1px}
+#t2lsg1 .fr > span:last-child{padding:1px 3px 0}
+#t2lsg1 .big .fr{font-size:13pt}
+#t2lsg1 .bsp{font-size:8pt;font-weight:700;color:#555555;letter-spacing:0.05em;margin-right:6px}
+#t2lsg1 .bx{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #555555;border-radius:3px;vertical-align:middle;font-weight:700;color:#1f5fbf;font-size:11.5pt;box-sizing:border-box}
+#t2lsg1 .fr.bxf > span:first-child{padding:0 2px 3px;white-space:nowrap}
+#t2lsg1 .fr.bxf > span:last-child{padding:3px 2px 0}
+#t2lsg1 .sec{display:flex;align-items:center;gap:10px;margin:0 0 7px}
+#t2lsg1 .sec .no{flex:0 0 auto;border:1.5px solid #333333;border-radius:4px;padding:2px 8px;font-weight:700;font-size:9.5pt;letter-spacing:0.04em}
+#t2lsg1 .sec .tx{font-size:11.5pt;font-weight:700}
+#t2lsg1 .items{display:grid;gap:12px 20px;margin-left:4px}
+#t2lsg1 .it{display:flex;align-items:center;gap:7px;font-size:12pt}
+#t2lsg1 .it .l{font-weight:700;width:18px}
+#t2lsg1 .big .fr{font-size:13pt}
+#t2lsg1 .mus{border:2px solid #333333;border-radius:8px;padding:10px 16px 12px;margin:0 0 22px;position:relative}
+#t2lsg1 .mus .lab{position:absolute;top:-10px;left:12px;background:#ffffff;padding:0 6px;font-size:8.5pt;font-weight:700;letter-spacing:0.08em}
+#t2lsg1 .grid{height:44px;flex:1;min-width:120px;background-image:linear-gradient(#d6d6d6 1px,transparent 1px),linear-gradient(90deg,#d6d6d6 1px,transparent 1px);background-size:14px 14px;border:1px solid #d6d6d6}
+#t2lsg1 .sl{color:#1f5fbf;font-weight:700}
+#t2lsg1 .heft{border:1.5px dashed #777777;border-radius:8px;padding:8px 14px 10px}
+#t2lsg1 .bogen .bx{width:19px;height:19px;font-size:9.5pt}
+#t2lsg1 .ln{display:inline-block;min-width:78px;border-bottom:1.5px solid #555555;text-align:center;font-weight:700;color:#1f5fbf;height:22px;line-height:22px;vertical-align:bottom}
+#t2lsg1 .ln.w{min-width:240px}
+#t2lsg1 .ln.m{min-width:130px}
+#t2lsg1 .ln.s{min-width:54px}
+#t2lsg1 .bxf .bx{height:22px}
+#t2lsg1 .items{gap:7px 20px}
+#t2lsg1 .mus{margin:0 0 14px;padding:8px 16px 10px}
+#t2lsg1 table.st th,#t2lsg1 table.st td{height:24px}
+#t2lsg1 table.st{border-collapse:collapse;font-size:12pt}
+#t2lsg1 table.st th,#t2lsg1 table.st td{border:1.4px solid #333333;width:34px;text-align:center;padding:0}
+#t2lsg1 table.st th{font-size:9.5pt;background:#f2f2f2}
+#t2lsg1 table.st th.n{color:#1f5fbf}
+#t2lsg1 table.st td.lab{width:auto;padding:0 8px;text-align:left;font-weight:700;border:none}
+#t2lsg1 table.st td.v{color:#1f5fbf;font-weight:700}
+#t2lsg1 table.st td.wd{width:auto;min-width:260px;text-align:left;padding:0 8px;font-size:10.5pt;color:#1f5fbf}
+#t2lsg1 .bx.w2{width:40px}
+#t2lsg1 .bx.w3{width:52px}
+#t2lsg1 .lvl{display:inline-block;color:#ffffff;font-weight:700;font-size:8pt;letter-spacing:0.08em;padding:4px 10px;border-radius:3px}
+#t2lsg1 .cmp{font-size:12.5pt;white-space:nowrap}
+#t2lsg1 .cmp .bx{width:26px;height:24px;vertical-align:middle;margin:0 4px;font-size:13pt;line-height:22px}
+#t2lsg1 .ln.xl{min-width:300px;text-align:left;padding-left:6px}
+#t2lsg1 .ck2{display:inline-block;width:15px;height:15px;border:1.5px solid #555555;border-radius:2px;vertical-align:middle;margin:0 3px 0 8px;text-align:center;line-height:13px;font-size:11pt;color:#1f5fbf;font-weight:700}</style><div id="t2lsg1" class="sheet"><div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 49px 42px; background: #ffffff; color: #1a1a1a; font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.38; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start">
+    <span><span style="display: inline-block; border: 1.5px solid #333333; color: #1a1a1a; font-weight: 700; font-size: 8pt; letter-spacing: 0.08em; padding: 4px 10px">ÜBEN · LÖSUNG</span> <span class="lvl" style="background: #c2306f">PINK</span></span>
+    <span style="font-size: 9pt; color: #555555; margin-top: 4px">Name: ______________________ &nbsp; Datum: __________</span>
+  </div>
+  <h1 style="font-size: 18pt; margin: 6px 0 2px">Dezimalzahlen vergleichen und runden</h1>
+  <p style="color: #555555; font-size: 9.5pt; margin: 0 0 12px">Rückseite: Pink · Buch S. 62–65</p>
+<div class="mus"><span class="lab">MUSTER – SO GEHT'S</span><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 4px; font-size: 10pt">
+<div class="big"><span class="fr"><span>3</span><span>4</span></span> = <span class="fr"><span>75</span><span>100</span></span> = 0,75<div style="margin-top: 3px">Brüche erst als Dezimalzahl schreiben, dann vergleichen.</div></div>
+<div><span style="font-size: 12pt">9,9<u>6</u> ≈ <b>10,0</b></span><br>Aus 9 + 1 wird 10: Es geht <b>eine Stelle weiter</b> nach vorne.</div>
+<div><span style="font-size: 12pt">2,3<u>6</u>8 m ≈ <b>2,37 m</b></span><br>Auf cm runden heißt auf <b>Hundertstel</b> Meter runden.</div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">1</span><span class="tx">Setze &lt;, &gt; oder = ein.</span></div><div class="items" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><div class="it"><span class="l">a)</span><span class="cmp">0,5<span class="bx">=</span><span class="fr"><span>1</span><span>2</span></span></span></div><div class="it"><span class="l">b)</span><span class="cmp">0,3<span class="bx">&gt;</span><span class="fr"><span>1</span><span>4</span></span></span></div><div class="it"><span class="l">c)</span><span class="cmp"><span class="fr"><span>3</span><span>10</span></span><span class="bx">&gt;</span>0,03</span></div><div class="it"><span class="l">d)</span><span class="cmp">4,099<span class="bx">&lt;</span>4,1</span></div><div class="it"><span class="l">e)</span><span class="cmp">0,909<span class="bx">&lt;</span>0,99</span></div><div class="it"><span class="l">f)</span><span class="cmp"><span class="fr"><span>3</span><span>4</span></span><span class="bx">=</span>0,750</span></div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">2</span><span class="tx">Ordne der Größe nach. Beginne mit der kleinsten Zahl.</span></div><div style="display: flex; flex-direction: column; gap: 12px; margin-left: 30px; font-size: 12pt"><div style="display: flex; align-items: flex-end; gap: 10px"><b>a)</b><span style="white-space: nowrap; min-width: 220px">1,5 · 1,05 · 1,505 · 1,55 · 1,055</span>→ <span class="ln xl">1,05 &lt; 1,055 &lt; 1,5 &lt; 1,505 &lt; 1,55</span></div><div style="display: flex; align-items: flex-end; gap: 10px"><b>b)</b><span style="white-space: nowrap; min-width: 220px">0,4 · <span class="fr"><span>3</span><span>10</span></span> · 0,45 · <span class="fr"><span>1</span><span>2</span></span> · 0,04</span>→ <span class="ln xl">0,04 &lt; <span class="fr"><span>3</span><span>10</span></span> &lt; 0,4 &lt; 0,45 &lt; <span class="fr"><span>1</span><span>2</span></span></span></div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">3</span><span class="tx">Welche Ziffern passen? Finde <b>alle</b>.</span></div><div class="items" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>3,■7 &gt; 3,86 &nbsp;■ = <span class="ln s">8; 9</span></div><div class="it"><span class="l">b)</span>0,4■ &lt; 0,42 &nbsp;■ = <span class="ln s">0; 1</span></div><div class="it"><span class="l">c)</span>5,■2 &lt; 5,13 &nbsp;■ = <span class="ln s">0; 1</span></div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">4</span><span class="tx">Bilde aus den Kärtchen <b>2</b>, <b>6</b>, <b>8</b>, <b>4</b> und einem Komma: die größte Zahl <span class="ln s">8,642</span> und die kleinste Zahl <span class="ln s">2,468</span>.</span></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">5</span><span class="tx">Lies die Zahlen ab. Trage dann 1,24 und 1,285 mit einem Pfeil ein.</span></div><div style="display: flex; align-items: center; gap: 14px"><svg width="500" height="78" viewBox="0 0 500 78" aria-hidden="true" style="display:block"><line x1="12" y1="40" x2="490" y2="40" stroke="#1a1a1a" stroke-width="1.6"/><path d="M490 35 L498 40 L490 45Z" fill="#1a1a1a"/><line x1="24.0" y1="29" x2="24.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><line x1="69.2" y1="34" x2="69.2" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="114.4" y1="34" x2="114.4" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="159.6" y1="34" x2="159.6" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="204.8" y1="34" x2="204.8" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="250.0" y1="29" x2="250.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><line x1="295.2" y1="34" x2="295.2" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="340.4" y1="34" x2="340.4" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="385.6" y1="34" x2="385.6" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="430.8" y1="34" x2="430.8" y2="46" stroke="#1a1a1a" stroke-width="1.2"/><line x1="476.0" y1="29" x2="476.0" y2="51" stroke="#1a1a1a" stroke-width="1.6"/><text x="24.0" y="67" text-anchor="middle" font-size="13" font-family="Arial">1,2</text><text x="476.0" y="67" text-anchor="middle" font-size="13" font-family="Arial">1,3</text><path d="M69.2 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="69.2" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">A</text><path d="M295.2 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="295.2" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">B</text><path d="M430.8 32 l-5 -9 h10 Z" fill="#1a1a1a"/><text x="430.8" y="19" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">C</text><path d="M204.8 48 l-5 9 h10 Z" fill="#1f5fbf"/><text x="204.8" y="71" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f5fbf" font-family="Arial">1,24</text><path d="M408.2 48 l-5 9 h10 Z" fill="#1f5fbf"/><text x="408.2" y="71" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f5fbf" font-family="Arial">1,285</text></svg><div style="display: flex; flex-direction: column; gap: 6px; font-size: 11.5pt"><span><b>A</b> = <span class="ln s">1,21</span></span><span><b>B</b> = <span class="ln s">1,26</span></span><span><b>C</b> = <span class="ln s">1,29</span></span></div></div></div><div style="margin: 0 0 12px"><div class="sec"><span class="no">6</span><span class="tx">Nina hat gerundet. Kreuze an und verbessere, wenn nötig.</span></div><div class="items" style="grid-template-columns: repeat(1, minmax(0, 1fr))"><div class="it"><span class="l">a)</span><span style="display: inline-block; width: 250px">4,96 auf Zehntel ≈ 4,10</span><span class="ck2"></span>richtig <span class="ck2">✓</span>falsch &nbsp;→ <span class="ln s">5,0</span></div><div class="it"><span class="l">b)</span><span style="display: inline-block; width: 250px">2,349 auf Zehntel ≈ 2,4</span><span class="ck2"></span>richtig <span class="ck2">✓</span>falsch &nbsp;→ <span class="ln s">2,3</span></div><div class="it"><span class="l">c)</span><span style="display: inline-block; width: 250px">7,05 auf Einer ≈ 7</span><span class="ck2">✓</span>richtig <span class="ck2"></span>falsch &nbsp;→ <span class="ln s">—</span></div><div class="it"><span class="l">d)</span><span style="display: inline-block; width: 250px">0,995 auf Hundertstel ≈ 1,00</span><span class="ck2">✓</span>richtig <span class="ck2"></span>falsch &nbsp;→ <span class="ln s">—</span></div></div></div><div style="margin: 0 0 10px"><div class="sec"><span class="no">7</span><span class="tx">Runde sinnvoll.</span></div><div class="items" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>2,368 m auf ganze cm ≈ <span class="ln s">2,37 m</span></div><div class="it"><span class="l">b)</span>14,95 € auf ganze Euro ≈ <span class="ln s">15 €</span></div></div></div><div class="heft"><div style="font-weight: 700; font-size: 10.5pt; margin-bottom: 6px">Fürs Heft: Begründe kurz.</div><div class="items" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><div class="it"><span class="l">a)</span>Nenne drei Zahlen zwischen 0,99 und 1.</div><div class="it"><span class="l">b)</span>Runde 19,996 auf Hundertstel.</div><div class="it"><span class="l">c)</span>Ist 0,8 &gt; 0,75? Erkläre mit dem Zahlenstrahl.</div></div></div>
+</div></div></div></div></div>
+</section>
+<section class="sec" id="ueben" style="margin-top:0" hidden>
+<div class="seg lv" role="group" aria-label="Farbe wählen">
+<button type="button" data-l="gelb" aria-pressed="false"><i style="background:#F2C230"></i>Gelb</button>
+<button type="button" data-l="orange" aria-pressed="false"><i style="background:#E07B1F"></i>Orange</button>
+<button type="button" data-l="pink" aria-pressed="false"><i style="background:#C2306F"></i>Pink</button>
+</div>
+<div class="seg md" role="group" aria-label="Art wählen" hidden>
+<button type="button" data-m="screen" aria-pressed="true">Am Bildschirm üben</button>
+<button type="button" data-m="heft" aria-pressed="false">Aufgaben fürs Heft</button>
+</div>
+<div id="u-stage"></div>
 </section>
 </main>
 </div>
 <script>
 (function(){
-var N=2,weg='orange';var PDF={orange:'2-Arbeitsplan-Dezimalzahlen-vergleichen-und-runden.pdf',foerder:'2-Arbeitsplan-Dezimalzahlen-vergleichen-und-runden-Foerderweg.pdf'};
+var N=2,weg='orange';var PDF={orange:'2-Arbeitsplan-Dezimalzahlen-vergleichen-und-runden.pdf',foerder:'2-Arbeitsplan-Dezimalzahlen-vergleichen-und-runden-Foerderweg.pdf',blatt:'2-Arbeitsblatt-Dezimalzahlen-vergleichen-und-runden.pdf',loesung:'2-Arbeitsblatt-Dezimalzahlen-vergleichen-und-runden-Loesung.pdf'};
 function fit(){document.querySelectorAll('[data-sheet]').forEach(function(w){if(w.offsetParent===null)return;var s=w.querySelector('.sheet'),k=w.clientWidth/794;if(!k)return;s.style.transform='scale('+k+')';w.style.height=(1123*k)+'px'})}
 window.addEventListener('resize',fit);
 if(window.ResizeObserver)document.querySelectorAll('.sheets').forEach(function(e){new ResizeObserver(fit).observe(e)});
-function route(){var p=location.hash==='#arbeitsplan';
-document.getElementById('anim').hidden=p;document.getElementById('plan').hidden=!p;
-var e=document.getElementById('tab-e'),a=document.getElementById('tab-a');
-if(p){a.setAttribute('aria-current','page');e.removeAttribute('aria-current')}else{e.setAttribute('aria-current','page');a.removeAttribute('aria-current')}
+function route(){var v=location.hash==='#arbeitsplan'?'a':location.hash==='#ueben'?'u':'e';
+document.getElementById('anim').hidden=v!=='e';document.getElementById('plan').hidden=v!=='a';document.getElementById('ueben').hidden=v!=='u';
+['e','a','u'].forEach(function(k){var t=document.getElementById('tab-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
 fit();setTimeout(fit,60);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 var seg=document.getElementById('weg');
 seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;weg=b.dataset.w;
 seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-document.getElementById('w-orange').hidden=weg!=='orange';document.getElementById('w-foerder').hidden=weg!=='foerder';
+document.getElementById('w-orange').hidden=weg!=='orange';document.getElementById('w-foerder').hidden=weg!=='foerder';document.getElementById('w-blatt').hidden=weg!=='blatt';document.getElementById('w-loesung').hidden=weg!=='loesung';
 var lk0=document.getElementById('pdflink');lk0.href='pdf/'+PDF[weg];lk0.setAttribute('download',PDF[weg]);
 fit();setTimeout(fit,60)});
 var sv=document.getElementById('pdfsave'),lk=document.getElementById('pdflink'),msg=document.getElementById('pdfmsg');
@@ -348,6 +584,6 @@ await d.save({filename:PDF[weg],data:bl});msg.textContent='Gespeichert. Jetzt au
 catch(e){msg.textContent=(e&&e.code==='declined')?'Abgebrochen.':'Das Speichern hat nicht geklappt. Bitte frag deine Lehrkraft nach dem Blatt.'}})}catch(e){}})();
 })();
 </script>
-<script src="anim.js"></script><script src="fr.js"></script><script src="dz.js"></script><script src="scenes-2.js"></script><script src="anim-ui.js"></script><script src="../../pen.js"></script>
+<script src="anim.js"></script><script src="fr.js"></script><script src="dz.js"></script><script src="scenes-2.js"></script><script src="anim-ui.js"></script><script src="ueben-2.js"></script><script src="ueben.js"></script><script src="../../pen.js"></script>
 </body>
 </html>
