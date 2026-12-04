@@ -91,3 +91,7 @@ main{padding-bottom:56px}
 .card.soon-card .big{background:var(--mut)}
 .hero{padding-block:22px 50px}
 svg{overflow:visible}
+
+.card.aus{filter:grayscale(1);opacity:.6}
+.card.aus:hover,.card.aus:focus-visible{opacity:.85}
+.aus-note{display:block;margin-top:6px;font-size:13px;color:var(--mut)}
