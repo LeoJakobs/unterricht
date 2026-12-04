@@ -42,7 +42,7 @@ function inkMode(){return st.mode==='pen'||st.mode==='mark'}
 var css=document.createElement('style');
 css.textContent=[
 '#pz-layer{position:absolute;left:0;top:0;z-index:50;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}',
-'#pz-layer.on{pointer-events:auto;touch-action:none;cursor:crosshair}',
+'#pz-layer.on{pointer-events:auto;touch-action:pan-x pan-y;cursor:crosshair}',
 '#pz-layer>div{pointer-events:auto;cursor:auto}',
 '#pz-layer.laser,#pz-tafel.laser{cursor:none}',
 '#pz-layer.lasso,#pz-tafel.lasso{cursor:default}',
@@ -906,7 +906,7 @@ function moveEv(e){
  if(st.mode==='laser'&&e.pointerType!=='touch'&&!act)laserMove(e,false);
  if(!act||act.id!==e.pointerId)return;
  if(act.touch){if(lpMove(act,e.clientX,e.clientY)){e.preventDefault();return}var dy=e.clientY-act.y,dx=e.clientX-act.x;act.x=e.clientX;act.y=e.clientY;
-  act.moved=Math.max(act.moved,Math.abs(e.clientX-act.sx)+Math.abs(e.clientY-act.sy));if(act.moved>8)lpCancel(act);scrollBy(-dx,-dy);return}
+  act.moved=Math.max(act.moved,Math.abs(e.clientX-act.sx)+Math.abs(e.clientY-act.sy));if(act.moved>8)lpCancel(act);return}
  e.preventDefault();
  act.moved=Math.max(act.moved,Math.abs(e.clientX-act.sx)+Math.abs(e.clientY-act.sy));
  var list=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(!list.length)list=[e];
@@ -973,7 +973,10 @@ function cancel(e){if(st.mode==='laser')laserUp();if(act&&act.id===e.pointerId){
  el.addEventListener('pointerout',function(e){if(e.pointerType==='pen'&&!act&&st.mode==='laser')laserHide()});
  el.addEventListener('contextmenu',function(e){if(st.mode!=='off')e.preventDefault()});
 });
-layer.addEventListener('touchmove',function(e){if(st.mode!=='off')e.preventDefault()},{passive:false});
+/* Finger scrollt nativ (mit Schwung); nur der Apple Pencil und ein angehobenes Objekt blockieren das Scrollen */
+function isStylus(e){for(var i=0;i<e.touches.length;i++)if(e.touches[i].touchType==='stylus')return true;return false}
+layer.addEventListener('touchstart',function(e){if(st.mode!=='off'&&isStylus(e))e.preventDefault()},{passive:false});
+layer.addEventListener('touchmove',function(e){if(st.mode!=='off'&&(isStylus(e)||(act&&(!act.touch||act.lift))))e.preventDefault()},{passive:false});
 tafel.addEventListener('touchmove',function(e){if(!e.target.closest('#pz-thead'))e.preventDefault()},{passive:false});
 
 /* ---------- Präsentationsmodus ---------- */
