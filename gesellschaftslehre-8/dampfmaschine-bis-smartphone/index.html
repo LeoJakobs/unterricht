@@ -245,6 +245,45 @@ body.beamer .hilfe,body.beamer .gate,body.beamer .checks,body.beamer .sonly,body
 body.beamer .bonly{display:block}
 body.beamer .reveal{display:inline-flex}
 @media(max-width:600px){body{font-size:16px}.heft{padding-left:48px}.heft::before{left:34px}.ctl{grid-template-columns:minmax(0,1fr) 4em}.ctl input[type=range]{grid-column:1/-1;order:3}}
+/* Barometer, Punkte, Post, T-Shirt */
+.baro{background:var(--panel);border-radius:6px;padding:12px 16px;margin:10px 0}
+.baro input[type=range]{width:100%;height:44px;accent-color:#a23b24}
+.baro .ends{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--ink2)}
+.baro .val{font:800 clamp(24px,4.5vw,34px)/1.15 var(--head);margin:6px 0 0}
+.baro .cmpv{margin:8px 0 0;font-weight:700}
+.pts{display:grid;gap:8px}
+.pts .row{display:grid;grid-template-columns:minmax(0,10em) 48px 2.4em 48px minmax(0,1fr);gap:8px;align-items:center}
+.pts .row b{font-size:17px}
+.pts button{font:800 24px var(--body);height:48px;border:2px solid var(--ink2);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.pts button[disabled]{opacity:.35;cursor:default}
+.pts output{font:800 26px var(--head);text-align:center}
+.pts .bar{height:22px;background:var(--panel);border-radius:4px;overflow:hidden}
+.pts .bar span{display:block;height:100%;background:#a23b24;transition:width .2s}
+.pts .rest{font-weight:700;margin:8px 0 0}
+@media(max-width:600px){.pts .row{grid-template-columns:minmax(0,1fr) 44px 2em 44px}.pts .bar{grid-column:1/-1}}
+.postform{display:grid;gap:10px;margin:10px 0}
+.postform label{display:grid;gap:4px;font-weight:700;font-size:16px}
+.postform input,.postform textarea{font:inherit;font-size:17px;padding:8px 10px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.postform textarea{min-height:120px;resize:vertical}
+.postform .cnt{font-weight:400;font-size:14px;color:var(--ink2)}
+.post{max-width:520px;margin:14px auto;background:#fff;color:#1e1b19;border:1px solid #d6d1cb;border-radius:12px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-family:Arial,Helvetica,sans-serif}
+.post .hd{display:flex;align-items:center;gap:10px}
+.post .av{flex:0 0 44px;height:44px;border-radius:50%;background:#a23b24;color:#fff;font:700 20px Arial,sans-serif;display:grid;place-items:center}
+.post .nm{font-weight:700;margin:0}
+.post .meta{font-size:14px;color:#6b635d;margin:0}
+.post .tx{margin:10px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.4}
+.post .ht{color:#1b5e9a;margin:0 0 8px;overflow-wrap:anywhere}
+.post .ft{display:flex;gap:18px;font-size:14px;color:#6b635d;border-top:1px solid #e6e1dc;padding-top:8px}
+.shirt{display:flex;height:64px;border-radius:6px;overflow:hidden;margin:12px 0 6px}
+.shirt span{display:flex;align-items:center;justify-content:center;font:700 13px var(--body);color:#fff;text-align:center;line-height:1.15;padding:0 2px;overflow:hidden}
+.shirt .e1,.shirtlist .e1{background:#6b2a1c}.shirt .e2,.shirtlist .e2{background:#a23b24}.shirt .e3,.shirtlist .e3{background:#8f531b}.shirt .e4,.shirtlist .e4{background:#5b6770}.shirt .e5,.shirtlist .e5{background:#3f3632}.shirt .e6,.shirtlist .e6{background:#d9a400;color:#1e1b19}
+.aufg{border:2px solid var(--line);border-radius:6px;padding:8px 14px;margin:10px 0}.aufg>summary{cursor:pointer;font-size:19px;min-height:40px;display:flex;align-items:center}
+.shirtlist{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
+.shirtlist li{display:flex;gap:10px;align-items:center}
+.shirtlist i{flex:0 0 16px;height:16px;border-radius:3px}
+.shirtlist b{margin-left:auto;white-space:nowrap}
+body.beamer .pts .row b,body.beamer .baro .ends{font-size:22px}
+body.beamer .shirt{height:90px}body.beamer .shirt span{font-size:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -593,9 +632,30 @@ body.beamer .reveal{display:inline-flex}
       </details>
     </div>
   </div>
+  <div class="task step" data-label="Check" data-name="Experten-Check" data-gate="1">
+    <h3><span class="tag">Pflicht</span> Experten-Check</h3>
+    <p class="auftrag">Bist du schon Fachfrau oder Fachmann? Beantworte die drei Fragen zu deinem Bereich.</p>
+    <p class="cap">Tippe deinen Bereich an. Bei Frage 3 musst du entscheiden, ob die Aussage stimmt, und woran du es im Buch erkennst.</p>
+    <div class="choices" id="xc" role="group" aria-label="Bereich für den Experten-Check"></div>
+    <div class="panel" id="xcp" aria-live="polite"></div>
+    <div class="heft"><h4>Ins Heft: unter deinen Spickzettel</h4><ol><li>Welche Frage war am schwersten? Schreibe die richtige Antwort auf und nenne den Beleg (Material und Zeile).</li><li>Fehlt diese Information auf deinem Spickzettel? Dann ergänze sie.</li></ol></div>
+  </div>
   <div class="task step" data-label="Plus" data-name="Plus-Aufgabe" data-plus="1">
-    <h3><span class="tag plus">Plus</span> Und heute?</h3>
-    <div class="heft"><h4>Ins Heft</h4><ol><li>Was ist in deinem Bereich heute anders? Zwei Sätze. Bei „Umwelt“: Vergleiche mit heutigen Umweltproblemen.</li></ol></div>
+    <h3><span class="tag plus">Plus</span> Post von 1890 oder: Und heute?</h3>
+    <p class="auftrag">Wähle eine Aufgabe.</p>
+    <details class="aufg" open><summary><b>A: Post von 1890</b></summary>
+      <p>Stell dir vor, es hätte damals schon soziale Medien gegeben. Schreibe einen Post aus der Sicht einer Person aus deinem Bereich, zum Beispiel ein Fabrikkind, eine Arbeiterin, ein Fabrikbesitzer oder ein Fischer am Fluss.</p>
+      <ul class="checks">
+        <li><label><input type="checkbox"> Mein Post enthält mindestens zwei Fakten aus dem Buch.</label></li>
+        <li><label><input type="checkbox"> Man merkt, wie es der Person geht.</label></li>
+        <li><label><input type="checkbox"> Die Hashtags passen zu meinem Bereich.</label></li>
+      </ul>
+      <div class="postform" id="postf"></div>
+      <div id="postv"></div>
+    </details>
+    <details class="aufg"><summary><b>B: Und heute?</b></summary>
+      <div class="heft"><h4>Ins Heft</h4><ol><li>Was ist in deinem Bereich heute anders? Zwei Sätze. Bei „Umwelt“: Vergleiche mit heutigen Umweltproblemen.</li></ol></div>
+    </details>
   </div>
   <div class="task step" data-label="Ende" data-name="Ende">
     <h3>Zum Schluss</h3>
@@ -610,6 +670,12 @@ body.beamer .reveal{display:inline-flex}
   <div class="step" data-label="Start" data-name="Start">
     <div class="lead">Hat sich der Preis gelohnt?</div>
     <p class="ziel"><b>Ziel:</b> Ich kann erklären, was die soziale Frage ist, und ein erstes Urteil begründen.</p>
+  </div>
+  <div class="task step" data-label="Meinung" data-name="Meinungsbarometer vorher" data-gate="Ich habe meinen Wert ins Heft geschrieben.">
+    <h3>Meinungsbarometer: dein erster Eindruck</h3>
+    <p class="auftrag">Fabriken, Eisenbahn, neue Waren, aber auch Not und Elend: Hat sich der Preis für den Fortschritt gelohnt?</p>
+    <div class="baro" id="baro6a"></div>
+    <div class="heft"><ol><li>Schreibe ins Heft: <b>Barometer vorher: … von 10</b></li></ol></div>
   </div>
   <div class="task step" data-label="1" data-name="Austausch" data-gate="1">
     <h3><span class="tag">Pflicht</span> Aufgabe 1: Austausch <span class="tag so">zu zweit</span></h3>
@@ -641,19 +707,23 @@ body.beamer .reveal{display:inline-flex}
   </div>
   <div class="task step" data-label="4" data-name="Urteil" data-gate="1">
     <h3><span class="tag">Pflicht</span> Aufgabe 4: Hat sich der Preis gelohnt?</h3>
-    <div class="heft"><ol><li>Nimm Stellung: „Hat sich der Preis gelohnt?“ Drei bis vier Sätze. (Buch S. 258, Aufgabe 7)</li></ol>
-      <details class="hilfe"><summary>Hilfe</summary><p>„Ich finde, der Preis hat sich (nicht) gelohnt, weil …“ · „Zum Beispiel …“ · „Andererseits …“ · „Deshalb …“</p></details>
+    <div class="heft"><ol><li>Nimm Stellung: „Hat sich der Preis gelohnt?“ Vier bis fünf Sätze. (Buch S. 258, Aufgabe 7)</li><li>Nenne ein Gegenargument, also ein Argument der anderen Seite. Erkläre, warum du trotzdem bei deiner Meinung bleibst.</li></ol>
+      <details class="hilfe"><summary>Hilfe</summary><p>„Ich finde, der Preis hat sich (nicht) gelohnt, weil …“ · „Zum Beispiel …“ · „Manche sagen, dass …“ · „Das stimmt zwar, aber …“ · „Deshalb …“</p></details>
       <details class="muster"><summary>Checkliste</summary>
         <ul class="checks">
           <li><label><input type="checkbox"> Meine Meinung steht im ersten Satz.</label></li>
-          <li><label><input type="checkbox"> Ich habe einen Grund mit Beispiel aus dem Buch.</label></li>
-          <li><label><input type="checkbox"> Ich habe auch die andere Seite genannt.</label></li>
+          <li><label><input type="checkbox"> Ich habe zwei Gründe, mindestens einen mit Beispiel aus dem Buch.</label></li>
+          <li><label><input type="checkbox"> Ich habe ein Gegenargument genannt und erklärt, warum es mich nicht überzeugt.</label></li>
+          <li><label><input type="checkbox"> Im letzten Satz steht mein Fazit.</label></li>
         </ul>
       </details>
     </div>
   </div>
   <div class="task step" data-label="Ende" data-name="Ende">
     <h3>Zum Schluss</h3>
+    <p class="auftrag">Stelle das Barometer noch einmal ein. Hat sich deine Meinung durch die Stunde verändert?</p>
+    <div class="baro" id="baro6b"></div>
+    <div class="heft"><ol><li>Schreibe ins Heft: <b>Barometer nachher: … von 10</b>. Hat sich dein Wert verändert? Ein Satz, warum (oder warum nicht).</li></ol></div>
     <p class="auftrag">Zwei oder drei Personen lesen ihr Urteil vor. Wer findet, der Preis hat sich gelohnt? Wer nicht?</p>
     <div class="nav-next"><a class="btn" href="#s5">Zu Stunde 5</a><a class="btn primary" href="#s7">Zu Stunde 7</a></div>
   </div>
@@ -673,8 +743,14 @@ body.beamer .reveal{display:inline-flex}
     <p class="src"><span class="qn">M10</span> Buch S. 259: Kinder vor einer Suppenküche in Berlin, 1894</p>
     <div class="heft"><ol><li>Beschreibe das Bild in zwei Sätzen.</li><li>Was denkt das Mädchen vorne? Schreibe einen Satz in eine Gedankenblase. (Buch S. 261, Aufgabe 1)</li></ol></div>
   </div>
-  <div class="task step" data-label="2" data-name="Wahl 2" data-gate="Mein Steckbrief ist fertig.">
-    <h3><span class="tag wahl">Wahl 2</span> Aufgabe 2: Deine Gruppe</h3>
+  <div class="task step" data-label="2" data-name="Ziel oder Interesse">
+    <h3><span class="tag">Pflicht</span> Aufgabe 2: Ziel oder Interesse?</h3>
+    <p class="auftrag">Jede Gruppe wollte den Arbeitern helfen. Aber jede Gruppe hatte auch etwas selbst davon. Sortiere die Aussagen.</p>
+    <p class="cap">Tippe erst eine Karte an, dann das passende Feld. Frage dich: Hilft das den Arbeitern, oder hat die Gruppe selbst etwas davon?</p>
+    <div class="sorter" id="sort7"></div>
+  </div>
+  <div class="task step" data-label="3" data-name="Wahl 2" data-gate="Mein Steckbrief ist fertig.">
+    <h3><span class="tag wahl">Wahl 2</span> Aufgabe 3: Deine Gruppe</h3>
     <p class="auftrag">Wähle eine Gruppe. In der nächsten Stunde spricht jemand für sie auf einer Bürgerversammlung.</p>
     <p class="cap">Jede Gruppe sollte von mehreren gewählt werden.</p>
     <div class="choices" id="w2" role="group" aria-label="Gruppe wählen"></div>
@@ -695,6 +771,15 @@ body.beamer .reveal{display:inline-flex}
           <li><label><input type="checkbox"> Ich habe einen Beleg aus dem Buch (Material und Zeile).</label></li>
         </ul>
       </details>
+    </div>
+  </div>
+  <div class="task step" data-label="Plus" data-name="Plus-Aufgabe" data-plus="1">
+    <h3><span class="tag plus">Plus</span> Zuckerbrot und Peitsche</h3>
+    <p class="src"><span class="qn">M15</span> Buch S. 261</p>
+    <p class="auftrag">Bismarcks Politik nennt man oft „Zuckerbrot und Peitsche“. Das Zuckerbrot ist eine Belohnung, die Peitsche eine Strafe. Sortiere seine Maßnahmen.</p>
+    <div class="sorter" id="sort7p"></div>
+    <div class="heft"><h4>Ins Heft</h4><ol><li>Erkläre in zwei Sätzen, warum Bismarck beides gleichzeitig machte.</li><li>Hat sein Plan funktioniert? Tipp: Schau auf deinen Zeitstrahl bei 1890.</li></ol>
+      <details class="muster"><summary>Lösung</summary><p><i>Bismarck wollte die Arbeiterbewegung schwächen, weil sie für das Kaiserreich gefährlich wurde. Mit den Versicherungen wollte er die Arbeiter für den Staat gewinnen. Ganz geklappt hat es nicht: 1890 endeten die Verbote, und die SPD wurde immer stärker. Die Versicherungen gibt es aber bis heute.</i></p></details>
     </div>
   </div>
   <div class="task step" data-label="Ende" data-name="Zeitstrahl">
@@ -741,10 +826,20 @@ body.beamer .reveal{display:inline-flex}
   </div>
   <div class="task step" data-label="4" data-name="Vergleich" data-gate="1">
     <h3><span class="tag">Pflicht</span> Aufgabe 3: Lösungen vergleichen</h3>
-    <div class="heft"><ol><li>Nenne eine Gemeinsamkeit und einen Gegensatz zwischen den Lösungen. (Buch S. 261, Aufgabe 2c)</li><li>Welche Lösung hat am meisten verändert? Begründe in zwei Sätzen.</li></ol>
+    <div class="heft"><ol><li>Nenne eine Gemeinsamkeit und einen Gegensatz zwischen den Lösungen. (Buch S. 261, Aufgabe 2c)</li></ol>
       <details class="muster"><summary>Lösung</summary>
         <p><b>Gemeinsamkeit:</b> Alle vier Gruppen wollten die Not lindern, aus verschiedenen Gründen.</p>
         <p><b>Gegensatz:</b> Kirchen und Unternehmer wollten die Not lindern, aber die Gesellschaft nicht grundsätzlich ändern. Die Arbeiterbewegung wollte ihre Lage dauerhaft ändern, mit Streiks und einer Partei. Der Staat bekämpfte die Arbeiterbewegung und führte gleichzeitig Versicherungen ein.</p>
+      </details>
+    </div>
+  </div>
+  <div class="task step" data-label="5" data-name="Punkte verteilen" data-gate="1">
+    <h3><span class="tag">Pflicht</span> Aufgabe 4: Wer hat am meisten verändert?</h3>
+    <p class="auftrag">Du hast 10 Punkte. Verteile sie auf die vier Gruppen: Wer hat die Lage der Arbeiter am meisten verbessert?</p>
+    <div class="pts" id="pts8"></div>
+    <div class="heft"><ol><li>Schreibe deine Punkte ins Heft.</li><li>Begründe in zwei Sätzen, warum deine Gruppe mit den meisten Punkten am meisten verändert hat.</li><li>Warum hat eine Gruppe wenige oder keine Punkte bekommen? Ein Satz.</li></ol>
+      <details class="hilfe"><summary>Hilfe</summary><p>„Die meisten Punkte bekommt …, weil …“ · „Das sieht man daran, dass …“ · „… bekommt nur wenige Punkte, denn …“</p></details>
+      <details class="muster"><summary>Lösung</summary>
         <p><b>Am meisten verändert:</b> Mehrere Antworten sind gut. Laut M14 kamen die entscheidenden Anstöße von den Arbeitern selbst. Die Versicherungen des Staates (M15) gibt es in veränderter Form bis heute.</p>
       </details>
     </div>
@@ -755,6 +850,7 @@ body.beamer .reveal{display:inline-flex}
   </div>
   <div class="task step" data-label="Ende" data-name="Ende">
     <h3>Zum Schluss</h3>
+    <p class="auftrag">Wer hat die meisten Punkte an die Arbeiterbewegung gegeben? Wer an den Staat? Wer an die Kirchen oder die Unternehmer? Begründet kurz.</p>
     <p class="auftrag">Welche Rede hat dich am meisten überzeugt, und warum?</p>
     <div class="nav-next"><a class="btn" href="#s7">Zu Stunde 7</a><a class="btn primary" href="#s9">Zu Stunde 9</a></div>
   </div>
@@ -771,6 +867,9 @@ body.beamer .reveal{display:inline-flex}
     <h3><span class="tag">Pflicht</span> Aufgabe 1: Quiz</h3>
     <div class="mc" id="q1"></div><div class="mc" id="q2"></div><div class="mc" id="q3"></div>
     <div class="mc" id="q4"></div><div class="mc" id="q5"></div><div class="mc" id="q6"></div>
+    <h3>Ursachen und Folgen</h3>
+    <p class="cap">Jetzt wird es schwerer: Hier geht es um das „Warum“.</p>
+    <div class="mc" id="q7"></div><div class="mc" id="q8"></div><div class="mc" id="q9"></div><div class="mc" id="q10"></div>
   </div>
   <div class="task step" data-label="2" data-name="Zeitstrahl" data-gate="1">
     <h3><span class="tag">Pflicht</span> Aufgabe 2: Zeitstrahl prüfen</h3>
@@ -778,8 +877,16 @@ body.beamer .reveal{display:inline-flex}
     <div class="order" id="ord9"></div>
     <div class="heft"><ol><li>Vergleiche mit deinem Zeitstrahl und ergänze, was fehlt. Neu: <b>1913</b> Fließband (Henry Ford).</li><li>Lies im Grundwissen auf S. 269 die ersten beiden Kästen. Hake in deinem Heft ab, was du schon hast.</li></ol></div>
   </div>
-  <div class="task step" data-label="3" data-name="Heute" data-gate="1">
-    <h3><span class="tag">Pflicht</span> Aufgabe 3: Ist die soziale Frage gelöst?</h3>
+  <div class="task step" data-label="3" data-name="T-Shirt" data-gate="1">
+    <h3><span class="tag">Pflicht</span> Aufgabe 3: Wer verdient an deinem T-Shirt?</h3>
+    <p class="auftrag">Ein T-Shirt kostet im Laden 29 €. Viele Menschen verdienen daran: der Laden, die Marke, die Fabrik und die Näherin in Asien.</p>
+    <div class="mc" id="mc9t"></div>
+    <div class="heft"><ol><li>Wer gewinnt, wer zahlt den Preis beim T-Shirt? Zwei Sätze mit Zahlen.</li><li>Erinnert dich das an die Industrialisierung in Deutschland? Ein Satz.</li></ol>
+      <details class="hilfe"><summary>Hilfe</summary><p>„Am meisten verdient …“ · „Die Näherin bekommt nur …“ · „Das ist ähnlich wie bei …, denn …“</p></details>
+    </div>
+  </div>
+  <div class="task step" data-label="4" data-name="Heute" data-gate="1">
+    <h3><span class="tag">Pflicht</span> Aufgabe 4: Ist die soziale Frage gelöst?</h3>
     <p class="src"><span class="qn">M16</span> Buch S. 261: Kinder in einer Textilfabrik in Bangladesch, 2017. Ein Großteil der Kleidung von dort wird in Deutschland und Europa verkauft.</p>
     <div class="heft"><ol><li>Beschreibe das Foto in zwei Sätzen.</li><li>Ist die soziale Frage überhaupt gelöst? Vergleiche M16 mit M7. Zwei bis drei Sätze. (Buch S. 261, Aufgabe 4a)</li><li>Unsere Leitfrage für Teil 1: <b>Wer gewann, wer zahlte?</b> Drei bis vier Sätze.</li></ol>
       <details class="hilfe"><summary>Hilfe</summary><p>„In Deutschland …, aber in Bangladesch …“ · „Gewonnen haben vor allem …“ · „Den Preis zahlten …“ · „Heute zahlen den Preis vielleicht …“</p></details>
@@ -791,6 +898,12 @@ body.beamer .reveal{display:inline-flex}
         </ul>
       </details>
     </div>
+  </div>
+  <div class="task step" data-label="Meinung" data-name="Meinungsbarometer" data-gate="1">
+    <h3>Meinungsbarometer: dein Urteil nach Teil 1</h3>
+    <p class="auftrag">Hat sich der Preis für den Fortschritt gelohnt? Stelle das Barometer neu ein.</p>
+    <div class="baro" id="baro9"></div>
+    <div class="heft"><ol><li>Schreibe ins Heft: <b>Barometer Stunde 9: … von 10</b>. Vergleiche mit deinen Werten aus Stunde 6.</li><li>Hat sich deine Meinung verändert? Was hat dich am meisten beeinflusst? Zwei Sätze.</li></ol></div>
   </div>
   <div class="task step" data-label="Ende" data-name="Ausblick">
     <h3>Ausblick auf Teil 2</h3>
@@ -1141,6 +1254,119 @@ orderer('ord9',{steps:[
   {t:'Die SPD entsteht',d:'<b>1890</b> Die SPD entsteht'},
   {t:'Henry Ford baut Autos am Fließband',d:'<b>1913</b> Henry Ford baut Autos am Fließband'}],
  ok:'Vergleiche jetzt mit deinem Zeitstrahl im Heft.'});
+
+
+/* ---------- Meinungsbarometer ---------- */
+const BARO={};
+function barometer(id,cfg){
+  const root=document.getElementById(id);cfg=cfg||{};
+  root.innerHTML='<div class="ends"><span>0 = Nein, auf keinen Fall</span><span>10 = Ja, auf jeden Fall</span></div>'
+   +'<input type="range" min="0" max="10" step="1" value="5" aria-label="Hat sich der Preis gelohnt? 0 bis 10"><p class="val">Stelle deinen Wert ein.</p><p class="cmpv" hidden></p>';
+  const r=root.querySelector('input'),v=root.querySelector('.val'),c=root.querySelector('.cmpv');
+  const word=n=>n<=2?'Nein, auf keinen Fall':n<=4?'Eher nicht':n===5?'Unentschieden':n<=7?'Eher ja':'Ja, auf jeden Fall';
+  const upd=()=>{const n=+r.value;BARO[id]=n;v.textContent=n+' von 10: '+word(n);
+    if(cfg.ref&&BARO[cfg.ref]!=null){const a=BARO[cfg.ref],d=n-a;c.hidden=false;c.textContent='Vorher: '+a+' von 10. '+(d===0?'Dein Wert ist gleich geblieben.':d>0?'Du findest jetzt eher, dass es sich gelohnt hat (+'+d+').':'Du findest jetzt eher, dass es sich nicht gelohnt hat ('+d+').');}};
+  r.addEventListener('input',upd);r.addEventListener('change',upd);
+}
+barometer('baro6a');barometer('baro6b',{ref:'baro6a'});barometer('baro9');
+
+/* ---------- Punkte verteilen ---------- */
+{
+  const root=document.getElementById('pts8'),G=['Kirchen','Unternehmer','Arbeiterbewegung','Staat'],P=[0,0,0,0],MAX=10;
+  const rows=G.map((g,i)=>{const r=el('div','row','<b>'+g+'</b><button type="button" aria-label="'+g+': einen Punkt weniger">−</button><output>0</output><button type="button" aria-label="'+g+': einen Punkt mehr">+</button><div class="bar"><span style="width:0"></span></div>');root.appendChild(r);return r;});
+  const rest=el('p','rest');rest.setAttribute('aria-live','polite');root.appendChild(rest);
+  const reset=el('button','btn','Neu verteilen');reset.type='button';reset.style.marginTop='8px';root.appendChild(reset);
+  const upd=()=>{const sum=P.reduce((a,b)=>a+b,0);
+    rows.forEach((r,i)=>{const [m,p]=r.querySelectorAll('button');r.querySelector('output').textContent=P[i];m.disabled=P[i]===0;p.disabled=sum>=MAX;r.querySelector('.bar span').style.width=(P[i]/MAX*100)+'%';});
+    rest.textContent=sum<MAX?'Noch '+(MAX-sum)+' von 10 Punkten zu verteilen.':'Alle 10 Punkte sind verteilt. Schreibe sie ins Heft.';};
+  rows.forEach((r,i)=>{const [m,p]=r.querySelectorAll('button');m.addEventListener('click',()=>{if(P[i]>0)P[i]--;upd();});p.addEventListener('click',()=>{if(P.reduce((a,b)=>a+b,0)<MAX)P[i]++;upd();});});
+  reset.addEventListener('click',()=>{P.fill(0);upd();});upd();
+}
+
+/* ---------- Post von 1890 ---------- */
+{
+  const f=document.getElementById('postf'),out=document.getElementById('postv'),MAXT=300;
+  f.innerHTML='<label>Wer bist du? <input id="pName" maxlength="40" placeholder="zum Beispiel: Anna, 11 Jahre, Spinnerin"></label>'
+   +'<label>Wo und wann? <input id="pOrt" maxlength="40" placeholder="zum Beispiel: Spinnerei in Mönchengladbach, 1890"></label>'
+   +'<label>Dein Post <span class="cnt" id="pCnt"></span><textarea id="pTx" maxlength="'+MAXT+'" placeholder="Was erlebst du heute? Wie geht es dir?"></textarea></label>'
+   +'<label>Hashtags <input id="pHt" maxlength="60" placeholder="#Kinderarbeit #12Stunden"></label>';
+  const $=id=>document.getElementById(id),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const upd=()=>{const n=$('pName').value.trim()||'Dein Name',o=$('pOrt').value.trim()||'Ort, Jahr',t=$('pTx').value,h=$('pHt').value.trim();
+    $('pCnt').textContent='('+t.length+' von '+MAXT+' Zeichen)';
+    out.innerHTML='<article class="post" aria-label="Vorschau deines Posts"><div class="hd"><div class="av">'+esc(n.charAt(0).toUpperCase())+'</div><div><p class="nm">'+esc(n)+'</p><p class="meta">'+esc(o)+'</p></div></div>'
+     +'<p class="tx">'+(t.trim()?esc(t):'<span style="color:#8a827c">Hier erscheint dein Text.</span>')+'</p>'+(h?'<p class="ht">'+esc(h)+'</p>':'')
+     +'<div class="ft"><span>♥ Gefällt mir</span><span>💬 Kommentieren</span><span>↗ Teilen</span></div></article>';};
+  f.addEventListener('input',upd);upd();
+}
+
+/* ---------- Experten-Check ---------- */
+const XC={
+ 'Fabrikarbeit':{m:'M6',q:[
+  {q:'1. Wie lange arbeiteten Fabrikarbeiter laut M6 am Tag?',right:1,opts:[{t:'8 Stunden',why:'So lange arbeiten viele Menschen heute.'},{t:'12 bis 14 Stunden',why:'Und das sechs Tage in der Woche (M6).'},{t:'10 Stunden mit langer Mittagspause',why:'Das steht so nicht in M6.'},{t:'18 bis 20 Stunden',why:'Das ist zu viel. Schau noch einmal in M6.'}]},
+  {q:'2. Warum mussten auch Frauen und Kinder in der Fabrik arbeiten?',right:2,opts:[{t:'Weil sie es spannend fanden.',why:'Das steht nicht in M6.'},{t:'Weil ein Gesetz es verlangte.',why:'Ein solches Gesetz gab es nicht.'},{t:'Weil ein Lohn nicht für die ganze Familie reichte.',why:'Frauen und Kinder bekamen sogar noch weniger Geld (M6).'},{t:'Weil die Männer keine Arbeit fanden.',why:'Die Männer arbeiteten auch, aber ihr Lohn reichte nicht.'}]},
+  {q:'3. Stimmt das? „Wer sich über die Arbeit beschwerte, bekam mehr Lohn.“',right:1,opts:[{t:'Stimmt, denn die Unternehmer brauchten die Arbeiter.',why:'Schau in M6: Was passierte mit Menschen, die protestierten?'},{t:'Stimmt nicht: Wer protestierte, wurde entlassen, weil viele andere Arbeit suchten.',why:'Es gab keinen Kündigungsschutz (M6).'},{t:'Stimmt nicht: Bismarck verbot jede Beschwerde.',why:'Bismarcks Verbote stehen in M15, nicht in M6. Und sie betrafen Vereine und Parteien.'}]}]},
+ 'Kinderarbeit':{m:'M7',q:[
+  {q:'1. Ab welchem Alter arbeiteten Kinder laut M7 an den Maschinen?',right:0,opts:[{t:'ab 6 Jahren',why:'Grashof berichtet von Kindern ab 6 Jahren (M7).'},{t:'ab 10 Jahren',why:'Noch jünger. Schau in M7.'},{t:'ab 14 Jahren',why:'Viel jünger. Schau in M7.'},{t:'ab 3 Jahren',why:'So jung waren sie laut M7 nicht.'}]},
+  {q:'2. Warum gingen die Kinder nicht zur Schule?',right:3,opts:[{t:'Es gab noch keine Schulen.',why:'Grashof war sogar für die Schulen zuständig.'},{t:'Die Schule war zu teuer.',why:'Das steht nicht in M7.'},{t:'Die Kinder wollten nicht.',why:'Das steht nicht in M7.'},{t:'Neben der Arbeit blieb keine Zeit.',why:'Sie arbeiteten von früh morgens bis spät abends (M7).'}]},
+  {q:'3. Stimmt das? „Grashof findet die Kinderarbeit in Ordnung.“',right:2,opts:[{t:'Stimmt, er ist ja ein Beamter.',why:'Lies das Ende von M7 noch einmal.'},{t:'Stimmt, denn die Kinder verdienen Geld.',why:'Das sagt Grashof nicht.'},{t:'Stimmt nicht: Er findet, so kann es nicht bleiben.',why:'Er kritisiert, dass sich niemand um die Kinder kümmert (M7).'}]}]},
+ 'Wohnen':{m:'M8',q:[
+  {q:'1. Wie viele Zimmer hatten 40 bis 50 von 100 Arbeiterwohnungen?',right:1,opts:[{t:'1 Zimmer',why:'Etwas mehr. Schau in M8.'},{t:'2 Zimmer',why:'Und darin lebten 6 bis 10 Personen (M8).'},{t:'4 Zimmer',why:'Das wäre viel Platz gewesen. Schau in M8.'},{t:'6 Zimmer',why:'Das steht nicht in M8.'}]},
+  {q:'2. Was ist ein Kostgänger?',right:0,opts:[{t:'Eine fremde Person, die gegen Geld in der Wohnung schläft und isst.',why:'So verdiente die Familie etwas dazu (M8).'},{t:'Ein Koch in der Fabrik.',why:'Das ist nicht gemeint.'},{t:'Ein Arzt, der kranke Arbeiter besucht.',why:'Das ist nicht gemeint.'},{t:'Ein Kind, das zu Besuch ist.',why:'Kostgänger zahlten Geld.'}]},
+  {q:'3. Stimmt das? „Die Wohnungen waren eng, aber sauber.“',right:2,opts:[{t:'Stimmt, die Familien putzten jeden Tag.',why:'Lies in M8, wie oft geputzt wurde.'},{t:'Stimmt, denn es gab Putzfrauen.',why:'Das steht nicht in M8.'},{t:'Stimmt nicht: Die Räume wurden nie gelüftet und selten geputzt.',why:'Das Bettzeug sah aus wie stinkende Lumpen (M8).'}]}]},
+ 'Umwelt':{m:'M9',q:[
+  {q:'1. Was machten viele Fabriken mit ihrem Abwasser?',right:3,opts:[{t:'Sie reinigten es in einer Kläranlage.',why:'Genau das taten sie nicht (M9).'},{t:'Sie brachten es mit dem Zug weg.',why:'Das steht nicht in M9.'},{t:'Sie verkauften es.',why:'Das steht nicht in M9.'},{t:'Sie leiteten es ungeklärt in Flüsse und ins Grundwasser.',why:'Fische starben, Menschen wurden krank (M9).'}]},
+  {q:'2. Warum galten rauchende Schornsteine damals als etwas Gutes?',right:1,opts:[{t:'Der Rauch roch gut.',why:'Im Gegenteil: Es gab Gestank (M9).'},{t:'Sie waren ein Zeichen für Fortschritt.',why:'Rauch bedeutete Arbeit und Wachstum (M9).'},{t:'Sie wärmten die Stadt.',why:'Das steht nicht in M9.'},{t:'Der Rauch vertrieb Mücken.',why:'Das steht nicht in M9.'}]},
+  {q:'3. Stimmt das? „Die Arbeiter kämpften damals für Umweltschutz.“',right:2,opts:[{t:'Stimmt, sie litten ja unter der schmutzigen Luft.',why:'Sie litten darunter, aber hatten sie Zeit und Kraft dafür? Lies das Ende von M9.'},{t:'Stimmt, sie gründeten Umweltvereine.',why:'Das steht nicht in M9.'},{t:'Stimmt nicht: Sie waren so arm, dass sie kaum an die Umwelt denken konnten.',why:'Sie brauchten die Arbeit in den Fabriken (M9).'}]}]}
+};
+choice('xc','xcp',Object.keys(XC).map(k=>({label:k,html:'<h4>'+k+' ('+XC[k].m+')</h4><div class="mc" id="xc1"></div><div class="mc" id="xc2"></div><div class="mc" id="xc3"></div>',init:()=>XC[k].q.forEach((c,i)=>mc('xc'+(i+1),c))})));
+
+/* ---------- Stunde 7: Ziel oder Interesse, Zuckerbrot und Peitsche ---------- */
+sorter('sort7',{bins:[
+  {id:'z',label:'Ziel: Das hilft den Arbeitern',hint:'Hat hier wirklich der Arbeiter etwas davon? Oder eher die Gruppe selbst?'},
+  {id:'i',label:'Interesse: Das hat die Gruppe selbst davon',hint:'Hilft das direkt den Arbeitern? Dann ist es ein Ziel.'}],
+ items:[
+  {t:'Kirchen: Arme und Kranke sollen gepflegt werden.',bin:'z',why:'Amalie Sieveking, 1832 (M11).'},
+  {t:'Kirchen: Die Arbeiter sollen beim christlichen Glauben bleiben.',bin:'i',why:'Die Kirchen hatten Angst, Mitglieder zu verlieren (M11).'},
+  {t:'Unternehmer: Die Arbeiter sollen eine gute Wohnung haben.',bin:'z',why:'Sie bauten Wohnanlagen (M12).'},
+  {t:'Unternehmer: Gute Arbeiter sollen in unserer Fabrik bleiben und nicht streiken.',bin:'i',why:'Das nützte der eigenen Fabrik (M12).'},
+  {t:'Staat: Arbeiter sollen bei Krankheit und Unfall Geld bekommen.',bin:'z',why:'Kranken- und Unfallversicherung (M15).'},
+  {t:'Staat: Die Arbeiterbewegung soll keine Gefahr für das Kaiserreich werden.',bin:'i',why:'Bismarck wollte die Arbeiter für den Staat gewinnen (M15).'},
+  {t:'Arbeiterbewegung: Kürzere Arbeitszeiten und höhere Löhne für alle Arbeiter.',bin:'z',why:'Dafür streikten die Gewerkschaften (M14).'},
+  {t:'Arbeiterbewegung: Mit einer eigenen Partei mehr Macht in der Politik bekommen.',bin:'i',why:'1890 entstand die SPD (M14).'}]});
+sorter('sort7p',{bins:[
+  {id:'z',label:'Zuckerbrot (Belohnung)',hint:'Bekommen die Arbeiter hier etwas Gutes?'},
+  {id:'p',label:'Peitsche (Strafe)',hint:'Wird den Arbeitern hier etwas verboten?'}],
+ items:[
+  {t:'Krankenversicherung (1883)',bin:'z',why:'Geld und Arzt bei Krankheit (M15).'},
+  {t:'Unfallversicherung (1884)',bin:'z',why:'Geld nach einem Arbeitsunfall (M15).'},
+  {t:'Alters- und Invalidenversicherung (1889)',bin:'z',why:'Geld im Alter oder wenn man nicht mehr arbeiten kann (M15).'},
+  {t:'Vereine der Arbeiterbewegung werden verboten.',bin:'p',why:'Sozialistengesetze ab 1878 (M15).'},
+  {t:'Parteien der Arbeiterbewegung werden verboten.',bin:'p',why:'Sozialistengesetze ab 1878 (M15).'},
+  {t:'Versammlungen und Zeitungen der Arbeiterbewegung werden verboten.',bin:'p',why:'Auch das regelten die Sozialistengesetze.'}]});
+
+/* ---------- Stunde 9: Quiz Ursachen und Folgen, T-Shirt ---------- */
+mc('q7',{q:'7. Warum wurden in England viele kleine Bauern arbeitslos?',right:2,opts:[
+  {t:'Weil es zu viel Regen gab.',why:'Das steht nicht in M2.'},{t:'Weil sie in die Fabriken wollten.',why:'Sie zogen erst in die Städte, nachdem sie arbeitslos wurden.'},
+  {t:'Weil neue Technik in der Landwirtschaft ihre Arbeit übernahm.',why:'Die Kettenreaktion aus M2.'},{t:'Weil der Staat ihr Land kaufte.',why:'Das steht nicht in M2.'}]});
+mc('q8',{q:'8. Warum wuchs das Ruhrgebiet so schnell?',right:0,opts:[
+  {t:'Wegen der Kohle: Zechen, Hütten und Stahlwerke brauchten viele Arbeitskräfte.',why:'Kohle war der wichtigste und billigste Brennstoff (M4).'},{t:'Wegen der guten Landwirtschaft.',why:'Vorher war es dünn besiedelt und landwirtschaftlich (M4).'},
+  {t:'Wegen der Textilindustrie.',why:'Die war der Motor in England (M2).'},{t:'Weil dort die Hauptstadt war.',why:'Das stimmt nicht.'}]});
+mc('q9',{q:'9. Warum fanden die Arbeiter kaum Schutz, wenn sie sich beschwerten?',right:3,opts:[
+  {t:'Weil es keine Fabriken gab.',why:'Es gab sehr viele Fabriken.'},{t:'Weil die Arbeit freiwillig war.',why:'Sie brauchten die Arbeit, um zu überleben.'},
+  {t:'Weil die Kirchen es verboten.',why:'Das steht nicht im Buch.'},{t:'Weil es keinen Kündigungsschutz gab und viele andere Arbeit suchten.',why:'Wer protestierte, wurde einfach ersetzt (M6).'}]});
+mc('q10',{q:'10. Was war eine Folge der Sozialgesetze von Bismarck?',right:1,opts:[
+  {t:'Die SPD verschwand für immer.',why:'Die SPD wurde trotz Verboten immer stärker (M14).'},{t:'Arbeiter bekamen bei Krankheit, Unfall und im Alter Geld. Diese Versicherungen gibt es bis heute.',why:'Das ist der Anfang unseres Sozialstaats (M15).'},
+  {t:'Alle Fabriken wurden geschlossen.',why:'Das stimmt nicht.'},{t:'Die Kinderarbeit war sofort vorbei.',why:'Die Versicherungen betrafen Krankheit, Unfall und Alter.'}]});
+{
+  const S=[['e1','Laden',17.00],['e2','Marke (Werbung und Gewinn)',3.61],['e3','Material (Baumwolle, Stoff)',3.40],['e4','Zwischenhandel und Transport',3.39],['e5','Nähfabrik',1.42],['e6','Lohn der Näherin',0.18]];
+  const eur=x=>fmt(x,2)+' €';
+  const bar='<div class="shirt" role="img" aria-label="Aufteilung des Preises von 29 Euro">'+S.map(([c,l,x])=>`<span class="${c}" style="flex-basis:${x/29*100}%;${x<1?'min-width:6px':''}">${x>=3?l.split(' (')[0]:''}</span>`).join('')+'</div>';
+  const list='<ul class="shirtlist">'+S.map(([c,l,x])=>`<li><i class="${c}"></i>${l}<b>${eur(x)}</b></li>`).join('')+'</ul>';
+  const after='<div class="fb">'+bar+list+'<p class="cap">Beispielrechnung für ein T-Shirt aus Asien. Quelle: fluter Nr. 76 (Bundeszentrale für politische Bildung), nach Angaben der Kampagne für Saubere Kleidung.</p></div>';
+  mc('mc9t',{q:'Schätze: Wie viel von den 29 € bekommt die Näherin, die das T-Shirt näht?',right:3,after,opts:[
+    {t:'etwa 5 €',why:'Viel weniger.'},{t:'etwa 2 €',why:'Noch viel weniger. Sogar die ganze Nähfabrik bekommt weniger als 2 €.'},{t:'etwa 1 €',why:'Noch weniger.'},
+    {t:'etwa 18 Cent',why:'Das sind nicht einmal 1 % des Preises. Den größten Teil bekommt der Laden.'}]});
+}
 
 /* PDF: im Claude-Viewer speichern, sonst normaler Link */
 (async()=>{let d=null;try{d=window.claude&&await claude.use('downloads');}catch(e){}if(!d)return;
