@@ -180,7 +180,7 @@ function WSW(rechnen){var c=half(4,7.5),al=rnd(6,14)*5,be=rnd(6,14)*5;if(al+be>1
  return {q:'<b>WSW:</b> Konstruiere das Dreieck mit <b>c = '+cm(c)+', α = '+al+'°, '+(rechnen?'γ = '+ga+'°':'β = '+be+'°')+'</b>.',
   help:'<p>'+PLAN+'</p>'+ol((rechnen?['Für die Konstruktion brauchst du die beiden Winkel <b>an der Seite c</b>: α und β. Berechne β mit der Winkelsumme 180°.']:[]).concat(['Zeichne die Seite c.','Trage an <b>beiden Enden</b> den passenden Winkel ab.','Wo sich die Schenkel treffen, liegt C.'])),
   sol:triFig(T,{given:['c','α','β'],vals:{c:cm(c),'α':al+'°','β':be+'°'},rays:[[T.A,al,t*1.15],[T.B,180-be,hyp(T.B,T.C)*1.15]]})+ol(pre.concat(['Planfigur skizzieren.','Zeichne c = '+cm(c)+'. Beschrifte A und B.','Trage bei A den Winkel α = '+al+'° ab.','Trage bei B den Winkel β = '+be+'° ab (andere Skala!).','Der Schnittpunkt der Schenkel ist C.']))+kontrolle(T,['a','b'].concat(rechnen?[]:['γ']))+KLEIN}}
-G[6]={cats:{'SWS':[SWS],'WSW':[function(){return WSW(false)}],'WSW mit Rechnen':[function(){return WSW(true)}]}};
+G[6]={cats:{'SWS':[SWS],'WSW':[function(){return WSW(false)}],'Bonus: WSW mit Rechnen':[function(){return WSW(true)}]}};
 /* Thema 7 */
 function SsW(){var v=pick([0,1]),base=half(3.5,6),al=rnd(6,15)*5,opp=base+half(0.5,2);
  var sn=Math.sin(rad(al)),t=base*Math.cos(rad(al))+Math.sqrt(opp*opp-base*base*sn*sn),T,giv,vals,q,steps,ko;
@@ -211,9 +211,9 @@ G[7]={cats:{'SsW':[SsW],'WWW':[
 /* ---------- Oberfläche ---------- */
 var KEY='trainer-count-'+N,cats=G[N].cats,names=Object.keys(cats),cur='alle',count=0,task=null;
 try{count=+localStorage.getItem(KEY)||0}catch(e){}
-function gen(){var list=cur==='alle'?names:[cur];var c=pick(list);return {cat:c,t:pick(cats[c])()}}
+function gen(){var list=cur==='alle'?names.filter(function(n){return n.indexOf('Bonus')!==0}):[cur];var c=pick(list);return {cat:c,t:pick(cats[c])()}}
 function render(){var t=task.t;
- var chips='<div class="tr-chips" role="group" aria-label="Aufgabenart"><button type="button" data-c="alle" aria-pressed="'+(cur==='alle')+'">Gemischt</button>'+names.map(function(n){return '<button type="button" data-c="'+n+'" aria-pressed="'+(cur===n)+'">'+n+'</button>'}).join('')+'</div>';
+ var chips='<div class="tr-chips" role="group" aria-label="Aufgabenart"><button type="button" data-c="alle" aria-pressed="'+(cur==='alle')+'">Gemischt</button>'+names.map(function(n){return '<button type="button" data-c="'+n+'" aria-pressed="'+(cur===n)+'"'+(n.indexOf('Bonus')===0?' class="bonus"':'')+'>'+n+'</button>'}).join('')+'</div>';
  root.innerHTML=chips+'<div class="tr-card"><div class="tr-top"><span>'+task.cat+' · im Heft bearbeiten</span><span>'+(count?'Geschafft: '+count:'')+'</span></div>'
   +(t.fig||'')+'<p class="tr-q">'+t.q+'</p>'
   +'<details class="tr-det help"><summary>Hilfe</summary><div>'+t.help+'</div></details>'

@@ -150,3 +150,5 @@ svg{overflow:visible}
 .tr-det .tr-fig{margin:6px 0 10px}
 .tr-ko{background:var(--surface);border:1.5px dashed #2E9E5B;border-radius:10px;padding:10px 12px}
 .tr-ko span,.tr-note{color:var(--mut);font-size:14px}
+.tr-chips button.bonus{border-color:#D81B78;color:#B0125F}
+.tr-chips button.bonus[aria-pressed=true]{background:#D81B78;border-color:#D81B78;color:#fff}
