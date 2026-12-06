@@ -42,6 +42,7 @@
 <button id="reset">Neu starten</button>
 <button id="voice" aria-pressed="true">Vorlesen: an</button>
 <select id="spd" aria-label="Tempo"><option value="2.6">Langsam</option><option value="1.8" selected>Normal</option><option value="1">Schnell</option></select>
+<select id="stimme" aria-label="Stimme" hidden></select>
 <span class="prog" id="prog" aria-live="polite"></span>
 </div>
 <p class="hint">Mit Leertaste, Pfeil nach rechts oder einem Presenter geht es Schritt für Schritt weiter.</p>
@@ -406,7 +407,7 @@ await d.save({filename:PF(),data:bl});msg.textContent='Gespeichert. Jetzt ausdru
 catch(e){msg.textContent=(e&&e.code==='declined')?'Abgebrochen.':'Das Speichern hat nicht geklappt. Bitte frag deine Lehrkraft nach dem Blatt.'}})}catch(e){}})();
 })();
 </script>
-<script src="anim.js"></script><script src="scenes-4.js"></script><script src="anim-ui.js"></script>
+<script src="anim.js"></script><script src="scenes-4.js"></script><script src="anim-ui.js"></script><script src="speech-4.js"></script><script src="voice.js"></script>
 <script src="trainer.js"></script>
 <script src="../../pen.js?v=20261205"></script>
 </body>
