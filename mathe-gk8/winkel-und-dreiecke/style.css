@@ -152,3 +152,5 @@ svg{overflow:visible}
 .tr-ko span,.tr-note{color:var(--mut);font-size:14px}
 .tr-chips button.bonus{border-color:#D81B78;color:#B0125F}
 .tr-chips button.bonus[aria-pressed=true]{background:#D81B78;border-color:#D81B78;color:#fff}
+
+.cw{--cc:#2F6DB5}.card.cw .big{background:linear-gradient(135deg,#2F6DB5,#4B5563)}
