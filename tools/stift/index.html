@@ -37,7 +37,7 @@ ol{margin:0;padding-left:1.2em}li{margin:0 0 8px}
 <p style="margin:.6rem 1rem;font-family:system-ui,sans-serif"><a href="../" style="color:#3e7cb1;text-decoration:none">← Tools</a></p>
 <div class="wrap">
 <h1>Stift-Werkzeug</h1>
-<p class="lead">Stift, Textmarker, Laserpointer, Lasso, Lineal, Tafel und Präsentationsmodus für jede Webseite. Unten rechts öffnet der runde Knopf die Leiste. Probier es direkt auf dem Karoblatt aus.</p>
+<p class="lead">Stift, Textmarker, Laserpointer, Lasso, Lineal, Timer, Tafel und Präsentationsmodus für jede Webseite. Unten rechts öffnet der runde Knopf die Leiste. Probier es direkt auf dem Karoblatt aus.</p>
 
 <div class="sheet"><p>Probierblatt: Stift wählen, ein Dreieck aus drei Linien zeichnen und am Ende jeder Linie kurz still halten.</p></div>
 
@@ -54,6 +54,7 @@ ol{margin:0;padding-left:1.2em}li{margin:0 0 8px}
 <dt>Lineal <kbd>G</kbd></dt><dd>Ziehen verschiebt, runder Griff dreht (rastet bei 15°-Schritten), Stift an der Kante zeichnet exakt gerade.</dd>
 <dt>Geodreieck <kbd>⇧G</kbd></dt><dd>cm-Skala mit 0 in der Mitte, Winkelskalen 0–180° an den Kanten (schwarz und lila gegenläufig). Richtet sich nach dem Karopapier: 2 Kästchen = 1 cm. Ziehen verschiebt, Griff an der Spitze dreht, Stift an einer Kante zeichnet exakt gerade.</dd>
 <dt>Zirkel <kbd>K</kbd></dt><dd>Nadel ziehen setzt den Mittelpunkt (rastet auf Kästchenecken ein), Mine ziehen stellt den Radius in cm ein, am schwarzen Griff drehen zeichnet einen Bogen, Doppeltipp auf den Griff den ganzen Kreis.</dd>
+<dt>Timer <kbd>U</kbd></dt><dd>Uhr-Knopf: Minuten antippen (1–30) oder mit −1/+1 einstellen, dann Start. Pause und Weiter, +1 auch während der Timer läuft. Das Fenster lässt sich mit Finger oder Stift frei verschieben. Am Ende blinkt es rot „Zeit um!“. Läuft auch beim Seitenwechsel weiter.</dd>
 <dt>Tafel <kbd>T</kbd></dt><dd>Leere Karo-Seiten, zwei Finger zoomen, als Bild speichern.</dd>
 <dt>Blatt groß</dt><dd>Knopf oben rechts auf jedem Arbeitsblatt: Blatt bildschirmfüllend, ein Finger verschiebt, zwei Finger zoomen, Notizen bleiben am Blatt.</dd>
 <dt>Präsentation <kbd>P</kbd></dt><dd>Blendet Überschriften aus, Vollbild.</dd>
@@ -72,14 +73,14 @@ ol{margin:0;padding-left:1.2em}li{margin:0 0 8px}
 <ol>
 <li>Die Datei <a href="../../pen.js" download="pen.js"><b>pen.js</b> herunterladen</a> und neben die HTML-Datei legen.</li>
 <li>Vor <code>&lt;/body&gt;</code> diese Zeile einfügen:
-<pre>&lt;script src="pen.js?v=20261205"&gt;&lt;/script&gt;</pre></li>
+<pre>&lt;script src="pen.js?v=20261208"&gt;&lt;/script&gt;</pre></li>
 <li>Für Arbeitsblätter im A4-Format, auf denen Notizen am Blatt hängen sollen: das Blatt in ein Element mit <code>data-sheet</code> setzen (Seitenverhältnis 794 × 1123).</li>
 </ol>
-<p class="note">Seiten in diesem Repo laden die zentrale Datei mit <code>&lt;script src="../../pen.js?v=20261205"&gt;&lt;/script&gt;</code>. Änderungen an pen.js wirken dann sofort auf allen Seiten.</p>
+<p class="note">Seiten in diesem Repo laden die zentrale Datei mit <code>&lt;script src="../../pen.js?v=20261208"&gt;&lt;/script&gt;</code>. Änderungen an pen.js wirken dann sofort auf allen Seiten.</p>
 <p class="note">Bei neuen Webseiten von Claude reicht der Satz „mit Stift-Werkzeug“.</p>
 </section>
 </div>
 </div>
-<script src="../../pen.js?v=20261205"></script>
+<script src="../../pen.js?v=20261208"></script>
 </body>
 </html>

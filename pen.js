@@ -3,7 +3,7 @@
    iPad: nur der Apple Pencil malt, der Finger scrollt und tippt Knöpfe an.
    Mac: Maus/Trackpad malt im Stift-Modus.
    Tasten: S Stift · M Textmarker · L Laser · R Radierer · A Lasso · T Tafel · P Präsentation ·
- G Lineal ([ ] drehen) ·
+ G Lineal ([ ] drehen) · U Timer ·
    1–4 Farbe · D Strichstärke · Z Rückgängig · Entf löschen · Esc aus
    Stift am Ende still halten = gerade Linie (rastet an Linienenden bzw. waagerecht/senkrecht ein)
    oder bei geschlossenem Strich: Kreis, Ellipse, Dreieck, Rechteck, Vieleck.
@@ -117,7 +117,26 @@ css.textContent=[
 '.pz-head{position:absolute;left:16px;top:14px;display:flex;gap:8px;align-items:center;z-index:4}',
 '.pz-head button{min-width:44px;height:44px;border-radius:12px;border:2px solid #D5DAEC;background:#fff;font:600 17px/1 system-ui,sans-serif;color:#16192B;padding:0 12px;cursor:pointer}',
 '.pz-big{position:absolute;right:8px;top:8px;z-index:6;height:34px;padding:0 12px;border-radius:10px;border:2px solid #D5DAEC;background:rgba(255,255,255,.95);font:600 14px/1 system-ui,sans-serif;color:#16192B;cursor:pointer;box-shadow:0 3px 10px -4px rgba(20,30,90,.4)}',
-'@media print{#pz-layer,#pz-laser,#pz-tafel,#pz-blatt,#pz-bar,#pz-ruler,#pz-geo,#pz-zirkel,.pz-ov,.pz-big{display:none!important}}'
+/* Timer */
+'#pz-timer{position:fixed;left:0;top:0;z-index:85;width:250px;background:#fff;border:2px solid #D5DAEC;border-radius:18px;padding:8px 12px 12px;box-shadow:0 12px 30px -12px rgba(20,30,90,.5);font:600 15px/1.2 system-ui,-apple-system,sans-serif;color:#16192B;touch-action:none;-webkit-user-select:none;user-select:none;cursor:move}',
+'#pz-timer[hidden]{display:none}',
+'#pz-timer .pz-tm-top{display:flex;align-items:center;justify-content:space-between;color:#5B6178;font-size:14px}',
+'#pz-timer button{cursor:pointer;font:700 15px/1 system-ui,-apple-system,sans-serif;color:#16192B;background:#F1F3FB;border:2px solid transparent;border-radius:10px;height:40px;padding:0 10px;touch-action:manipulation}',
+'#pz-timer button[aria-pressed=true]{border-color:#16192B;background:#fff}',
+'#pz-timer .pz-tm-x{width:36px;height:36px;padding:0;background:transparent;font-size:18px;color:#5B6178}',
+'#pz-timer .pz-tm-time{font:700 60px/1 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;text-align:center;margin:4px 0 8px;letter-spacing:-1px}',
+'#pz-timer .pz-tm-bar{height:8px;border-radius:99px;background:#E4E7F3;overflow:hidden;margin-bottom:10px}',
+'#pz-timer .pz-tm-bar span{display:block;height:100%;width:100%;background:#6D3FE8;border-radius:99px;transform-origin:0 50%}',
+'#pz-timer .pz-tm-pre{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}',
+'#pz-timer .pz-tm-row{display:grid;grid-template-columns:1fr 1fr 2fr;gap:6px}',
+'#pz-timer .pz-tm-go{background:#6D3FE8;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px}',
+'#pz-timer.run .pz-tm-pre,#pz-timer.done .pz-tm-pre{display:none}',
+'#pz-timer.warn .pz-tm-bar span{background:#f59e0b}',
+'#pz-timer.done{background:#d32f2f;border-color:#d32f2f;color:#fff}',
+'#pz-timer.done .pz-tm-top,#pz-timer.done .pz-tm-x{color:#fff}',
+'#pz-timer.done .pz-tm-time{animation:pz-blink 1s steps(2,start) infinite}',
+'@keyframes pz-blink{50%{opacity:.25}}',
+'@media print{#pz-timer,#pz-layer,#pz-laser,#pz-tafel,#pz-blatt,#pz-bar,#pz-ruler,#pz-geo,#pz-zirkel,.pz-ov,.pz-big{display:none!important}}'
 ].join('\n');
 document.head.appendChild(css);
 
@@ -990,7 +1009,7 @@ function palmEnd(e){palmN=palmCount(e);if(!palmN)palmLock=null}
 addEventListener('touchend',palmEnd,{capture:true,passive:true});addEventListener('touchcancel',palmEnd,{capture:true,passive:true});
 addEventListener('pointerdown',function(e){
  if(e.pointerType!=='pen')return;penT=performance.now();penOn=1;
- if(!palmTouches()||st.mode==='off'||e.target.closest&&e.target.closest('#pz-bar'))return;
+ if(!palmTouches()||st.mode==='off'||e.target.closest&&e.target.closest('#pz-bar,#pz-timer'))return;
  /* Hand lag schon auf: Ansicht festhalten und die Hand ab jetzt ignorieren */
  if(!st.tafel&&!st.blatt)palmLock=[scrollX,scrollY];
  Object.keys(tt).forEach(function(k){delete tt[k]});Object.keys(bt).forEach(function(k){delete bt[k]});lpCancel(ttL);lpCancel(btL);
@@ -1041,6 +1060,7 @@ B('id="pz-clear"','Löschen: Auswahl oder alles, was gerade zu sehen ist (Entf) 
 B('id="pz-ibtn" aria-expanded="false"','Bild einfügen','Bild einfügen',ic('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-7 8"/><path d="M19 2v6M16 5h6" stroke-width="2.4"/>'))+
 B('id="pz-zbtn"','Zirkel (K)','Zirkel',ic('<circle cx="12" cy="4" r="1.6"/><path d="M12 5.6L6 20M12 5.6L18 20"/><path d="M6 20l-.5 1.5"/><path d="M5 15a9 9 0 0014 0" stroke-dasharray="2 2" stroke-width="1.4"/>'))+
 B('id="pz-gbtn"','Geodreieck (Umschalt+G)','Geodreieck',ic('<path d="M3 18h18L12 6z"/><path d="M8 18a4 4 0 018 0" stroke-width="1.4"/><path d="M12 18v-3" stroke-width="1.4"/>'))+
+B('id="pz-tmbtn"','Timer (U): Minuten wählen, starten, Fenster frei verschieben','Timer',ic('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M12 13.5l2.5 2"/><path d="M10 3h4M12 3v2.5M18.5 6.5l1.5-1.5"/>'))+
 B('id="pz-rbtn"','Lineal mit Winkelanzeige (G)','Lineal',ic('<rect x="2" y="8" width="20" height="8" rx="1.5" transform="rotate(-30 12 12)"/><path d="M7.5 13.8l-1-1.7M10.6 12l-1-1.7M13.7 10.2l-1-1.7M16.8 8.4l-1-1.7" transform="rotate(0)"/>'))+
 '<div id="pz-cpop" class="pz-pop" hidden><p class="pz-hint">Ersetzt die gewählte deiner 4 Farben.</p><div class="pz-grid">'+PALETTE.map(function(c){return '<button type="button" data-pc="'+c+'" style="background:'+c+'" aria-label="Farbe '+c+'"></button>'}).join('')+'</div><label><input type="color" id="pz-ccustom"> Eigene Farbe</label></div>'+
 '<div id="pz-spop" class="pz-pop" hidden><p class="pz-hint">Antippen, dann auf die Seite tippen. Größe über den Punkt-Knopf.</p><div class="pz-grid">'+STICKERS.map(function(t){return '<button type="button" data-st="'+t+'" aria-label="Sticker '+t+'">'+t+'</button>'}).join('')+'</div><p class="pz-hint" style="margin-top:6px">Weihnachten</p><div class="pz-grid">'+Object.keys(XMAS).map(function(id){return '<button type="button" data-st="svg:'+id+'" aria-label="'+XMAS_LABEL[id]+'"><img src="'+xmUrl(id)+'" alt="" style="width:30px;height:30px"></button>'}).join('')+XMAS_EMOJI.map(function(t){return '<button type="button" data-st="'+t+'" aria-label="Sticker '+t+'">'+t+'</button>'}).join('')+'</div><div class="pz-badges">'+BADGES.map(function(t){return '<button type="button" data-st="'+t+'">'+t+'</button>'}).join('')+'</div></div>'+
@@ -1098,6 +1118,7 @@ panel.addEventListener('click',function(e){var b=e.target.closest('button');if(!
  else if(b.id==='pz-undo')undo();
  else if(b.id==='pz-clear')clearAll();
  else if(b.id==='pz-tafel-btn')setTafel(!st.tafel);
+ else if(b.id==='pz-tmbtn')setTimerOpen(!TM.open);
  else if(b.id==='pz-rbtn')setRuler(!RL.on);
  else if(b.id==='pz-gbtn')setGeo(!GD.on);
  else if(b.id==='pz-zbtn')setZirkel(!ZK.on);
@@ -1105,6 +1126,57 @@ panel.addEventListener('click',function(e){var b=e.target.closest('button');if(!
 wr.addEventListener('input',function(){st[wKey()]=+wr.value;saveSettings();sync()});
 document.getElementById('pz-ifile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(f)readImg(f);e.target.value=''});
 document.getElementById('pz-ccustom').addEventListener('input',function(e){setSlotColor(e.target.value)});
+/* ---------- Timer: Minuten wählen, Countdown, frei verschiebbar (Finger, Stift, Maus) ---------- */
+var TM={open:false,dur:300000,left:300000,end:0,run:false,x:null,y:null,iv:0};
+try{var tm0=JSON.parse(localStorage.getItem('pz1:timer')||'{}');['dur','left','end','x','y'].forEach(function(k){if(typeof tm0[k]==='number')TM[k]=tm0[k]});TM.run=!!tm0.run;TM.open=!!tm0.open;
+ /* lange abgelaufene Timer beim Öffnen einer Seite nicht wieder anzeigen */
+ if(TM.run&&Date.now()-TM.end>5*60000){TM.run=false;TM.left=TM.dur;TM.open=false}}catch(e){}
+function tmSave(){try{localStorage.setItem('pz1:timer',JSON.stringify({dur:TM.dur,left:TM.left,end:TM.end,run:TM.run,open:TM.open,x:TM.x,y:TM.y}))}catch(e){}}
+var tmEl=document.createElement('div');tmEl.id='pz-timer';tmEl.hidden=true;tmEl.setAttribute('role','timer');tmEl.setAttribute('aria-label','Timer');
+tmEl.innerHTML='<div class="pz-tm-top"><span>⏱ Timer</span><button type="button" class="pz-tm-x" data-tm="x" title="Timer schließen (U)" aria-label="Timer schließen">✕</button></div>'+
+ '<div class="pz-tm-time" id="pz-tm-time">5:00</div><div class="pz-tm-bar"><span id="pz-tm-fill"></span></div>'+
+ '<div class="pz-tm-pre">'+[1,2,3,5,10,15,20,30].map(function(m){return '<button type="button" data-tm="'+m+'" aria-label="'+m+' Minuten">'+m+'</button>'}).join('')+'</div>'+
+ '<div class="pz-tm-row"><button type="button" data-tm="-" title="1 Minute weniger" aria-label="1 Minute weniger">−1</button><button type="button" data-tm="+" title="1 Minute mehr" aria-label="1 Minute mehr">+1</button><button type="button" class="pz-tm-go" data-tm="go" id="pz-tm-go">Start</button></div>';
+document.body.appendChild(tmEl);
+var TM_I={play:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>',neu:big(ic('<path d="M4 12a8 8 0 103-6.2"/><path d="M4 4v5h5"/>',2.6),16)};
+function tmLeft(){return TM.run?Math.max(0,TM.end-Date.now()):TM.left}
+function tmFmt(ms){var s=Math.ceil(ms/1000),m=Math.floor(s/60);s%=60;return m+':'+(s<10?'0':'')+s}
+function tmDraw(){var l=tmLeft(),done=TM.run&&l<=0;
+ document.getElementById('pz-tm-time').textContent=done?'Zeit um!':tmFmt(l);
+ document.getElementById('pz-tm-time').style.fontSize=done?'44px':'';
+ document.getElementById('pz-tm-fill').style.transform='scaleX('+(TM.dur?Math.max(0,Math.min(1,l/TM.dur)):0)+')';
+ tmEl.className=(TM.run&&!done?'run':'')+(done?' done':'')+(!done&&l<=Math.min(60000,TM.dur*0.2)&&l<TM.dur?' warn':'');
+ var go=document.getElementById('pz-tm-go'),gs=done?'neu':TM.run?'pause':l<TM.dur&&l>0?'weiter':'start';if(go.dataset.s!==gs){go.dataset.s=gs;go.innerHTML=(gs==='pause'?TM_I.pause:gs==='neu'?TM_I.neu:TM_I.play)+({neu:'Neu',pause:'Pause',weiter:'Weiter',start:'Start'})[gs]}
+ tmEl.querySelectorAll('.pz-tm-pre button').forEach(function(b){b.setAttribute('aria-pressed',!TM.run&&TM.dur===+b.dataset.tm*60000)});
+ var tb=document.getElementById('pz-tmbtn');if(tb)tb.setAttribute('aria-pressed',TM.open)}
+function tmTick(){clearInterval(TM.iv);TM.iv=0;if(TM.open&&TM.run&&tmLeft()>0)TM.iv=setInterval(function(){tmDraw();if(tmLeft()<=0){clearInterval(TM.iv);TM.iv=0}},250);tmDraw()}
+function tmPlace(){var w=tmEl.offsetWidth||250,h=tmEl.offsetHeight||220;
+ if(TM.x==null){TM.x=(innerWidth-w)/2;TM.y=80}
+ TM.x=Math.max(0,Math.min(innerWidth-w,TM.x));TM.y=Math.max(0,Math.min(innerHeight-h,TM.y));
+ tmEl.style.transform='translate('+TM.x+'px,'+TM.y+'px)'}
+function setTimerOpen(on){TM.open=on;tmEl.hidden=!on;if(on)tmPlace();tmTick();tmSave()}
+function tmSet(ms){TM.run=false;TM.dur=TM.left=ms;tmTick();tmSave()}
+function tmAdd(d){var l=tmLeft();if(TM.run&&l<=0){tmSet(Math.max(60000,TM.dur+d));return}
+ if(TM.run){var n=Math.max(0,l+d);TM.end=Date.now()+n;TM.dur=Math.max(n,TM.dur+d)}
+ else if(l<TM.dur&&l>0){TM.left=Math.max(1000,l+d);TM.dur=Math.max(TM.left,TM.dur+d)}
+ else{TM.dur=TM.left=Math.max(60000,Math.min(99*60000,TM.dur+d))}
+ tmTick();tmSave()}
+function tmGo(){var l=tmLeft();
+ if(TM.run&&l<=0){TM.left=TM.dur;TM.run=false;tmTick();tmSave();return}
+ if(TM.run){TM.left=l;TM.run=false}else{if(l<=0)l=TM.left=TM.dur;TM.end=Date.now()+l;TM.run=true}
+ tmTick();tmSave()}
+tmEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;b.blur();var a=b.dataset.tm;
+ if(a==='x')setTimerOpen(false);else if(a==='go')tmGo();else if(a==='+')tmAdd(60000);else if(a==='-')tmAdd(-60000);else tmSet(+a*60000)});
+/* verschieben: überall auf dem Fenster außer auf den Knöpfen; aufgelegte Hand zählt nicht, solange der Stift schreibt */
+var tmg=null;
+tmEl.addEventListener('pointerdown',function(e){e.stopPropagation();if(e.target.closest('button'))return;if(e.pointerType==='touch'&&palm())return;
+ e.preventDefault();try{tmEl.setPointerCapture(e.pointerId)}catch(_){}tmg={id:e.pointerId,dx:e.clientX-TM.x,dy:e.clientY-TM.y}});
+tmEl.addEventListener('pointermove',function(e){if(!tmg||tmg.id!==e.pointerId)return;e.preventDefault();TM.x=e.clientX-tmg.dx;TM.y=e.clientY-tmg.dy;tmPlace()});
+function tmEnd(e){if(tmg&&tmg.id===e.pointerId){tmg=null;tmSave()}}
+tmEl.addEventListener('pointerup',tmEnd);tmEl.addEventListener('pointercancel',tmEnd);
+addEventListener('resize',function(){if(TM.open)tmPlace()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&TM.open)tmTick()});
+if(TM.open)setTimeout(function(){setTimerOpen(true)},0);
 var PRE={pw:[2,3,5,8,12],mw:[10,14,18,24,30],sw:[32,48,64,90,130],tw:[18,24,28,36,48]};
 document.addEventListener('keydown',function(e){
  var tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||e.target.isContentEditable||e.altKey)return;
@@ -1122,6 +1194,7 @@ document.addEventListener('keydown',function(e){
  else if(k==='t')setTafel(!st.tafel);
  else if(k==='g'&&e.shiftKey)setGeo(!GD.on);
  else if(k==='k')setZirkel(!ZK.on);
+ else if(k==='u')setTimerOpen(!TM.open);
  else if(k==='g')setRuler(!RL.on);
  else if((k==='['||k===']')&&(RL.on||GD.on)){if(GD.on){GD.a+=k===']'?1:-1;gview()}else{RL.a+=k===']'?1:-1;rview()}}
  else if(k==='p')setPres(!st.pres);
