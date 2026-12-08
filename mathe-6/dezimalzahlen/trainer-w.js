@@ -28,10 +28,10 @@ function line(lo,step,ks){var W=520,x0=30,x1=W-40,y=52,d=(x1-x0)/10,s='<svg clas
 var NAMES=['Zehntel','Hundertstel','Tausendstel'];
 var cats={
 'Stellenwerttafel':[
- function(){var xs=[1,2,2,3].map(function(p){return rndDec(p)});
-  return {q:'Zeichne eine Stellenwerttafel (Z, E, z, h, t) ins Heft und trage ein. Schreibe die Zahlen auch in Worten.'+list(xs.map(function(x){return de(x)})),
+ function(){var xs=[1,2,2,3].map(function(p){return rndDec(p)});xs[r(0,3)]=Math.round((r(100,999)+r(1,999)/1000)*1000)/1000;
+  return {q:'Zeichne eine Stellenwerttafel (H, Z, E, z, h, t) ins Heft und trage ein. Schreibe die Zahlen auch in Worten.'+list(xs.map(function(x){return de(x)})),
    help:ol(['Die Einer stehen direkt <b>vor</b> dem Komma.','Nach dem Komma: 1. Stelle Zehntel (z), 2. Stelle Hundertstel (h), 3. Stelle Tausendstel (t).','In Worten sprichst du die Ziffern nach dem Komma <b>einzeln</b>: 2,45 = „zwei Komma vier fünf“.']),
-   sol:list(xs.map(function(x){var s=de(x),p=s.split(',');return s+': '+(p[0].length>1?'Z = '+p[0][0]+', E = '+p[0][1]:'E = '+p[0])+', '+p[1].split('').map(function(d,i){return 'zht'[i]+' = '+d}).join(', ')}))}},
+   sol:list(xs.map(function(x){var s=de(x),p=s.split(',');return s+': '+p[0].split('').map(function(d,i,a){return 'HZE'[3-a.length+i]+' = '+d}).join(', ')+', '+p[1].split('').map(function(d,i){return 'zht'[i]+' = '+d}).join(', ')}))}},
  function(){var x=rndDec(3),s=de(x,3),p=s.split(','),i=r(0,2),d=p[1][i];
   var y=rndDec(3),t=de(y,3),q=t.split(',');
   return {q:'a) In welcher Stelle steht die Ziffer <b>'+d+'</b> in <b>'+s+'</b>? (Die Ziffer ist die '+(i+1)+'. nach dem Komma.)<br>b) Schreibe die Zahl: '+q[0]+' Einer, '+q[1][0]+' Zehntel, '+q[1][1]+' Hundertstel, '+q[1][2]+' Tausendstel.',
@@ -60,7 +60,11 @@ var cats={
  function(){var xs=shuffle([r(0,9)+','+r(1,9)+'0',r(0,9)+','+r(1,9)+r(1,9)+'0',r(0,9)+',0'+r(1,9)+'0',r(0,9)+',0'+r(1,9),r(0,9)+','+r(1,9)+'00']);
   return {q:'Lass überflüssige Nullen weg. Achtung: Nicht jede Null darf weg!'+list(xs),
    help:ul(['Nullen <b>am Ende</b> (hinter dem Komma) dürfen weg: 0,50 = 0,5.','Nullen <b>zwischen</b> Ziffern bleiben: 4,05 bleibt 4,05.']),
-   sol:list(xs.map(function(s){var t=s.replace(/0+$/,'');return s+(t===s?' <b>bleibt so</b>':' = <b>'+t+'</b>')}))}}
+   sol:list(xs.map(function(s){var t=s.replace(/0+$/,'');return s+(t===s?' <b>bleibt so</b>':' = <b>'+t+'</b>')}))}},
+ function(){var D=shuffle([[2,5,10],[5,2,10],[4,25,100],[20,5,100],[25,4,100],[50,2,100]]).slice(0,5),it=D.map(function(d){var z;do{z=r(1,d[0]-1)}while(d[0]>5&&gcd(z,d[0])>1&&d[0]!==20);return [z,d[0],d[1],d[2]]});
+  return {q:'Schreibe als Dezimalzahl. Erweitere zuerst auf den Nenner 10 oder 100.'+list(it.map(function(f){return F(f[0],f[1])})),
+   help:ol(['Überlege: Mit welcher Zahl kommst du vom Nenner auf 10 oder 100? (2 · 5 = 10, 4 · 25 = 100, 20 · 5 = 100)','Erweitere: Zähler und Nenner mit derselben Zahl malnehmen.','Schreibe dann als Dezimalzahl: '+F(7,20)+' = '+F(35,100)+' = 0,35.']),
+   sol:list(it.map(function(f){return F(f[0],f[1])+' = '+F(f[0]*f[2],f[1]*f[2])+' = <b>'+de(f[0]/f[1])+'</b>'}))}}
 ],
 'Größen mit Komma':[
  function(){var it=[['m','cm',r(1,9),r(1,99),100],['m','cm',r(1,9),r(1,9),100],['m','mm',r(1,12),r(1,9),1000],['kg','g',r(1,5),r(1,999),1000],['€','ct',r(1,20),r(1,99),100]];
@@ -99,6 +103,10 @@ var cats={
   return {q:'Runde auf <b>Hundertstel</b>.'+list(xs.map(function(x){return de(x)})),
    help:ul(['Hundertstel = 2. Stelle nach dem Komma. Schau auf die 3. Stelle.','Beim Aufrunden einer 9 entsteht 10: dann wird auch die Stelle davor größer.']),
    sol:list(xs.map(function(x){return de(x)+' ≈ <b>'+de(Math.round(x*100+1e-9)/100,2)+'</b>'}))}},
+ function(){var e=[r(10,49)/100,r(51,99)/100,r(1,4)/10+r(1,9)/100],t=[r(0,20)+r(1000,9999)/10000,r(0,9)+r(10000,99999)/100000,Math.round((r(1,9)+0.999+r(5,9)/10000)*10000)/10000];
+  return {q:'a) Runde auf <b>Einer</b>: '+e.map(function(x){return de(x)}).join(' · ')+'<br>b) Runde auf <b>Tausendstel</b>: '+t.map(function(x){return de(x)}).join(' · '),
+   help:ul(['Bei a) schau auf die Zehntel. Ist sie 0–4, wird auf <b>0</b> abgerundet: 0,37 ≈ 0.','Tausendstel = 3. Stelle nach dem Komma. Schau auf die 4. Stelle.','<b>=</b> heißt „genau gleich“, <b>≈</b> heißt „ungefähr gleich“ (gerundet).']),
+   sol:'<p>a) '+e.map(function(x){return de(x)+' ≈ <b>'+Math.round(x+1e-9)+'</b>'}).join(' · ')+'</p><p>b) '+t.map(function(x){return de(x)+' ≈ <b>'+de(Math.round(x*1000+1e-9)/1000,3)+'</b>'}).join(' · ')+'</p>'}},
  function(){var a=r(1,9)+r(100,999)/1000,b=r(5,40)+r(1,99)/100;
   return {q:'Runde sinnvoll.<br>a) '+de(a,3)+' m auf ganze Zentimeter<br>b) '+de(b,2)+' € auf ganze Euro',
    help:ul(['1 cm ist ein Hundertstel Meter → auf Hundertstel runden.','Ganze Euro → auf Einer runden.']),
