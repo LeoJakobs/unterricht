@@ -473,8 +473,9 @@ gd.addEventListener('wheel',function(e){e.preventDefault();e.stopPropagation();G
 gd.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
 
 /* ---------- Zirkel ----------
-   Nadel ziehen = Mittelpunkt setzen (rastet auf Kästchenecken ein), Mine ziehen = Radius (in cm, rastet bei 0,5 cm),
-   Griff drehen = Kreisbogen zeichnen, Doppeltipp auf den Griff = ganzer Kreis. */
+   Nadel ziehen = Mittelpunkt setzen, Mine ziehen = Radius, Griff drehen = Kreisbogen zeichnen, Doppeltipp auf den Griff = ganzer Kreis.
+   Nadel und Mine folgen dem Stift stufenlos (kein Sprung beim Anfassen oder Loslassen). Ein kleiner Magnet (unter 0,5 mm)
+   zieht die Nadel auf Kästchenecken und den Radius auf ganze/halbe cm – schon während des Ziehens sichtbar. */
 var ZK={on:false,cx:0,cy:0,r:0,a:0};
 var zk=mk('svg',{id:'pz-zirkel'});zk.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:72;display:none;pointer-events:none;overflow:visible;touch-action:none';
 document.body.appendChild(zk);
@@ -489,10 +490,12 @@ function gridAt(x,y){
 function cmAt(x,y){var g=gridAt(x,y);if(g)return 2*g.step;
  if(st.blatt)return bv.getBoundingClientRect().width/21;
  var el=under({clientX:x,clientY:y}),w=el&&el.closest('[data-sheet]');if(w)return w.getBoundingClientRect().width/21;return 37.8}
+/* Magnet für die Nadel: nur sehr nah (0,4 mm) an einer Kästchenecke */
 function zSnapC(){var g=gridAt(ZK.cx,ZK.cy);if(!g)return;var gx=g.ox+Math.round((ZK.cx-g.ox)/g.step)*g.step,gy=g.oy+Math.round((ZK.cy-g.oy)/g.step)*g.step;
- if(Math.hypot(gx-ZK.cx,gy-ZK.cy)<g.step*0.35){ZK.cx=gx;ZK.cy=gy}}
-function zSnapR(){var cm=cmAt(ZK.cx,ZK.cy),v=ZK.r/cm,h=Math.round(v*2)/2,m=Math.round(v*10)/10;v=Math.abs(v-h)<0.15?h:m;ZK.r=Math.max(0.5,v)*cm}
-function zFmt(){var v=ZK.r/cmAt(ZK.cx,ZK.cy);return (Math.round(v*10)/10).toFixed(1).replace('.',',')+' cm'}
+ if(Math.hypot(gx-ZK.cx,gy-ZK.cy)<cmAt(ZK.cx,ZK.cy)*0.04){ZK.cx=gx;ZK.cy=gy}}
+/* Magnet für den Radius: nur sehr nah (0,4 mm) an ganzen/halben cm, sonst bleibt der Radius genau so, wie gezogen */
+function zSnapR(){var cm=cmAt(ZK.cx,ZK.cy),v=ZK.r/cm,h=Math.round(v*2)/2;if(Math.abs(v-h)<0.04)v=h;ZK.r=Math.max(0.2,v)*cm}
+function zFmt(){var v=Math.round(ZK.r/cmAt(ZK.cx,ZK.cy)*100)/100;return (Math.abs(v*10-Math.round(v*10))<0.01?v.toFixed(1):v.toFixed(2)).replace('.',',')+' cm'}
 function zDraw(){if(!ZK.on){zk.style.display='none';return}zk.style.display='block';
  var t=ZK.a*Math.PI/180,px=ZK.cx+ZK.r*Math.cos(t),py=ZK.cy+ZK.r*Math.sin(t),mx=(ZK.cx+px)/2,my=(ZK.cy+py)/2,h=Math.max(70,ZK.r*0.55),
   nx=Math.sin(t),ny=-Math.cos(t),hx=mx+nx*h,hy=my+ny*h,gx=hx+nx*46,gy=hy+ny*46;
@@ -520,21 +523,22 @@ function zStart(){var surf=surfAt({clientX:ZK.cx,clientY:ZK.cy});if(!surf)return
 var zg=null,zLastTap=0;
 zk.addEventListener('pointerdown',function(e){var h=e.target.getAttribute&&e.target.getAttribute('data-z');if(!h)return;e.preventDefault();e.stopPropagation();
  try{zk.setPointerCapture(e.pointerId)}catch(_){}
- zg={id:e.pointerId,h:h,x:e.clientX,y:e.clientY,ang:Math.atan2(e.clientY-ZK.cy,e.clientX-ZK.cx)*180/Math.PI};
+ zg={id:e.pointerId,h:h,x:e.clientX,y:e.clientY,
+  /* Abstand zwischen Stiftspitze und Nadel/Mine merken: so springt nichts, wenn man den Anfasskreis nicht genau in der Mitte trifft */
+  ox:ZK.cx-e.clientX,oy:ZK.cy-e.clientY,tx:ZK.cx+ZK.r*Math.cos(ZK.a*Math.PI/180)-e.clientX,ty:ZK.cy+ZK.r*Math.sin(ZK.a*Math.PI/180)-e.clientY,ang:Math.atan2(e.clientY-ZK.cy,e.clientX-ZK.cx)*180/Math.PI};
  if(h==='g'){var now=performance.now();
   /* Doppeltipp: ganzer Kreis */
   if(now-zLastTap<350){zLastTap=0;var d=zStart();if(d&&d.surf){zArc(d.surf,d.s,ZK.a,ZK.a+360);push({parts:[{s:d.surf,add:d.s}]});markDirty(d.surf)}zg=null;return}
   zLastTap=now;var d2=zStart();if(d2&&d2.surf){zg.surf=d2.surf;zg.s=d2.s;zg.rot=0}}});
 zk.addEventListener('pointermove',function(e){if(!zg||zg.id!==e.pointerId)return;e.preventDefault();
- if(zg.h==='n'){ZK.cx+=e.clientX-zg.x;ZK.cy+=e.clientY-zg.y;zg.x=e.clientX;zg.y=e.clientY;zDraw();return}
- if(zg.h==='p'){ZK.r=Math.max(10,Math.hypot(e.clientX-ZK.cx,e.clientY-ZK.cy));ZK.a=Math.atan2(e.clientY-ZK.cy,e.clientX-ZK.cx)*180/Math.PI;zDraw();return}
+ if(zg.h==='n'){ZK.cx=e.clientX+zg.ox;ZK.cy=e.clientY+zg.oy;zSnapC();zDraw();return}
+ if(zg.h==='p'){var tx=e.clientX+zg.tx,ty=e.clientY+zg.ty;ZK.r=Math.max(5,Math.hypot(tx-ZK.cx,ty-ZK.cy));ZK.a=Math.atan2(ty-ZK.cy,tx-ZK.cx)*180/Math.PI;zSnapR();zDraw();return}
  if(zg.h==='g'){
   /* Griff liegt senkrecht über der Mitte der Beine: Winkel des Griffs relativ zur Nadel folgt dem Finger */
   var ang=Math.atan2(e.clientY-ZK.cy,e.clientX-ZK.cx)*180/Math.PI,d=ang-zg.ang;while(d>180)d-=360;while(d<-180)d+=360;zg.ang=ang;
   if(Math.abs(d)<0.01)return;var a0=ZK.a;ZK.a+=d;zg.rot+=Math.abs(d);if(zg.s&&zg.surf)zArc(zg.surf,zg.s,a0,ZK.a);zDraw()}});
 function zEnd(e){if(!zg||zg.id!==e.pointerId)return;var g=zg;zg=null;
- if(g.h==='n'){zSnapC();zDraw()}
- else if(g.h==='p'){zSnapR();zDraw()}
+ if(g.h==='n'||g.h==='p')zDraw();
  else if(g.h==='g'&&g.s&&g.surf){if(g.rot>1.5){push({parts:[{s:g.surf,add:g.s}]});markDirty(g.surf)}else g.surf.drop(g.s)}}
 zk.addEventListener('pointerup',zEnd);zk.addEventListener('pointercancel',zEnd);
 zk.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
