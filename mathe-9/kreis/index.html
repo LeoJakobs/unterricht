@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kreis – Lernseite Klasse 9</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="theme-color" content="#4a8a1c">
+<meta name="claude:search" content="Interaktive Lernseite zum Thema Kreis für die Mittelstufe: Erklärungen zu Umfang, Flächeninhalt, Rückwärtsrechnen und zusammengesetzten Figuren. Zufällig erzeugte Übungsaufgaben mit Prüfung, Tipps und Lösungsweg sowie ein Klassenarbeits-Training mit Punkten. Mit handgezeichneten, animierten Erklärungen auf Rechenpapier, Formelkarten und QR-Code zum Teilen.">
+<style>
+:root{--bg:#f4f6f1;--card:#fff;--ink:#1d2a18;--mut:#5b6757;--line:#d9e0d3;--acc:#4a8a1c;--acc2:#e6f2d8;--fig:#dcecc9;--ok:#1f7a2e;--okbg:#e3f4e5;--bad:#b3261e;--badbg:#fbe9e7;--y:#e8b400;--o:#e8710f;--p:#b0187a}
+@media(prefers-color-scheme:dark){:root{--bg:#141a12;--card:#1e271b;--ink:#eaf1e4;--mut:#a4b19d;--line:#33402e;--acc:#8fd05a;--acc2:#2a3a20;--fig:#2f4426;--ok:#7bd88a;--okbg:#1d3a22;--bad:#ff8a80;--badbg:#3d1f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--acc);color:#fff;padding:22px 16px 18px}
+@media(prefers-color-scheme:dark){header{background:#2d4d18}}
+header .in{max-width:900px;margin:auto}
+header h1{margin:0;font-size:28px}
+header p{margin:4px 0 0;opacity:.92}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+nav .in{max-width:900px;margin:auto;display:flex;gap:4px;padding:6px 10px}
+nav button{font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;color:var(--mut);padding:9px 12px;border-radius:8px;cursor:pointer;flex:0 0 auto}
+nav button.on{background:var(--acc2);color:var(--ink)}
+main{max-width:900px;margin:auto;padding:16px 12px 60px}
+section{display:none}
+section.on{display:block}
+h2{margin:6px 0 4px;font-size:24px}
+h3{margin:18px 0 6px;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.buch{display:inline-block;font-size:13px;background:var(--acc2);border-radius:20px;padding:2px 10px;margin:0 6px 6px 0}
+.fm{font-size:19px;font-weight:700;background:var(--acc2);border-radius:8px;padding:8px 12px;margin:8px 0;display:inline-block}
+.merke{border-left:5px solid var(--acc);background:var(--acc2);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.falle{border-left:5px solid var(--o);background:color-mix(in srgb,var(--o) 12%,var(--card));padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.fc svg{width:100%;height:auto;max-height:140px}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.ex{background:var(--card);border:1px dashed var(--acc);border-radius:10px;padding:10px 14px;margin:10px 0}
+.ex ol{margin:6px 0 6px 18px;padding:0}
+</style>
+<style>
+svg{width:100%;max-width:340px;height:auto;display:block;margin:auto}
+.sh{fill:var(--fig);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.dash{stroke:var(--ink);stroke-dasharray:5 4;stroke-width:1.5;fill:none}
+.lb{font:700 13px Arial,sans-serif;fill:var(--ink)}
+.hole{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.ra{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dot{fill:var(--ink)}
+.prac{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px;margin:18px 0}
+.prac>h3{margin:0 0 8px}
+.lvl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.lvl span{font-size:14px;color:var(--mut);margin-right:4px}
+.lvl button{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--c);background:transparent;color:var(--ink);padding:5px 12px;border-radius:20px;cursor:pointer}
+.lvl button.on{background:var(--c);color:#fff}
+.q{font-size:17px;margin:6px 0}
+.fig{margin:8px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.row input{font:inherit;font-size:19px;width:160px;max-width:55vw;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.row input:focus{outline:none;border-color:var(--acc)}
+.row .u{font-size:18px;font-weight:700}
+.b{font:inherit;font-weight:700;font-size:15px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:10px;cursor:pointer}
+.b.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(prefers-color-scheme:dark){.b.pri{color:#10200a}}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.fb{min-height:0;margin:6px 0;font-weight:700}
+.fb.ok{background:var(--okbg);color:var(--ok);padding:8px 12px;border-radius:10px}
+.fb.no{background:var(--badbg);color:var(--bad);padding:8px 12px;border-radius:10px}
+.stat{margin-top:10px;font-size:14px;color:var(--mut)}
+.tcard{border-top:1px solid var(--line);padding:12px 0}
+.tcard .pt{float:right;font-size:13px;color:var(--mut);font-weight:700}
+.sum{font-size:20px;font-weight:700;background:var(--acc2);border-radius:12px;padding:14px;margin:12px 0}
+.check li{margin:4px 0}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.lab div{background:var(--acc2);border-radius:10px;padding:8px;font-size:15px}
+.sr{position:absolute;left:-9999px}
+</style>
+
+<style>
+@font-face{font-family:Caveat;src:url(Caveat.ttf) format("truetype");font-weight:400 700;font-display:block}
+.paper{background:#fdfdfa;border-radius:18px;box-shadow:0 10px 28px -14px rgba(20,30,90,.35);overflow:hidden;border:2px solid var(--line)}
+.paper svg{max-width:none;margin:0}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.seg button{font:700 15px Arial,sans-serif;padding:9px 16px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.bar button,.bar select{font:700 16px Arial,sans-serif;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bar button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(prefers-color-scheme:dark){.bar button.pri{color:#10200a}}
+.bar button[aria-pressed=false]{color:var(--mut)}
+.prog{margin-left:auto;color:var(--mut);font-weight:700;font-size:15px}
+@media(max-width:600px){.prog{margin-left:0;width:100%}.bar button,.bar select{flex:1 1 auto}}
+a.back{color:#fff;text-decoration:none;font-size:14px;opacity:.9}
+.qrbtn{float:right;font:700 14px Arial,sans-serif;background:#fff;color:#2d4d18;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+#qr{position:fixed;inset:0;background:rgba(10,20,8,.88);z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;text-align:center}
+#qr.on{display:flex}
+#qr img{width:min(80vw,70vh);height:auto;background:#fff;padding:14px;border-radius:14px}
+#qr p{color:#fff;font-size:22px;margin:0;font-weight:700}
+#qr small{color:#cfd9c8;font-size:16px;word-break:break-all}
+#qr button{font:700 16px Arial,sans-serif;padding:10px 22px;border-radius:10px;border:0;cursor:pointer}
+</style>
+<header><div class="in"><button class="qrbtn" id="qrbtn" type="button">QR-Code zeigen</button><a class="back" href="../">← Mathematik 9</a><h1>Kreis – Lernseite</h1><p>Erklären, üben, Klassenarbeit trainieren – so oft du willst, mit immer neuen Aufgaben.</p></div></header>
+<div id="qr" role="dialog" aria-label="QR-Code"><p>Scannen und Lernseite öffnen</p><img src="qr.svg" alt="QR-Code zur Lernseite Kreis"><small>leojakobs.github.io/unterricht/mathe-9/kreis/</small><button type="button" id="qrx">Schließen</button></div>
+<nav><div class="in" id="nav"></div></nav>
+<main>
+
+<section id="animation" class="on">
+<h2>Animierte Erklärungen</h2>
+<p>Zuschauen und mitzeichnen: Die Konstruktion erscheint Schritt für Schritt wie von Hand auf Rechenpapier.</p>
+<div id="anim">
+<div class="seg" id="scnbtns" role="group" aria-label="Teil der Erklärung"></div>
+<div class="paper">
+<svg id="sv" viewBox="0 0 1000 640" role="img" aria-label="Animierte Erklärung zum Kreis">
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#c9dcec" stroke-width="1"/></pattern></defs>
+<rect width="1000" height="640" fill="url(#g)"/>
+<g id="head"></g>
+<g id="stage" transform="translate(40,52) scale(0.92)"><line x1="620" y1="0" x2="620" y2="640" stroke="#e4a2a2" stroke-width="1.5"/>
+<g id="tools"></g><g id="ink"></g><g id="txt"></g><g id="over"></g></g>
+</svg>
+</div>
+<div class="bar">
+<button class="pri" id="play">Alles abspielen</button>
+<button id="next">Nächster Schritt</button>
+<button id="reset">Neu starten</button>
+<button id="voice" aria-pressed="false">Vorlesen: aus</button>
+<select id="spd" aria-label="Tempo"><option value="2.6">Langsam</option><option value="1.8" selected>Normal</option><option value="1">Schnell</option></select>
+<span class="prog" id="prog" aria-live="polite"></span>
+</div>
+<p class="stat">Mit Leertaste, Pfeil nach rechts oder einem Presenter geht es Schritt für Schritt weiter. „Vorlesen“ nutzt die Sprachausgabe des Geräts.</p>
+</div>
+</section>
+
+<section id="wdh">
+<h2>1 · Wiederholung: Dreiecke und Vierecke</h2>
+<span class="buch">Buch S. 98–101</span>
+<p>Bevor es um Kreise geht: Diese Formeln brauchst du später auch bei zusammengesetzten Figuren.</p>
+<div class="grid" id="wdhGrid">
+<div class="fc"><b>Dreieck</b><div class="fm">A = g · h : 2</div><div data-fig="tri"></div></div>
+<div class="fc"><b>Parallelogramm</b><div class="fm">A = g · h</div><div data-fig="para"></div></div>
+<div class="fc"><b>Raute</b><div class="fm">A = e · f : 2</div><div data-fig="raute"></div></div>
+<div class="fc"><b>Drachenviereck</b><div class="fm">A = e · f : 2</div><div data-fig="drachen"></div></div>
+<div class="fc"><b>Trapez</b><div class="fm">A = (a + c) : 2 · h</div><div data-fig="trapez"></div></div>
+<div class="fc"><b>Umfang</b><div class="fm">u = alle Seiten addieren</div><p>Dreieck: u = a + b + c<br>Viereck: u = a + b + c + d</p></div>
+</div>
+<div class="falle"><b>Fehler-Falle:</b> Die Höhe <i>h</i> steht immer senkrecht auf der Grundseite – sie ist nicht die schräge Seite!</div>
+<div class="prac" data-gen="wdh"></div>
+</section>
+
+<section id="umfang">
+<h2>2 · Die Kreiszahl π und der Umfang</h2>
+<span class="buch">Buch S. 102–107</span>
+<div class="card">
+<p>Misst du bei <b>jedem</b> Kreis den Umfang <i>u</i> (die Länge einmal außen herum) und teilst ihn durch den Durchmesser <i>d</i>, kommt immer fast dieselbe Zahl heraus:</p>
+<div class="fm">u : d = π ≈ 3,14</div>
+<p>π (Pi) ist eine Konstante mit unendlich vielen Nachkommastellen: 3,14159265… Auf dem Taschenrechner findest du die <b>π-Taste</b> – benutze sie, dann musst du nicht mit 3,14 rechnen.</p>
+</div>
+<div class="card">
+<h3>Die Formeln</h3>
+<div class="fm">u = π · d</div> &nbsp; <div class="fm">u = 2 · π · r</div>
+<p>Der Durchmesser ist doppelt so lang wie der Radius: <b>d = 2 · r</b>.</p>
+<div data-fig="kreis"></div>
+<div class="ex"><b>Beispiel:</b> d = 6 cm, gesucht u
+<ol><li>u = π · d</li><li>u = π · 6 cm</li><li>u ≈ 18,85 cm</li></ol></div>
+</div>
+<div class="falle"><b>Fehler-Falle:</b> Ist der <b>Radius</b> gegeben, musst du entweder erst verdoppeln (d = 2 · r) oder gleich u = 2 · π · r rechnen. Wer π · r rechnet, erhält nur den halben Umfang.</div>
+<div class="prac" data-gen="umf"></div>
+</section>
+
+<section id="flaeche">
+<h2>3 · Der Flächeninhalt eines Kreises</h2>
+<span class="buch">Buch S. 108–111</span>
+<div class="card">
+<p>Zerschneidest du einen Kreis in gleich große Tortenstücke und legst sie abwechselnd nebeneinander, entsteht ungefähr ein Rechteck: Die <b>Breite</b> ist der Radius r, die <b>Länge</b> ist der halbe Umfang (½ · 2 · π · r = π · r). Fläche = Länge · Breite:</p>
+<div class="fm">A = π · r²</div>
+<p>r² bedeutet r · r. Das Ergebnis hat die Einheit <b>cm²</b>, <b>m²</b> usw.</p>
+<div class="ex"><b>Beispiel:</b> r = 12 cm, gesucht A
+<ol><li>A = π · r²</li><li>A = π · (12 cm)² = π · 144 cm²</li><li>A ≈ 452,39 cm²</li></ol></div>
+<div class="ex"><b>Ist nur d gegeben?</b> d = 12 m → r = d : 2 = 6 m → A = π · (6 m)² ≈ 113,10 m²</div>
+</div>
+<div class="falle"><b>Fehler-Fallen:</b> (1) Radius nicht quadriert (π · r statt π · r²). (2) Mit d statt r gerechnet – erst halbieren! (3) Umfang- und Flächenformel verwechselt.</div>
+<div class="card">
+<h3>Experiment: Was passiert, wenn der Radius doppelt so groß wird?</h3>
+<input type="range" id="lab" min="1" max="10" step="0.5" value="4" aria-label="Radius in cm">
+<svg id="labSvg" viewBox="0 0 400 180" role="img" aria-label="Zwei Kreise"></svg>
+<div class="lab" id="labOut"></div>
+<p class="stat">Der Umfang wird 2-mal so groß, der Flächeninhalt aber <b>4-mal</b> so groß (weil r quadriert wird).</p>
+</div>
+<div class="prac" data-gen="fla"></div>
+</section>
+
+<section id="rueckwaerts">
+<h2>4 · Rückwärts rechnen: r oder d gesucht</h2>
+<span class="buch">Buch S. 105 (Aufg. 8, 9), S. 108–111</span>
+<div class="card">
+<p>Manchmal ist der Umfang oder der Flächeninhalt gegeben, und du sollst Radius oder Durchmesser bestimmen. Dann stellst du die Formel um.</p>
+<h3>Aus dem Umfang</h3>
+<div class="fm">d = u : π</div> &nbsp; <div class="fm">r = u : (2 · π)</div>
+<div class="ex"><b>Beispiel:</b> u = 19,8 cm → d = 19,8 cm : π ≈ 6,30 cm → r = d : 2 ≈ 3,15 cm</div>
+<h3>Aus dem Flächeninhalt</h3>
+<div class="fm">r = √(A : π)</div>
+<div class="ex"><b>Beispiel:</b> A = 616 cm²
+<ol><li>π · r² = 616 cm² &nbsp; | : π</li><li>r² ≈ 196,08 cm² &nbsp; | √</li><li>r ≈ 14,0 cm</li><li>d = 2 · r ≈ 28,0 cm</li></ol></div>
+</div>
+<div class="falle"><b>Fehler-Falle:</b> Nach dem Teilen durch π nicht das <b>Wurzelziehen</b> vergessen – und prüfe, ob r oder d gesucht ist!</div>
+<div class="prac" data-gen="rueck"></div>
+</section>
+
+<section id="zusammen">
+<h2>5 · Zusammengesetzte Figuren</h2>
+<span class="buch">Buch S. 114–119</span>
+<div class="card">
+<p>Bei einer zusammengesetzten Figur hast du drei Strategien:</p>
+<ul>
+<li><b>Zerlegen:</b> in bekannte Figuren teilen, Flächen <b>addieren</b> (z. B. Rechteck + Halbkreis).</li>
+<li><b>Ergänzen und abziehen:</b> große Figur minus herausgeschnittenes Stück (z. B. Platte mit Loch).</li>
+<li>Immer: <b>Skizze</b> machen, Teilflächen einzeln berechnen und benennen, dann erst addieren oder subtrahieren.</li>
+</ul>
+<div class="ex"><b>Beispiel:</b> Platte 20 cm × 12 cm mit rundem Loch (d = 8 cm)
+<ol><li>A<sub>Rechteck</sub> = 20 cm · 12 cm = 240 cm²</li><li>r = 8 cm : 2 = 4 cm → A<sub>Kreis</sub> = π · (4 cm)² ≈ 50,27 cm²</li><li>A = 240 cm² − 50,27 cm² ≈ 189,73 cm²</li></ol></div>
+<p><b>Halbkreis:</b> A = ½ · π · r². Beim <b>Umfang</b> eines Halbkreises gehört die gerade Kante dazu: u = π · r + 2 · r.</p>
+<p><b>Kreisring:</b> A = π · R² − π · r² (nicht π · (R − r)²!).</p>
+</div>
+<div class="prac" data-gen="zus"></div>
+</section>
+
+<section id="arbeit">
+<h2>6 · Klassenarbeit-Training</h2>
+<span class="buch">Buch: Zwischentest S. 112–113, Abschlusstest S. 119 (Lösungen S. 227–230)</span>
+<div class="card">
+<p>Acht gemischte Aufgaben wie in einer Klassenarbeit. Rechne alles auf Papier, trage die Ergebnisse ein und klicke zum Schluss auf <b>Abgeben</b>. Du siehst dann Punkte, Fehler und den Lösungsweg.</p>
+<ul class="check">
+<li>☐ Skizze gemacht und Angaben eingetragen?</li>
+<li>☐ Radius oder Durchmesser – was ist gegeben?</li>
+<li>☐ Mit der π-Taste gerechnet, sinnvoll gerundet (2 Nachkommastellen)?</li>
+<li>☐ Einheit angegeben (cm, cm², m², €)?</li>
+</ul>
+</div>
+<div id="test"></div>
+</section>
+
+<section id="formeln">
+<h2>Formelsammlung Kreis</h2>
+<div class="card"><table>
+<tr><th>Größe</th><th>Formel</th></tr>
+<tr><td>Durchmesser</td><td>d = 2 · r &nbsp; (r = d : 2)</td></tr>
+<tr><td>Kreiszahl</td><td>π = u : d ≈ 3,14159…</td></tr>
+<tr><td>Umfang</td><td>u = π · d = 2 · π · r</td></tr>
+<tr><td>Flächeninhalt</td><td>A = π · r²</td></tr>
+<tr><td>Radius aus u</td><td>r = u : (2 · π)</td></tr>
+<tr><td>Radius aus A</td><td>r = √(A : π)</td></tr>
+<tr><td>Halbkreis</td><td>A = ½ · π · r² &nbsp; u = π · r + 2 · r</td></tr>
+<tr><td>Kreisring</td><td>A = π · R² − π · r²</td></tr>
+<tr><td>Stadion (Rechteck + 2 Halbkreise)</td><td>u = 2 · l + π · d &nbsp; A = l · d + π · (d : 2)²</td></tr>
+<tr><td>Dreieck</td><td>A = g · h : 2</td></tr>
+<tr><td>Parallelogramm</td><td>A = g · h</td></tr>
+<tr><td>Raute / Drachenviereck</td><td>A = e · f : 2</td></tr>
+<tr><td>Trapez</td><td>A = (a + c) : 2 · h</td></tr>
+<tr><td>Umrechnung</td><td>1 m² = 10 000 cm² &nbsp; 1 cm² = 100 mm²</td></tr>
+</table></div>
+</section>
+
+</main>
+
+<script src="anim.js"></script><script src="scenes-kreis.js"></script><script src="anim-ui.js"></script>
+<script>
+(function(){
+
+const PI=Math.PI;
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const R1=(a,b)=>R(Math.round(a*10),Math.round(b*10))/10;
+const pick=a=>a[R(0,a.length-1)];
+const N=x=>String(Math.round(x*100)/100).replace('.',',');
+const F=(x,d=2)=>x.toFixed(d).replace('.',',');
+const T=o=>Object.assign({unit:'',svg:'',traps:[],hint:'',steps:[]},o);
+const num=(lv,lo,hi)=>lv===1?R(lo,hi):R1(lo,hi);
+const sq=x=>x*x;
+const UMFTRAP=m=>({v:m,msg:'Du hast den Flächeninhalt berechnet. Gesucht ist hier etwas anderes – lies die Frage noch einmal.'});
+
+/* ---------- SVG ---------- */
+const S=(i,w=300,h=170)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Skizze">${i}</svg>`;
+const P=(p,c='sh')=>`<polygon class="${c}" points="${p.map(q=>q.join(',')).join(' ')}"/>`;
+const L=(a,b,c,d,k='dash')=>`<line class="${k}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+const Tx=(x,y,t,a='middle')=>`<text class="lb" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const RA=(x,y)=>`<path class="ra" d="M${x+9},${y} L${x+9},${y-9} L${x},${y-9}"/>`;
+const triSvg=(g,h)=>S(P([[30,140],[220,140],[100,30]])+L(100,30,100,140)+RA(100,140)+Tx(125,158,`g = ${g} cm`)+Tx(106,92,`h = ${h} cm`,'start'));
+const paraSvg=(g,h)=>S(P([[20,140],[180,140],[240,40],[80,40]])+L(80,40,80,140)+RA(80,140)+Tx(120,158,`g = ${g} cm`)+Tx(86,98,`h = ${h} cm`,'start'));
+const rauteSvg=(e,f)=>S(P([[40,85],[140,25],[240,85],[140,145]])+L(40,85,240,85)+L(140,25,140,145)+Tx(200,78,`e = ${e} cm`)+Tx(148,128,`f = ${f} cm`,'start'));
+const drachenSvg=(e,f)=>S(P([[140,15],[235,70],[140,155],[45,70]])+L(45,70,235,70)+L(140,15,140,155)+Tx(200,62,`e = ${e} cm`)+Tx(148,128,`f = ${f} cm`,'start'));
+const trapSvg=(a,c,h)=>S(P([[25,140],[245,140],[195,40],[75,40]])+L(75,40,75,140)+RA(75,140)+Tx(145,158,`a = ${a} cm`)+Tx(135,32,`c = ${c} cm`)+Tx(81,98,`h = ${h} cm`,'start'));
+const uTriSvg=(a,b,c)=>S(P([[30,140],[230,140],[90,30]])+Tx(130,158,`c = ${c} cm`)+Tx(172,78,`a = ${a} cm`,'start')+Tx(52,78,`b = ${b} cm`,'end'));
+const uParaSvg=(a,b)=>S(P([[20,140],[170,140],[230,40],[80,40]])+Tx(95,158,`a = ${a} cm`)+Tx(212,100,`b = ${b} cm`,'start'));
+const kreisSvg=(lab,mode='r')=>S(`<circle class="sh" cx="150" cy="85" r="62"/>`+(mode==='r'?L(150,85,212,85,'dash')+Tx(184,78,lab):L(88,85,212,85,'dash')+Tx(150,78,lab))+`<circle class="dot" cx="150" cy="85" r="3"/>`);
+const torSvg=(b,h)=>S(`<path class="sh" d="M80,85 A70,70 0 0 1 220,85 L220,150 L80,150 Z"/>`+L(80,85,220,85)+Tx(150,166,`b = ${b} m`)+Tx(228,122,`h = ${h} m`,'start'));
+const lochSvg=(a,b,d)=>S(`<rect class="sh" x="30" y="25" width="200" height="115"/><circle class="hole" cx="130" cy="82" r="32"/>`+L(98,82,162,82)+Tx(130,76,`d = ${d} cm`)+Tx(130,158,`a = ${a} cm`)+Tx(238,88,`b = ${b} cm`,'start'));
+const quadSvg=a=>S(`<rect class="sh" x="80" y="8" width="140" height="140"/><circle class="hole" cx="150" cy="78" r="70"/>`+Tx(150,165,`a = ${a} cm`));
+const stadSvg=(l,d)=>S(`<path class="sh" d="M90,40 H210 A45,45 0 0 1 210,130 H90 A45,45 0 0 1 90,40 Z"/>`+L(90,40,90,130)+L(210,40,210,130)+Tx(150,32,`l = ${l} m`)+Tx(156,88,`d = ${d} m`,'start')+L(150,40,150,130));
+const ringSvg=(Ro,ri)=>S(`<circle class="sh" cx="150" cy="85" r="75"/><circle class="hole" cx="150" cy="85" r="38"/>`+L(150,85,225,85)+Tx(192,79,`R = ${Ro} cm`)+L(150,85,150,123)+Tx(156,112,`r = ${ri} cm`,'start'));
+const halbSvg=r=>S(`<path class="sh" d="M80,125 A70,70 0 0 1 220,125 Z"/>`+L(150,125,220,125)+Tx(188,142,`r = ${r} cm`)+`<circle class="dot" cx="150" cy="125" r="3"/>`);
+
+/* ---------- Wiederholung ---------- */
+const WDH=[
+lv=>{const g=num(lv,4,14),h=num(lv,3,12),A=g*h/2;
+ return T({q:'Berechne den Flächeninhalt des Dreiecks.',svg:triSvg(N(g),N(h)),unit:'cm²',ans:A,
+  steps:['Formel: A = g · h : 2',`A = ${N(g)} cm · ${N(h)} cm : 2`,`A = ${N(A)} cm²`],
+  hint:'Grundseite mal Höhe, dann durch 2. Die Höhe steht senkrecht auf der Grundseite.',
+  traps:[{v:g*h,msg:'Du hast das „: 2“ vergessen – ein Dreieck ist nur das halbe Parallelogramm.'}]});},
+lv=>{const g=num(lv,4,16),h=num(lv,3,12),A=g*h;
+ return T({q:'Berechne den Flächeninhalt des Parallelogramms.',svg:paraSvg(N(g),N(h)),unit:'cm²',ans:A,
+  steps:['Formel: A = g · h',`A = ${N(g)} cm · ${N(h)} cm`,`A = ${N(A)} cm²`],
+  hint:'Grundseite mal Höhe (die Höhe ist die senkrechte Strecke, nicht die schräge Seite).',
+  traps:[{v:g*h/2,msg:'Beim Parallelogramm wird nicht durch 2 geteilt.'}]});},
+lv=>{const e=num(lv,4,16),f=num(lv,3,12),A=e*f/2;
+ return T({q:'Berechne den Flächeninhalt der Raute.',svg:rauteSvg(N(e),N(f)),unit:'cm²',ans:A,
+  steps:['Formel: A = e · f : 2',`A = ${N(e)} cm · ${N(f)} cm : 2`,`A = ${N(A)} cm²`],
+  hint:'e und f sind die beiden Diagonalen. Multiplizieren und durch 2 teilen.',
+  traps:[{v:e*f,msg:'Du hast das „: 2“ vergessen.'}]});},
+lv=>{const e=num(lv,4,16),f=num(lv,6,18),A=e*f/2;
+ return T({q:'Berechne den Flächeninhalt des Drachenvierecks.',svg:drachenSvg(N(e),N(f)),unit:'cm²',ans:A,
+  steps:['Formel: A = e · f : 2',`A = ${N(e)} cm · ${N(f)} cm : 2`,`A = ${N(A)} cm²`],
+  hint:'Wie bei der Raute: Diagonalen e und f multiplizieren, durch 2 teilen.',
+  traps:[{v:e*f,msg:'Du hast das „: 2“ vergessen.'}]});},
+lv=>{const a=num(lv,8,20),c=num(lv,3,a-2),h=num(lv,3,10),A=(a+c)/2*h;
+ return T({q:'Berechne den Flächeninhalt des Trapezes.',svg:trapSvg(N(a),N(c),N(h)),unit:'cm²',ans:A,
+  steps:['Formel: A = (a + c) : 2 · h',`A = (${N(a)} cm + ${N(c)} cm) : 2 · ${N(h)} cm`,`A = ${N((a+c)/2)} cm · ${N(h)} cm = ${N(A)} cm²`],
+  hint:'Erst a und c addieren und halbieren (Mittellinie), dann mal Höhe.',
+  traps:[{v:(a+c)*h,msg:'Du hast das „: 2“ vergessen.'}]});},
+lv=>{const a=num(lv,4,14),b=num(lv,4,14),c=lv===1?R(Math.abs(a-b)+1,a+b-1):R1(Math.abs(a-b)+1,a+b-1),u=a+b+c;
+ return T({q:'Berechne den Umfang des Dreiecks.',svg:uTriSvg(N(a),N(b),N(c)),unit:'cm',ans:u,
+  steps:['Formel: u = a + b + c',`u = ${N(a)} cm + ${N(b)} cm + ${N(c)} cm`,`u = ${N(u)} cm`],
+  hint:'Alle drei Seitenlängen addieren.'});},
+lv=>{const a=num(lv,4,16),b=num(lv,3,12),u=2*(a+b);
+ return T({q:'Berechne den Umfang des Parallelogramms.',svg:uParaSvg(N(a),N(b)),unit:'cm',ans:u,
+  steps:['Formel: u = 2 · a + 2 · b',`u = 2 · ${N(a)} cm + 2 · ${N(b)} cm`,`u = ${N(u)} cm`],
+  hint:'Gegenüberliegende Seiten sind gleich lang: zweimal a und zweimal b.',
+  traps:[{v:a+b,msg:'Das ist nur die Hälfte: Es gibt vier Seiten.'}]});}
+];
+
+/* ---------- Umfang ---------- */
+const UMF=[
+lv=>{ // lv1
+ if(Math.random()<.25){const d=R(3,12),u=Math.round((PI*d+(Math.random()-.5)*.6)*10)/10,ans=Math.round(u/d*100)/100;
+  return T({q:`Beim Abrollen einer Dose misst du den Durchmesser d = ${N(d)} cm und den Umfang u = ${N(u)} cm. Berechne die Kreiszahl u : d (zwei Nachkommastellen).`,unit:'',ans,
+   steps:['Formel: π = u : d',`π ≈ ${N(u)} cm : ${N(d)} cm`,`π ≈ ${F(ans)}`],hint:'Teile den Umfang durch den Durchmesser.'});}
+ const d=R(2,20),u=PI*d;
+ return T({q:`Berechne den Umfang des Kreises mit d = ${N(d)} cm.`,svg:kreisSvg(`d = ${N(d)} cm`,'d'),unit:'cm',ans:u,
+  steps:['Formel: u = π · d',`u = π · ${N(d)} cm`,`u ≈ ${N(u)} cm`],hint:'u = π · d. Nimm die π-Taste.',
+  traps:[UMFTRAP(PI*sq(d/2)),{v:PI*d/2,msg:'Du hast zu früh halbiert – bei gegebenem d gilt u = π · d.'}]});},
+lv=>{ // lv2
+ const un=pick(['cm','m','dm','mm']),r=R1(2,25),u=2*PI*r;
+ return T({q:`Berechne den Umfang des Kreises mit dem Radius r = ${N(r)} ${un}.`,svg:kreisSvg(`r = ${N(r)} ${un}`,'r'),unit:un,ans:u,
+  steps:['Formel: u = 2 · π · r',`u = 2 · π · ${N(r)} ${un}`,`u ≈ ${N(u)} ${un}`],hint:'Der Radius ist gegeben: u = 2 · π · r (oder erst d = 2 · r).',
+  traps:[{v:PI*r,msg:'Du hast nur π · r gerechnet – das ist der halbe Umfang. Es gilt u = 2 · π · r.'},UMFTRAP(PI*sq(r))]});},
+lv=>{ // lv3
+ if(Math.random()<.5){const d=R(50,80),n=R(5,20),ans=n*PI*d/100;
+  return T({q:`Ein Fahrradrad hat einen Durchmesser von ${d} cm. Wie viele Meter legt das Rad bei ${n} Umdrehungen zurück?`,unit:'m',ans,
+   steps:['Eine Umdrehung = ein Umfang: u = π · d',`u = π · ${d} cm ≈ ${N(PI*d)} cm`,`${n} Umdrehungen: ${n} · ${N(PI*d)} cm ≈ ${N(n*PI*d)} cm`,`Umrechnen: ${N(n*PI*d)} cm = ${N(ans)} m`],
+   hint:'Eine Umdrehung entspricht genau einem Umfang. Am Ende von cm in m umrechnen (: 100).',
+   traps:[{v:n*PI*d,msg:'Das Ergebnis ist in cm. Gefragt sind Meter – teile durch 100.'},{v:PI*d/100,msg:'Das ist die Strecke für nur eine Umdrehung.'}]});}
+ const d=R1(2,9),ans=PI*d;
+ return T({q:`Arjen will um seinen kreisrunden Teich (Durchmesser ${N(d)} m) einen Zaun aufstellen. Wie viele Meter Zaun braucht er?`,svg:kreisSvg(`d = ${N(d)} m`,'d'),unit:'m',ans,
+  steps:['Der Zaun geht einmal um den Teich herum: u = π · d',`u = π · ${N(d)} m`,`u ≈ ${N(ans)} m`],hint:'Zaunlänge = Umfang des Kreises.',
+  traps:[UMFTRAP(PI*sq(d/2))]});}
+];
+
+/* ---------- Flächeninhalt ---------- */
+const FLA=[
+lv=>{const r=R(2,12),A=PI*r*r;
+ return T({q:`Berechne den Flächeninhalt des Kreises mit r = ${N(r)} cm.`,svg:kreisSvg(`r = ${N(r)} cm`,'r'),unit:'cm²',ans:A,
+  steps:['Formel: A = π · r²',`A = π · (${N(r)} cm)² = π · ${N(r*r)} cm²`,`A ≈ ${N(A)} cm²`],hint:'A = π · r · r. Erst r quadrieren, dann mal π.',
+  traps:[{v:2*PI*r,msg:'Das ist der Umfang (2 · π · r). Gesucht ist der Flächeninhalt: A = π · r².'},{v:PI*r,msg:'Du hast r nicht quadriert: A = π · r², nicht π · r.'}]});},
+lv=>{
+ if(Math.random()<.5){const d=R(24,40),r=d/2,A=PI*r*r;
+  return T({q:`Eine Pizza hat einen Durchmesser von ${d} cm. Wie groß ist die Fläche für den Belag?`,svg:kreisSvg(`d = ${d} cm`,'d'),unit:'cm²',ans:A,
+   steps:['Radius: r = d : 2 = '+`${d} cm : 2 = ${N(r)} cm`,'A = π · r²',`A = π · (${N(r)} cm)² ≈ ${N(A)} cm²`],hint:'Zuerst den Radius bestimmen: r = d : 2.',
+   traps:[{v:PI*d*d,msg:'Du hast mit dem Durchmesser statt mit dem Radius gerechnet. Erst halbieren!'}]});}
+ const r=R1(1.5,8),A=PI*r*r;
+ return T({q:`Ein Rasensprenger spritzt das Wasser ${N(r)} m weit im Kreis. Wie groß ist die bewässerte Fläche?`,svg:kreisSvg(`r = ${N(r)} m`,'r'),unit:'m²',ans:A,
+  steps:['Die Reichweite ist der Radius: r = '+`${N(r)} m`,'A = π · r²',`A = π · (${N(r)} m)² ≈ ${N(A)} m²`],hint:'Wie weit das Wasser spritzt, ist der Radius.',
+  traps:[{v:2*PI*r,msg:'Das ist der Umfang. Gesucht ist die Fläche.'},{v:PI*r,msg:'r nicht quadriert.'}]});},
+lv=>{const w=Math.random();
+ if(w<.3){const k=R(2,5),ans=k*k;
+  return T({q:`Der Radius eines Kreises wird auf das ${k}-Fache vergrößert. Um welchen Faktor wird der Flächeninhalt größer?`,unit:'-fach',ans,
+   steps:['A = π · r². Der Radius wird mit k multipliziert: A_neu = π · (k · r)² = k² · π · r²',`k = ${k} → Faktor ${k}² = ${ans}`],hint:'Der Radius wird quadriert – also wirkt auch der Faktor quadriert.',
+   traps:[{v:k,msg:'Beim Umfang wäre es der Faktor k. Der Flächeninhalt wächst mit k².'}]});}
+ if(w<.65){const r=R(40,120),A=PI*r*r/10000;
+  return T({q:`Der kreisrunde Schatten unter einem Sonnenschirm hat einen Radius von ${r} cm. Wie groß ist die Schattenfläche in m²?`,unit:'m²',ans:A,
+   steps:['A = π · r²',`A = π · (${r} cm)² ≈ ${N(PI*r*r)} cm²`,`Umrechnen: 1 m² = 10 000 cm² → ${N(PI*r*r)} cm² : 10 000 ≈ ${N(A)} m²`],hint:'Rechne zum Schluss in m² um: 1 m² = 10 000 cm².',
+   traps:[{v:PI*r*r,msg:'Das Ergebnis steht in cm². Umrechnen: 1 m² = 10 000 cm².'},{v:PI*r*r/1000,msg:'1 m² sind 10 000 cm², nicht 1 000.'}]});}
+ const d=R1(3,8),p=R(8,20),A=PI*sq(d/2),ans=A*p;
+ return T({q:`Ein kreisrunder Pool hat einen Durchmesser von ${N(d)} m. Eine Abdeckplane kostet ${p} € pro m². Wie viel kostet eine Plane, die genau den Pool abdeckt?`,svg:kreisSvg(`d = ${N(d)} m`,'d'),unit:'€',ans,
+  steps:[`r = ${N(d)} m : 2 = ${N(d/2)} m`,`A = π · (${N(d/2)} m)² ≈ ${N(A)} m²`,`Kosten: ${N(A)} m² · ${p} €/m² ≈ ${N(ans)} €`],hint:'Erst Fläche berechnen (r = d : 2), dann mal Preis pro m².',
+  traps:[{v:PI*d*d*p,msg:'Du hast mit d statt r quadriert.'},{v:A,msg:'Das ist erst die Fläche. Jetzt noch mal Preis pro m².'}]});}
+];
+
+/* ---------- Rückwärts ---------- */
+const RUECK=[
+lv=>{const u=R1(10,90),ans=u/PI;
+ return T({q:`Ein Kreis hat den Umfang u = ${N(u)} cm. Berechne den Durchmesser d.`,unit:'cm',ans,
+  steps:['u = π · d  | : π','d = u : π',`d = ${N(u)} cm : π ≈ ${N(ans)} cm`],hint:'Teile den Umfang durch π.',
+  traps:[{v:u/(2*PI),msg:'Das ist der Radius. Gesucht ist der Durchmesser d = u : π.'}]});},
+lv=>{
+ if(Math.random()<.5){const u=R1(8,80),ans=u/(2*PI);
+  return T({q:`Ein Kreis hat den Umfang u = ${N(u)} cm. Berechne den Radius r.`,unit:'cm',ans,
+   steps:['u = 2 · π · r  | : (2 · π)','r = u : (2 · π)',`r = ${N(u)} cm : (2 · π) ≈ ${N(ans)} cm`],hint:'Erst d = u : π, dann r = d : 2.',
+   traps:[{v:u/PI,msg:'Das ist der Durchmesser – noch halbieren.'}]});}
+ const A=R(20,400),ans=Math.sqrt(A/PI);
+ return T({q:`Ein Kreis hat den Flächeninhalt A = ${A} cm². Berechne den Radius r.`,unit:'cm',ans,
+  steps:['A = π · r²  | : π','r² = A : π',`r² = ${A} cm² : π ≈ ${N(A/PI)} cm²   | √`,`r ≈ ${N(ans)} cm`],hint:'Teile durch π und ziehe dann die Wurzel.',
+  traps:[{v:A/PI,msg:'Das ist erst r². Jetzt noch die Wurzel ziehen.'}]});},
+lv=>{
+ if(Math.random()<.5){const A=R(50,900),r=Math.sqrt(A/PI),ans=2*r;
+  return T({q:`Ein Kreis hat den Flächeninhalt A = ${A} cm². Berechne den Durchmesser d.`,unit:'cm',ans,
+   steps:['A = π · r²  | : π  |  √','r = √(A : π)',`r = √(${A} cm² : π) ≈ ${N(r)} cm`,`d = 2 · r ≈ ${N(ans)} cm`],hint:'Erst r berechnen, dann verdoppeln.',
+   traps:[{v:r,msg:'Das ist der Radius. Gesucht ist d = 2 · r.'},{v:A/PI,msg:'Wurzel ziehen nicht vergessen, und zum Schluss verdoppeln.'}]});}
+ const A=R(80,400),ans=Math.sqrt(A/PI);
+ return T({q:`Ein Funkmast versorgt ein kreisrundes Gebiet von ${A} km². Wie weit reicht das Signal (Radius) in km?`,unit:'km',ans,
+  steps:['Das Gebiet ist ein Kreis: A = π · r²  | : π  | √',`r = √(${A} km² : π) ≈ ${N(ans)} km`],hint:'Gesucht ist der Radius des Kreises.',
+  traps:[{v:A/PI,msg:'Das ist erst r². Wurzel ziehen!'}]});}
+];
+
+/* ---------- Zusammengesetzt ---------- */
+const ZUS=[
+// lv1
+lv=>{const r=R(3,12);
+ if(Math.random()<.5){const A=PI*r*r/2;
+  return T({q:`Berechne den Flächeninhalt des Halbkreises mit r = ${r} cm.`,svg:halbSvg(r),unit:'cm²',ans:A,
+   steps:['Halber Kreis: A = ½ · π · r²',`A = ½ · π · (${r} cm)² ≈ ${N(A)} cm²`],hint:'Berechne die Kreisfläche und halbiere sie.',
+   traps:[{v:PI*r*r,msg:'Das ist der ganze Kreis – ein Halbkreis hat nur die halbe Fläche.'}]});}
+ const u=PI*r+2*r;
+ return T({q:`Berechne den Umfang des Halbkreises mit r = ${r} cm. (Die gerade Kante gehört dazu.)`,svg:halbSvg(r),unit:'cm',ans:u,
+  steps:['Bogen: ½ · u = π · r','Gerade Kante: d = 2 · r',`u = π · ${r} cm + 2 · ${r} cm ≈ ${N(PI*r)} cm + ${2*r} cm = ${N(u)} cm`],hint:'Halber Kreisumfang plus der Durchmesser.',
+  traps:[{v:PI*r,msg:'Das ist nur der gebogene Teil. Die gerade Kante (d = 2 · r) gehört zum Umfang dazu.'},{v:2*PI*r,msg:'Das ist der volle Kreisumfang. Hier ist es ein Halbkreis.'}]});},
+// lv2
+lv=>{const w=Math.random();
+ if(w<.34){const a=R(40,90),b=R(30,a),d=R(10,b-8),A=a*b-PI*sq(d/2);
+  return T({q:'Aus einer rechteckigen Platte wird ein kreisrundes Loch ausgesägt. Wie groß ist der Flächeninhalt der Restplatte?',svg:lochSvg(a,b,d),unit:'cm²',ans:A,
+   steps:[`A_Rechteck = ${a} cm · ${b} cm = ${a*b} cm²`,`r = ${d} cm : 2 = ${N(d/2)} cm → A_Kreis = π · (${N(d/2)} cm)² ≈ ${N(PI*sq(d/2))} cm²`,`A = ${a*b} cm² − ${N(PI*sq(d/2))} cm² ≈ ${N(A)} cm²`],hint:'Rechteck minus Kreis. Beim Kreis aus d erst den Radius bestimmen.',
+   traps:[{v:a*b-PI*d*d,msg:'Beim Kreis hast du mit d statt r quadriert.'},{v:PI*sq(d/2),msg:'Das ist nur die Fläche des Lochs. Zieh sie vom Rechteck ab.'}]});}
+ if(w<.67){const Ro=R(6,15),ri=R(2,Ro-3),A=PI*(Ro*Ro-ri*ri);
+  return T({q:'Berechne den Flächeninhalt des Kreisrings.',svg:ringSvg(Ro,ri),unit:'cm²',ans:A,
+   steps:[`A_außen = π · (${Ro} cm)² ≈ ${N(PI*Ro*Ro)} cm²`,`A_innen = π · (${ri} cm)² ≈ ${N(PI*ri*ri)} cm²`,`A = ${N(PI*Ro*Ro)} cm² − ${N(PI*ri*ri)} cm² ≈ ${N(A)} cm²`],hint:'Großer Kreis minus kleiner Kreis – beide einzeln berechnen!',
+   traps:[{v:PI*sq(Ro-ri),msg:'π · (R − r)² ist falsch. Erst beide Kreisflächen einzeln berechnen, dann subtrahieren.'}]});}
+ const a=R(10,60),A=a*a-PI*a*a/4;
+ return T({q:'Ein Kreis berührt alle vier Seiten eines Quadrats. Wie viel Fläche des Quadrats bleibt außerhalb des Kreises?',svg:quadSvg(a),unit:'cm²',ans:A,
+  steps:[`A_Quadrat = ${a} cm · ${a} cm = ${a*a} cm²`,`Der Durchmesser ist so lang wie die Seite: r = ${N(a/2)} cm → A_Kreis = π · (${N(a/2)} cm)² ≈ ${N(PI*a*a/4)} cm²`,`Rest = ${a*a} cm² − ${N(PI*a*a/4)} cm² ≈ ${N(A)} cm²`],hint:'Der Durchmesser des Kreises ist so lang wie die Quadratseite.',
+  traps:[{v:a*a-PI*a*a,msg:'Der Radius ist halb so lang wie die Seite (r = a : 2).'}]});},
+// lv3
+lv=>{
+ if(Math.random()<.45){const b=R1(2,4.8),h=R1(1.5,3),p=R(12,35),A=b*h+PI*sq(b/2)/2,ans=A*p;
+  return T({q:`Eine Tür hat die Form eines Rechtecks mit aufgesetztem Halbkreis. Das Streichen kostet ${p} € pro m². Wie viel kostet es, die ganze Tür zu streichen?`,svg:torSvg(N(b),N(h)),unit:'€',ans,
+   steps:[`A_Rechteck = ${N(b)} m · ${N(h)} m = ${N(b*h)} m²`,`r = ${N(b)} m : 2 = ${N(b/2)} m → A_Halbkreis = ½ · π · (${N(b/2)} m)² ≈ ${N(PI*sq(b/2)/2)} m²`,`A = ${N(b*h)} m² + ${N(PI*sq(b/2)/2)} m² ≈ ${N(A)} m²`,`Kosten: ${N(A)} m² · ${p} €/m² ≈ ${N(ans)} €`],hint:'Rechteck + Halbkreis (Radius = halbe Breite), dann mal Preis pro m².',
+   traps:[{v:(b*h+PI*sq(b/2))*p,msg:'Der Halbkreis ist nur der halbe Kreis.'},{v:A,msg:'Das ist erst die Fläche. Noch mal Preis pro m².'}]});}
+ const l=R(60,110),d=R(40,70);
+ if(Math.random()<.5){const u=2*l+PI*d;
+  return T({q:`Eine Laufbahn besteht aus einem Rechteck und zwei Halbkreisen. Wie lang ist eine Runde (Umfang)?`,svg:stadSvg(l,d),unit:'m',ans:u,
+   steps:['Zwei Halbkreise ergeben zusammen einen ganzen Kreis: u_Kreis = π · d',`Dazu kommen zwei gerade Strecken: 2 · ${l} m = ${2*l} m`,`u = ${2*l} m + π · ${d} m ≈ ${N(u)} m`],hint:'Die beiden Halbkreise bilden zusammen einen Kreis mit dem Durchmesser d. Dazu zweimal die Länge l.',
+   traps:[{v:2*l+PI*d/2,msg:'Zwei Halbkreise sind ein ganzer Kreis: π · d, nicht π · d : 2.'},{v:2*l+2*d+PI*d,msg:'Die Seiten des Rechtecks mit der Breite d gehören nicht zur Bahn – dort sind die Halbkreise.'}]});}
+ const A=l*d+PI*sq(d/2);
+ return T({q:'Ein Spielfeld besteht aus einem Rechteck und zwei Halbkreisen. Wie groß ist die gesamte Fläche?',svg:stadSvg(l,d),unit:'m²',ans:A,
+  steps:[`A_Rechteck = ${l} m · ${d} m = ${l*d} m²`,`Zwei Halbkreise = ein Kreis mit r = ${d} m : 2 = ${N(d/2)} m → A_Kreis = π · (${N(d/2)} m)² ≈ ${N(PI*sq(d/2))} m²`,`A = ${l*d} m² + ${N(PI*sq(d/2))} m² ≈ ${N(A)} m²`],hint:'Rechteckfläche plus ein ganzer Kreis (zwei Halbkreise).',
+  traps:[{v:l*d,msg:'Du hast die beiden Halbkreise vergessen.'},{v:l*d+PI*d*d,msg:'Beim Kreis mit d statt r gerechnet.'}]});}
+];
+const GEN={
+ wdh:lv=>pick(WDH)(lv),
+ umf:lv=>UMF[Math.min(lv,3)-1](lv),
+ fla:lv=>FLA[Math.min(lv,3)-1](lv),
+ rueck:lv=>RUECK[Math.min(lv,3)-1](lv),
+ zus:lv=>ZUS[Math.min(lv,3)-1](lv)
+};
+function judge(t,raw){
+ const v=parseFloat(String(raw).trim().replace(',','.').replace(/[^0-9.\-]/g,''));
+ if(!isFinite(v))return{k:'empty'};
+ const d=Math.abs(v-t.ans);
+ if(d<=Math.max(0.011,Math.abs(t.ans)*1e-4))return{k:'ok'};
+ if(d<=Math.max(0.03,Math.abs(t.ans)*0.006))return{k:'near'};
+ for(const tr of t.traps)if(Math.abs(v-tr.v)<=Math.max(0.03,Math.abs(tr.v)*0.006))return{k:'trap',msg:tr.msg};
+ return{k:'no'};
+}
+
+
+const GENS_NAMES={wdh:'Wiederholung',umf:'Umfang',fla:'Flächeninhalt',rueck:'Rückwärts rechnen',zus:'Zusammengesetzte Figuren'};
+const SECS=[['animation','Animationen'],['wdh','1 Wiederholung'],['umfang','2 π & Umfang'],['flaeche','3 Fläche'],['rueckwaerts','4 Rückwärts'],['zusammen','5 Zusammengesetzt'],['arbeit','6 Klassenarbeit'],['formeln','Formeln']];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function show(id){
+ if(!SECS.some(s=>s[0]===id))id='animation';
+ if(typeof reset==='function'&&($$('section.on')[0]||{}).id==='animation'||id==='animation'){try{if(typeof reset==='function')reset()}catch(e){}}
+ $$('section').forEach(s=>s.classList.toggle('on',s.id===id));
+ $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ window.scrollTo(0,0);
+}
+$('#nav').innerHTML=SECS.map(s=>`<button data-id="${s[0]}">${s[1]}</button>`).join('');
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* Figuren in Formelkarten */
+const FIGS={tri:()=>triSvg('g','h'),para:()=>paraSvg('g','h'),raute:()=>rauteSvg('e','f'),drachen:()=>drachenSvg('e','f'),trapez:()=>trapSvg('a','c','h'),kreis:()=>S(`<circle class="sh" cx="150" cy="85" r="62"/>`+L(88,85,212,85)+Tx(150,78,'d')+L(150,85,150,23,'dash')+Tx(156,52,'r','start')+`<circle class="dot" cx="150" cy="85" r="3"/>`)};
+$$('[data-fig]').forEach(el=>el.innerHTML=FIGS[el.dataset.fig]());
+
+/* Labor */
+function lab(){
+ const r=parseFloat($('#lab').value),f=x=>F(x,2);
+ $('#labSvg').innerHTML=`<circle class="sh" cx="100" cy="95" r="${r*4}"/><circle class="sh" cx="280" cy="95" r="${r*8}"/>`+Tx(100,176,`r = ${N(r)} cm`)+Tx(280,176,`r = ${N(2*r)} cm`);
+ const row=(x)=>`d = ${N(2*x)} cm<br>u ≈ ${f(2*PI*x)} cm<br>A ≈ ${f(PI*x*x)} cm²`;
+ $('#labOut').innerHTML=`<div>${row(r)}</div><div>${row(2*r)}</div>`;
+}
+$('#lab').addEventListener('input',lab);lab();
+
+/* Übungsblöcke */
+let uid=0;
+const LV=[['Gelb','var(--y)'],['Orange','var(--o)'],['Pink','var(--p)']];
+function solHTML(t){return `<b>Lösungsweg:</b><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol><b>Ergebnis: ${N(t.ans)} ${t.unit}</b>`}
+function taskBody(t,id){
+ return `<div class="q">${t.q}</div>${t.svg?`<div class="fig">${t.svg}</div>`:''}
+ <div class="row"><label class="sr" for="${id}">Antwort</label><input id="${id}" type="text" inputmode="decimal" autocomplete="off" placeholder="Ergebnis"><span class="u">${t.unit}</span>`;
+}
+function initPrac(el){
+ const key=el.dataset.gen;let lv=key==='wdh'?2:1,t,done,st={ok:0,tries:0,streak:0};
+ el.innerHTML=`<h3>Übungsaufgaben: ${GENS_NAMES[key]}</h3>
+ <div class="lvl"><span>Stufe:</span>${LV.map((l,i)=>`<button style="--c:${l[1]}" data-lv="${i+1}">${l[0]}</button>`).join('')}</div>
+ <div class="tk"></div><div class="stat"></div>`;
+ const tk=$('.tk',el);
+ function nw(){
+  t=GEN[key](lv);done=false;const id='i'+(++uid);
+  tk.innerHTML=taskBody(t,id)+`<button class="b pri" data-a="check">Prüfen</button></div>
+  <div class="fb" aria-live="polite"></div>
+  <div class="row2"><button class="b" data-a="hint">💡 Tipp</button><button class="b" data-a="sol">Lösungsweg</button><button class="b" data-a="next">Neue Aufgabe ➜</button></div>
+  <div class="ex" hidden></div>`;
+  $$('.lvl button',el).forEach(b=>b.classList.toggle('on',+b.dataset.lv===lv));
+  stat();
+ }
+ function stat(){$('.stat',el).textContent=`✔ ${st.ok} richtig · ${st.tries} Versuche · Serie: ${st.streak}${st.streak>=5?' 🔥':''}`}
+ function check(){
+  const inp=$('input',tk),fb=$('.fb',tk),r=judge(t,inp.value);
+  if(r.k==='empty'){fb.className='fb no';fb.textContent='Bitte gib erst eine Zahl ein.';return}
+  if(r.k==='ok'||r.k==='near'){
+   fb.className='fb ok';
+   fb.textContent=r.k==='ok'?'✔ Richtig!':`✔ Richtig – kleine Rundungsabweichung (genau: ${N(t.ans)} ${t.unit}). Nutze die π-Taste.`;
+   if(!done){done=true;st.ok++;st.tries++;st.streak++;stat()}
+  }else{
+   fb.className='fb no';
+   fb.textContent=r.k==='trap'?'✘ '+r.msg:'✘ Noch nicht richtig. Probiere es noch einmal – ein Tipp kann helfen.';
+   if(!done){st.tries++;st.streak=0;stat()}
+  }
+ }
+ el.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lv){lv=+b.dataset.lv;nw();return}
+  const a=b.dataset.a,ex=$('.ex',tk);
+  if(a==='check')check();
+  if(a==='next')nw();
+  if(a==='hint'){ex.hidden=false;ex.innerHTML='<b>💡 Tipp:</b> '+t.hint}
+  if(a==='sol'){ex.hidden=false;ex.innerHTML=solHTML(t);if(!done)st.streak=0,stat()}
+ });
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')check()});
+ nw();
+}
+$$('.prac').forEach(initPrac);
+
+/* Klassenarbeit */
+const SPEC=[['wdh',2],['umf',2],['fla',2],['rueck',2],['zus',2],['fla',3],['rueck',3],['zus',3]];
+function note(p){return p>=87?'1 (sehr gut)':p>=73?'2 (gut)':p>=59?'3 (befriedigend)':p>=45?'4 (ausreichend)':p>=18?'5 (mangelhaft)':'6 (ungenügend)'}
+function initTest(el){
+ let tasks,sub;
+ function build(){tasks=SPEC.map(([k,lv],i)=>({t:GEN[k](lv),pts:lv,id:'t'+(++uid)}));sub=false;render()}
+ function render(){
+  const total=tasks.reduce((s,x)=>s+x.pts,0);
+  el.innerHTML=`<p class="stat">Gesamtpunkte: ${total} · Auf Papier rechnen, dann hier eintragen.</p>`+
+  tasks.map((x,i)=>`<div class="tcard" data-i="${i}"><span class="pt">${x.pts} P.</span><b>Aufgabe ${i+1}</b>${taskBody(x.t,x.id)}</div><div class="rs"></div></div>`).join('')+
+  `<div class="row"><button class="b pri" data-a="sub">Abgeben & auswerten</button><button class="b" data-a="new">Neue Klassenarbeit</button></div><div class="out"></div>`;
+ }
+ el.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a==='new'){build();window.scrollTo({top:el.offsetTop-60})}
+  if(b.dataset.a==='sub'&&!sub){
+   sub=true;let pts=0;const tot=tasks.reduce((s,x)=>s+x.pts,0);
+   $$('.tcard',el).forEach((c,i)=>{
+    const x=tasks[i],r=judge(x.t,$('input',c).value),good=r.k==='ok'||r.k==='near';
+    if(good)pts+=x.pts;
+    const rs=$('.rs',c);
+    rs.innerHTML=`<div class="fb ${good?'ok':'no'}">${good?'✔ '+x.pts+' Punkte':'✘ 0 Punkte'}${r.k==='trap'?' – '+r.msg:''}</div><div class="ex">${solHTML(x.t)}</div>`;
+    $$('input',c).forEach(n=>n.disabled=true);
+   });
+   const p=Math.round(pts/tot*100);
+   $('.out',el).innerHTML=`<div class="sum">${pts} von ${tot} Punkten (${p} %) – grobe Orientierung: Note ${note(p)}</div>`;
+   $('.out',el).scrollIntoView({behavior:'smooth',block:'center'});
+  }
+ });
+ build();
+}
+initTest($('#test'));
+show(location.hash.slice(1)||'animation');
+const qr=$('#qr');$('#qrbtn').addEventListener('click',()=>qr.classList.add('on'));$('#qrx').addEventListener('click',()=>qr.classList.remove('on'));qr.addEventListener('click',e=>{if(e.target===qr)qr.classList.remove('on')});
+
+})();
+</script>
+<script src="../../pen.js?v=20261208b"></script>
+</body>
+</html>
