@@ -97,6 +97,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 @media(prefers-color-scheme:dark){.bar button.pri{color:#10200a}}
 .bar button[aria-pressed=false]{color:var(--mut)}
 .prog{margin-left:auto;color:var(--mut);font-weight:700;font-size:15px}
+.bar select#vsel{max-width:240px;font-weight:400}
 @media(max-width:600px){.prog{margin-left:0;width:100%}.bar button,.bar select{flex:1 1 auto}}
 a.back{color:#fff;text-decoration:none;font-size:14px;opacity:.9}
 .qrbtn{float:right;font:700 14px Arial,sans-serif;background:#fff;color:#2d4d18;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
@@ -131,10 +132,11 @@ a.back{color:#fff;text-decoration:none;font-size:14px;opacity:.9}
 <button id="next">Nächster Schritt</button>
 <button id="reset">Neu starten</button>
 <button id="voice" aria-pressed="false">Vorlesen: aus</button>
+<select id="vsel" aria-label="Stimme" hidden></select>
 <select id="spd" aria-label="Tempo"><option value="2.6">Langsam</option><option value="1.8" selected>Normal</option><option value="1">Schnell</option></select>
 <span class="prog" id="prog" aria-live="polite"></span>
 </div>
-<p class="stat">Mit Leertaste, Pfeil nach rechts oder einem Presenter geht es Schritt für Schritt weiter. „Vorlesen“ nutzt die Sprachausgabe des Geräts.</p>
+<p class="stat">Mit Leertaste, Pfeil nach rechts oder einem Presenter geht es Schritt für Schritt weiter. „Vorlesen“ nutzt die Sprachausgabe des Geräts; unter „Stimme“ lässt sich die am besten klingende auswählen (am natürlichsten: Edge oder Chrome, „Natural“/„Online“).</p>
 </div>
 </section>
 

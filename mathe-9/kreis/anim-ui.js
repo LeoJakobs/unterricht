@@ -21,7 +21,11 @@ box.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&
 $('next').addEventListener('click',next);
 $('play').addEventListener('click',playAll);
 $('reset').addEventListener('click',reset);
-$('voice').addEventListener('click',function(e){voice=!voice;if(!voice&&cur)cur.pause();e.currentTarget.setAttribute('aria-pressed',voice);e.currentTarget.textContent='Vorlesen: '+(voice?'an':'aus')});
+function fillVoices(){var s=$('vsel');if(!s||!window.speechSynthesis)return;loadVoices();var b=bestVoice();s.innerHTML='';var o=document.createElement('option');o.value='';o.textContent='Stimme: automatisch'+(b?' ('+b.name.replace(/^Microsoft |^Google /,'').slice(0,22)+')':'');s.appendChild(o);VOICES.slice().sort(function(a,c){return vScore(c)-vScore(a)}).forEach(function(v){var q=document.createElement('option');q.value=v.voiceURI;q.textContent=v.name.replace(/^Microsoft /,'').slice(0,40);s.appendChild(q)});try{if(VSEL)s.value=VSEL}catch(e){}}
+try{VSEL=localStorage.getItem('kreisVoice')||null}catch(e){}
+if(window.speechSynthesis){fillVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',fillVoices)}
+$('vsel').addEventListener('change',function(e){VSEL=e.target.value||null;try{localStorage.setItem('kreisVoice',VSEL||'')}catch(x){}try{speechSynthesis.cancel();speakText('So klingt diese Stimme: Der Umfang ist Pi mal d.',function(){})}catch(x){}});
+$('voice').addEventListener('click',function(e){voice=!voice;if(!voice&&cur)cur.pause();e.currentTarget.setAttribute('aria-pressed',voice);e.currentTarget.textContent='Vorlesen: '+(voice?'an':'aus');fillVoices();$('vsel').hidden=!voice});
 document.addEventListener('keydown',function(e){var tg=e.target.tagName;if(tg==='BUTTON'||tg==='SELECT'||tg==='A'||tg==='INPUT'||tg==='TEXTAREA'||!$('anim').offsetParent)return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){if($('anim').hidden)return;var r=$('anim').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;e.preventDefault();next()}});
 pick(SCN_ORDER[0]);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!busy&&step===0)reset()});

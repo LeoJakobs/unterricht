@@ -7,9 +7,9 @@ function box(pts,c,ms){var a=[];for(var i=0;i<pts.length;i++){var p=pts[i],q=pts
 var UC=[130,330],UR=60,UU=2*Math.PI*UR;
 var ufNotes=[["0. Kreis mit Mittelpunkt M:","Radius r, Durchmesser d.","(d = 2 · r)"],["1. Startpunkt markieren und","eine Linie zeichnen."],["2. Kreis einmal abrollen:","Die Strecke ist der Umfang u."],["3. Lege d auf u ab: Es passt","3-mal hinein, plus ein Rest."],["4. Rest ≈ 0,14 d, also","u ≈ 3,14 · d. Das ist π."]];
 var ufSteps=[
-async function(){await arcWithCompass(UC,UR,0,360);await cross(UC[0],UC[1]);await write(UC[0]-6,UC[1]+26,'M',{size:30});
+async function(){await arcWithCompass(UC,UR,0,360);await cross(UC[0],UC[1]);await write(UC[0]+6,UC[1]+34,'M',{size:30});
 await ln([UC[0]-UR,UC[1]],[UC[0]+UR,UC[1]],BLUE,900);await write(UC[0]-34,UC[1]-8,'r',{size:30,c:BLUE});await write(UC[0]+22,UC[1]-8,'r',{size:30,c:BLUE});
-await write(40,240,'d = 2 · r',{size:34,c:BLUE,bold:true});await note(0)},
+await write(40,262,'d = 2 · r',{size:34,c:BLUE,bold:true});await note(0)},
 async function(){await ln([30,UC[1]+UR],[590,UC[1]+UR],'#3b3b3e',900);el('circle',{cx:UC[0],cy:UC[1]+UR,r:5,fill:RED});await write(UC[0]-48,UC[1]+UR+38,'Start',{size:30,c:RED,bold:true});await note(1)},
 async function(){var g=el('g',{transform:'translate('+UC[0]+','+UC[1]+')'},G.ink);
 el('circle',{cx:0,cy:0,r:UR,fill:'#fdfdfa','fill-opacity':0.6,stroke:'#525257','stroke-width':1.8},g);el('line',{x1:0,y1:0,x2:0,y2:UR,stroke:RED,'stroke-width':2.4},g);el('circle',{cx:0,cy:UR,r:4.5,fill:RED},g);
@@ -25,24 +25,27 @@ await merke('Merke: u : d = π ≈ 3,14','bei jedem Kreis dieselbe Zahl.')}
 var ufSay=["Wir zeichnen einen Kreis mit dem Mittelpunkt M. Der Radius r ist halb so lang wie der Durchmesser d.","Wir markieren einen Startpunkt am Kreis und zeichnen eine Linie.","Jetzt rollen wir den Kreis einmal ab. Die abgerollte Strecke ist genau der Umfang u.","Wir legen den Durchmesser auf der Strecke ab. Er passt dreimal hinein, und es bleibt ein kleiner Rest.","Der Rest ist etwa 0,14 d. Also ist u ungefähr 3,14 mal d. Diese Zahl heißt Pi. Der Umfang ist Pi mal d."];
 
 /* ---------- Teil 2: Flächeninhalt ---------- */
-var FC=[170,190],FR=90,SEC=[],ST=[],TG=[];
+var FC=[170,190],FR=90,SEC=[],ST=[],TG=[],OLD=[],BASE=[];
+function allNodes(){var a=[];['tools','ink','txt','over'].forEach(function(k){a=a.concat([].slice.call(G[k].children))});return a}
 function secPath(r){var h=22.5*Math.PI/180,sx=(r*Math.sin(h)).toFixed(2),sy=(-r*Math.cos(h)).toFixed(2);return 'M0,0 L'+(-sx)+','+sy+' A'+r+','+r+' 0 0 1 '+sx+','+sy+' Z'}
 var flNotes=[["0. Kreis mit Radius r zeichnen,","Mittelpunkt markieren."],["1. In 8 gleiche Stücke","(Tortenstücke) teilen."],["2. Stücke abwechselnd nach","oben und unten legen."],["3. Fast ein Rechteck!","Breite ≈ r, Länge ≈ ½ · u","(halber Umfang = π · r)"],["4. A = Länge · Breite","A = π · r · r = π · r²"]];
 var flSteps=[
-async function(){await arcWithCompass(FC,FR,0,360);await cross(FC[0],FC[1]);await ln(FC,[FC[0]+FR,FC[1]],BLUE,700);await write(FC[0]+30,FC[1]-8,'r',{size:32,c:BLUE,bold:true});await note(0)},
+async function(){BASE=allNodes();await arcWithCompass(FC,FR,0,360);await cross(FC[0],FC[1]);await ln(FC,[FC[0]+FR,FC[1]],BLUE,700);await write(FC[0]+30,FC[1]-8,'r',{size:32,c:BLUE,bold:true});await note(0)},
 async function(){SEC=[];ST=[];TG=[];
 for(var a=0;a<180;a+=45){var p=pol(FC,FR,a),q=pol(FC,FR,a+180);await ln(p,q,'#3b3b3e',450,1.8)}
 var cols=['#cfe3f2','#fbe3a1'],x0=120,sp=Math.PI*FR/8;
 for(var i=0;i<8;i++){var ai=22.5+45*i,s=ai+90,t=i%2?180:0,da=((t-s+540)%360)-180;
 var g=el('g',{transform:'translate('+FC[0]+','+FC[1]+') rotate('+s+')',opacity:0},G.ink);
 el('path',{d:secPath(FR),fill:cols[i%2],'fill-opacity':0.9,stroke:'#3b3b3e','stroke-width':1.8,'stroke-linejoin':'round'},g);
-SEC.push(g);ST.push({x:FC[0],y:FC[1],a:s});TG.push({x:x0+i*sp,y:i%2?390:480,da:da})}
-await Promise.all(SEC.map(function(g){return fade(g,1)}));await note(1)},
-async function(){await anim(3400,function(k){SEC.forEach(function(g,i){var s=ST[i],t=TG[i];g.setAttribute('transform','translate('+(s.x+(t.x-s.x)*k)+','+(s.y+(t.y-s.y)*k)+') rotate('+(s.a+t.da*k)+')')})});await note(2)},
+SEC.push(g);ST.push({x:FC[0],y:FC[1],a:s});TG.push({x:x0+i*sp,y:i%2?230:320,da:da})}
+await Promise.all(SEC.map(function(g){return fade(g,1)}));OLD=allNodes().filter(function(n){return BASE.indexOf(n)<0&&SEC.indexOf(n)<0&&!(n.parentNode===G.txt&&parseFloat(n.getAttribute('x')||0)>600)});await note(1)},
+async function(){var ol=OLD.filter(function(n){return n.parentNode});
+await anim(500,function(k){ol.forEach(function(n){n.style.opacity=1-k})});ol.forEach(function(n){n.parentNode&&n.parentNode.removeChild(n)});
+await anim(3400,function(k){SEC.forEach(function(g,i){var s=ST[i],t=TG[i];g.setAttribute('transform','translate('+(s.x+(t.x-s.x)*k)+','+(s.y+(t.y-s.y)*k)+') rotate('+(s.a+t.da*k)+')')})});await note(2)},
 async function(){var x0=120,sp=Math.PI*FR/8,L=x0-36,Rr=x0+7*sp+36;
-await box([[L,390],[Rr,390],[Rr,480],[L,480]],BLUE,1500);
-await write(L-34,445,'r',{size:36,c:BLUE,bold:true});await write(L+30,522,'Länge ≈ ½ · u = π · r',{size:30,c:BLUE,bold:true});await note(3)},
-async function(){await write(40,585,'A = π · r · r = π · r²',{size:44,c:BLUE,bold:true});await note(4);await wait(300);
+await box([[L,230],[Rr,230],[Rr,320],[L,320]],BLUE,1500);
+await write(L-34,285,'r',{size:36,c:BLUE,bold:true});await write(L+30,362,'Länge ≈ ½ · u = π · r',{size:30,c:BLUE,bold:true});await note(3)},
+async function(){await write(40,430,'A = π · r · r = π · r²',{size:44,c:BLUE,bold:true});await note(4);await wait(300);
 await merke('Merke: A = π · r²','r mit sich selbst mal nehmen!')}
 ];
 var flSay=["Wir zeichnen einen Kreis mit dem Radius r und markieren den Mittelpunkt.","Wir teilen den Kreis in acht gleich große Tortenstücke.","Jetzt legen wir die Stücke abwechselnd nach oben und nach unten nebeneinander.","Das sieht fast aus wie ein Rechteck. Die Breite ist ungefähr der Radius r. Die Länge ist ungefähr der halbe Umfang, also Pi mal r.","Fläche gleich Länge mal Breite. Das ist Pi mal r mal r, also Pi mal r Quadrat."];
@@ -65,16 +68,16 @@ await merke('Merke: zerlegen, einzeln','berechnen, dann addieren.')}
 var zsSay=["Die Tür besteht aus einem Rechteck mit einem aufgesetzten Halbkreis.","Wir zerlegen die Figur in ein Rechteck und einen Halbkreis.","Rechteck: vier Meter mal drei Meter sind zwölf Quadratmeter.","Der Radius ist die Hälfte von vier Metern, also zwei Meter. Der Halbkreis hat die halbe Kreisfläche, etwa 6,28 Quadratmeter.","Wir addieren beide Flächen: zwölf plus 6,28 sind 18,28 Quadratmeter."];
 
 /* ---------- Teil 4: Platte mit Loch (abziehen) ---------- */
-var LC=[210,340];
+var LC=[250,260],LX=100,LY=170;
 var loNotes=[["0. Rechteckige Platte:","20 cm · 12 cm."],["1. Rundes Loch: d = 8 cm."],["2. Fläche des Rechtecks","berechnen."],["3. r = d : 2 = 4 cm.","Kreisfläche berechnen."],["4. Subtrahieren: groß","minus klein."]];
 var loSteps=[
-async function(){await box([[60,250],[360,250],[360,430],[60,430]],'#3b3b3e',1800);await write(190,470,'20 cm',{size:32,c:BLUE,bold:true});await write(-10,350,'12 cm',{size:32,c:BLUE,bold:true});await note(0)},
-async function(){await arcWithCompass(LC,60,0,360);await ln([LC[0]-60,LC[1]],[LC[0]+60,LC[1]],BLUE,700);await write(LC[0]-40,LC[1]-10,'d = 8 cm',{size:28,c:BLUE,bold:true});
-var p=el('path',{d:'M60,250 H360 V430 H60 Z M'+(LC[0]-60)+','+LC[1]+' a60,60 0 1,0 120,0 a60,60 0 1,0 -120,0','fill-rule':'evenodd',fill:'#f3dfb4','fill-opacity':0,stroke:'none'},G.tools);
+async function(){await box([[LX,LY],[LX+300,LY],[LX+300,LY+180],[LX,LY+180]],'#3b3b3e',1800);await write(LX+110,LY+222,'20 cm',{size:32,c:BLUE,bold:true});await write(LX-84,LY+100,'12 cm',{size:32,c:BLUE,bold:true});await note(0)},
+async function(){await arcWithCompass(LC,60,0,360);await ln([LC[0]-60,LC[1]],[LC[0]+60,LC[1]],BLUE,700);await write(LC[0]-38,LC[1]-10,'d = 8 cm',{size:28,c:BLUE,bold:true});
+var p=el('path',{d:'M'+LX+','+LY+' h300 v180 h-300 Z M'+(LC[0]-60)+','+LC[1]+' a60,60 0 1,0 120,0 a60,60 0 1,0 -120,0','fill-rule':'evenodd',fill:'#f3dfb4','fill-opacity':0,stroke:'none'},G.tools);
 await anim(600,function(k){p.setAttribute('fill-opacity',0.8*k)});await note(1)},
-async function(){await write(40,510,'Rechteck: A₁ = 20 cm · 12 cm = 240 cm²',{size:28,c:BLUE,bold:true});await note(2)},
-async function(){await write(40,545,'Kreis: r = 8 cm : 2 = 4 cm',{size:28,c:ORG,bold:true});await write(40,577,'A₂ = π · (4 cm)² ≈ 50,27 cm²',{size:28,c:ORG,bold:true});await note(3)},
-async function(){await write(40,615,'A = 240 cm² − 50,27 cm² ≈ 189,73 cm²',{size:30,c:BLUE,bold:true});await note(4);await wait(300);
+async function(){await write(40,470,'Rechteck: A₁ = 20 cm · 12 cm = 240 cm²',{size:30,c:BLUE,bold:true});await note(2)},
+async function(){await write(40,515,'Kreis: r = 8 cm : 2 = 4 cm',{size:30,c:ORG,bold:true});await write(40,553,'A₂ = π · (4 cm)² ≈ 50,27 cm²',{size:30,c:ORG,bold:true});await note(3)},
+async function(){await write(40,605,'A = 240 cm² − 50,27 cm² ≈ 189,73 cm²',{size:32,c:BLUE,bold:true});await note(4);await wait(300);
 await merke('Merke: Rechteck minus Kreis','ergibt die Restplatte.')}
 ];
 var loSay=["Wir haben eine rechteckige Platte, zwanzig mal zwölf Zentimeter.","Daraus wird ein rundes Loch mit acht Zentimetern Durchmesser ausgeschnitten.","Die Fläche des Rechtecks ist 240 Quadratzentimeter.","Der Radius ist vier Zentimeter. Die Kreisfläche beträgt etwa 50,27 Quadratzentimeter.","Wir ziehen die Kreisfläche vom Rechteck ab. Die Restplatte hat etwa 189,73 Quadratzentimeter."];
