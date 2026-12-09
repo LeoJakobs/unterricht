@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <rect width="512" height="512" fill="#2447D6"/>
-<text x="256" y="300" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="230" fill="#fff">M8</text>
-<rect x="136" y="352" width="240" height="14" rx="7" fill="#E07B1F"/>
-<text x="256" y="438" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="58" fill="#fff" opacity=".9">GK 8</text>
+<circle cx="256" cy="256" r="150" fill="#fff"/>
+<circle cx="256" cy="256" r="150" fill="none" stroke="#E07B1F" stroke-width="14"/>
+<line x1="256" y1="256" x2="406" y2="256" stroke="#2447D6" stroke-width="12" stroke-linecap="round"/>
+<circle cx="256" cy="256" r="12" fill="#2447D6"/>
+<text x="256" y="372" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="150" fill="#2447D6">π</text>
+<text x="331" y="236" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="48" fill="#E07B1F">r</text>
 </svg>
