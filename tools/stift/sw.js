@@ -1,7 +1,7 @@
 // Offline-Speicher für die Stift-App.
 // Online: immer die neueste Version laden und zwischenspeichern.
 // Offline: die zuletzt gespeicherte Version verwenden.
-const CACHE = 'stift-app-v1';
+const CACHE = 'stift-app-v2';
 const DATEIEN = [
   './',
   './index.html',

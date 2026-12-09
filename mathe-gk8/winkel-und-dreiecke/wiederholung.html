@@ -58,7 +58,7 @@ document.querySelectorAll('.ltog').forEach(function(b){b.addEventListener('click
 (async function(){try{var d=window.claude&&await claude.use('downloads');if(!d)return;document.querySelectorAll('a.pdf[data-f]').forEach(function(a){a.addEventListener('click',async function(e){e.preventDefault();var m=a.parentNode.querySelector('.wmsg');m.textContent='';try{var r=await fetch(a.getAttribute('href'));if(!r.ok)throw 0;await d.save({filename:a.dataset.f,data:await r.blob()});m.textContent='Gespeichert.'}catch(err){m.textContent=(err&&err.code==='declined')?'Abgebrochen.':'Das Speichern hat nicht geklappt.'}})})}catch(e){}})();
 window.addEventListener('hashchange',route);route();
 </script>
-<script src="../../pen.js?v=20261208b"></script>
+<script src="../../pen.js?v=20261209"></script>
 <script src="../../pdfview.js?v=1"></script>
 </body>
 </html>

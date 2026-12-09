@@ -349,7 +349,7 @@ function exportPage(){var pg=pages[pi],m=document.getElementById('pz-tmsg');func
 /* Tafel: ein Finger verschiebt, zwei Finger zoomen; Mac: Scrollen verschiebt, Pinch/Strg+Scrollen zoomt */
 var tt={};
 var ttL={};
-tafel.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'||e.target.closest('#pz-thead')||palm())return;if(Object.keys(tt).filter(function(k){return k!=='_s'}).length===0){ttL={id:e.pointerId};lpBegin(ttL,e.clientX,e.clientY)}else lpCancel(ttL);tt0=[e.clientX,e.clientY,performance.now(),Object.keys(tt).filter(function(k){return k!=='_s'}).length];tt[e.pointerId]=[e.clientX,e.clientY];tt._s=null});
+tafel.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'||e.target.closest('#pz-thead')||palm()||bigP(e))return;if(Object.keys(tt).filter(function(k){return k!=='_s'}).length===0){ttL={id:e.pointerId};lpBegin(ttL,e.clientX,e.clientY)}else lpCancel(ttL);tt0=[e.clientX,e.clientY,performance.now(),Object.keys(tt).filter(function(k){return k!=='_s'}).length];tt[e.pointerId]=[e.clientX,e.clientY];tt._s=null});
 tafel.addEventListener('pointermove',function(e){if(e.pointerType!=='touch'||!tt[e.pointerId])return;if(ttL.id===e.pointerId&&lpMove(ttL,e.clientX,e.clientY)){tt[e.pointerId]=[e.clientX,e.clientY];return}if(tt0&&Math.abs(e.clientX-tt0[0])+Math.abs(e.clientY-tt0[1])>8)lpCancel(ttL);var o=tt[e.pointerId],ids=Object.keys(tt).filter(function(k){return k!=='_s'});
  if(ids.length===1){tv.x+=e.clientX-o[0];tv.y+=e.clientY-o[1];tt[e.pointerId]=[e.clientX,e.clientY];tview();return}
  tt[e.pointerId]=[e.clientX,e.clientY];var a=tt[ids[0]],b=tt[ids[1]],cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,d=Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -571,7 +571,7 @@ document.getElementById('pz-bzoom').onclick=function(){var cx=innerWidth/2,cy=in
 /* ein Finger verschiebt, zwei Finger zoomen; Mac: Scrollen verschiebt, Pinch/Strg+Scrollen zoomt */
 var bt={};
 var btL={};
-blatt.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'||e.target.closest('.pz-head')||palm())return;if(Object.keys(bt).filter(function(k){return k!=='_s'}).length===0){btL={id:e.pointerId};lpBegin(btL,e.clientX,e.clientY)}else lpCancel(btL);bt0=[e.clientX,e.clientY,performance.now(),Object.keys(bt).filter(function(k){return k!=='_s'}).length];bt[e.pointerId]=[e.clientX,e.clientY];bt._s=null});
+blatt.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'||e.target.closest('.pz-head')||palm()||bigP(e))return;if(Object.keys(bt).filter(function(k){return k!=='_s'}).length===0){btL={id:e.pointerId};lpBegin(btL,e.clientX,e.clientY)}else lpCancel(btL);bt0=[e.clientX,e.clientY,performance.now(),Object.keys(bt).filter(function(k){return k!=='_s'}).length];bt[e.pointerId]=[e.clientX,e.clientY];bt._s=null});
 blatt.addEventListener('pointermove',function(e){if(e.pointerType!=='touch'||!bt[e.pointerId])return;if(btL.id===e.pointerId&&lpMove(btL,e.clientX,e.clientY)){bt[e.pointerId]=[e.clientX,e.clientY];return}if(bt0&&Math.abs(e.clientX-bt0[0])+Math.abs(e.clientY-bt0[1])>8)lpCancel(btL);var o=bt[e.pointerId],ids=Object.keys(bt).filter(function(k){return k!=='_s'});
  if(ids.length===1){bvw.x+=e.clientX-o[0];bvw.y+=e.clientY-o[1];bt[e.pointerId]=[e.clientX,e.clientY];bview();return}
  bt[e.pointerId]=[e.clientX,e.clientY];var a=bt[ids[0]],b=bt[ids[1]],cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,d=Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -909,7 +909,7 @@ function fireTap(e){var el=under(e);if(!el)return false;var t=el.closest(INTER);
  if(t.tagName==='SELECT'||t.tagName==='INPUT'||t.tagName==='TEXTAREA'){t.focus();return true}t.click();return true}
 function down(e,onTafel){
  if(e.button>0)return;
- if(e.pointerType==='touch'){if(onTafel||palm())return;act={touch:true,id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:0};lpBegin(act,e.clientX,e.clientY);return}
+ if(e.pointerType==='touch'){if(onTafel||palm()||bigP(e))return;act={touch:true,id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:0};lpBegin(act,e.clientX,e.clientY);return}
  e.preventDefault();
  try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
  act={id:e.pointerId,sx:e.clientX,sy:e.clientY,t0:performance.now(),moved:0,gone:[]};
@@ -939,14 +939,22 @@ function moveEv(e){
    if(act.shaped)return;
    if(act.rul){var q=rulProj(ev,act.rul);act.s.pts=[act.s.pts[0],act.surf.pt({clientX:q[0],clientY:q[1]})];act.surf.redraw(act.s)}
    else if(act.straight){act.s.pts=[act.s.pts[0],lineEnd(act.surf,act.s.pts[0],act.surf.pt(ev),act.s)];act.surf.redraw(act.s)}
-   else{var sm=act.sm;if(!sm)sm=act.sm=[ev.clientX,ev.clientY];var al=st.mode==='mark'?0.3:0.42;sm[0]+=(ev.clientX-sm[0])*al;sm[1]+=(ev.clientY-sm[1])*al;
-    act.surf.add(act.s,{clientX:sm[0],clientY:sm[1]});act.raw=ev;holdMove(act,ev)}}
+   else{var sm=smooth(act,ev);act.surf.add(act.s,{clientX:sm[0],clientY:sm[1]});act.raw=ev;holdMove(act,ev)}}
   else if(st.mode==='erase'){var s=st.blatt||(st.tafel?pages[pi]:surfAt(ev));if(s){var g=s.erase(ev);if(g.length)act.gone.push({s:s,l:g})}}
   else if(st.mode==='lasso'){
    if(act.drag){var dx=ev.clientX-act.drag.x,dy=ev.clientY-act.drag.y;act.drag.x=ev.clientX;act.drag.y=ev.clientY;act.drag.dx+=dx;act.drag.dy+=dy;
     sel.items.forEach(function(it){var k=it.s.scale();it.list.forEach(function(s){move(s,dx*k,dy*k)})});selBox()}
    else if(act.poly){act.poly.push([ev.clientX,ev.clientY]);lassoPath(act.poly)}}});
 }
+/* Glättung beim Schreiben: langsam (wo das Zittern sichtbar wird) stark glätten, schnell wenig (damit der Strich nicht hinterherhinkt) */
+function smooth(a,ev){var x=ev.clientX,y=ev.clientY,t=ev.timeStamp||performance.now(),sm=a.sm;
+ if(!sm){sm=a.sm=[x,y,x,y,t,0];return sm}
+ var dt=Math.max(1,t-sm[4]),v=Math.hypot(x-sm[2],y-sm[3])/dt;sm[5]+=(Math.min(v,4)-sm[5])*0.3;sm[2]=x;sm[3]=y;sm[4]=t;
+ var mk_=st.mode==='mark',lo=mk_?0.14:0.18,hi=mk_?0.4:0.5,al=lo+(hi-lo)*Math.min(1,sm[5]/1.5);
+ sm[0]+=(x-sm[0])*al;sm[1]+=(y-sm[1])*al;return sm}
+/* nach dem Absetzen: Strich noch einmal sanft nachglätten (Anfang und Ende bleiben, wo sie sind) */
+function relax(s){var p=s.pts;if(p.length<5)return;for(var k=0;k<2;k++){var q=p.map(function(o){return o.slice()});
+ for(var i=1;i<p.length-1;i++){q[i][0]=(p[i-1][0]+2*p[i][0]+p[i+1][0])/4;q[i][1]=(p[i-1][1]+2*p[i][1]+p[i+1][1])/4}p=q}s.pts=p}
 function up(e,onTafel){
  if(!act||act.id!==e.pointerId)return;var a=act;act=null;clearTimeout(a.holdT);if(st.mode==='laser')laserUp();
  var tap=a.moved<8&&(a.touch||performance.now()-a.t0<400);
@@ -960,6 +968,7 @@ function up(e,onTafel){
   return}
  if(a.s&&!a.straight&&!a.shaped&&!a.rul&&a.raw){a.surf.add(a.s,a.raw)}
  if(a.s&&st.mode==='pen'&&!a.straight&&!a.shaped&&!a.rul&&scribble(a))return;
+ if(a.s&&inkMode()&&!a.straight&&!a.shaped&&!a.rul&&a.sm){relax(a.s);a.surf.redraw(a.s)}
  commit(a)}
 /* Wegkritzeln: Zickzack über Strichen löscht diese Striche (und das Gekritzel) */
 function scribble(a){var p=a.s.pts;if(p.length<12)return false;
@@ -998,32 +1007,62 @@ function cancel(e){if(st.mode==='laser')laserUp();if(act&&act.id===e.pointerId){
 /* Finger scrollt nativ (mit Schwung); nur der Apple Pencil und ein angehobenes Objekt blockieren das Scrollen */
 function isStylus(e){for(var i=0;i<e.touches.length;i++)if(e.touches[i].touchType==='stylus')return true;return false}
 layer.addEventListener('touchstart',function(e){if(st.mode!=='off'&&(isStylus(e)||palm()))e.preventDefault()},{passive:false});
-layer.addEventListener('touchmove',function(e){if(st.mode!=='off'&&(isStylus(e)||(act&&(!act.touch||act.lift))))e.preventDefault()},{passive:false});
+layer.addEventListener('touchmove',function(e){if(st.mode!=='off'&&(isStylus(e)||palmG||(act&&(!act.touch||act.lift))))e.preventDefault()},{passive:false});
 tafel.addEventListener('touchmove',function(e){if(!e.target.closest('#pz-thead'))e.preventDefault()},{passive:false});
 /* Handflächenauflage: solange der Stift aufliegt, schwebt (iPads mit Hover) oder vor weniger als 1 s aktiv war,
    zählen neue Finger-/Handberührungen nicht (kein Scrollen, kein Antippen). Liegt die Hand schon vor dem Stift auf,
-   bleibt die Ansicht beim Aufsetzen des Stifts stehen (kein Zurückspringen, damit der Strich dort landet, wo man hinzielt). */
-var PALM=1000,penT=-1e9,penOn=0,palmN=0,palmLock=null;
-function palm(){return penOn||performance.now()-penT<PALM}
+   bleibt die Ansicht beim Aufsetzen des Stifts stehen (kein Zurückspringen, damit der Strich dort landet, wo man hinzielt).
+   Zusätzlich (9.12.2026) wird der Handballen auch VOR dem Stift erkannt:
+   - großflächige Berührung (Handballen, Handkante) scrollt nie; in der Schreibphase (Stift vor < 4 s benutzt) gilt eine kleinere Grenze
+   - in der Schreibphase scrollt eine Berührung nur, wenn sie zügig losgewischt wird; eine Hand, die erst aufliegt und dann rutscht, scrollt nicht
+   Wird eine Berührung als Handballen erkannt, springt die Ansicht an die Stelle zurück, an der die Berührung begann,
+   und bleibt dort, bis die Hand abgehoben ist. Normales Finger-Wischen scrollt weiter nativ mit Schwung. */
+var PALM=1000,WRITE=4000,PALM_R=40,PALM_RW=30,PALM_SLOW=250,PALM_MOVE=8;
+var penT=-1e9,penOn=0,palmN=0,palmLock=null,palmG=0,palmUntil=0,tk={},gStart=null;
+function palm(){return penOn||palmG||performance.now()-penT<PALM}
 function palmTouches(){return palmN}
+function writing(){return performance.now()-penT<WRITE}
+function palmR(){return writing()?PALM_RW:PALM_R}
+function bigT(t){return Math.max(t.radiusX||0,t.radiusY||0)>=palmR()}
+function bigP(e){return Math.max(e.width||0,e.height||0)>=2*palmR()}
+function lifting(){return (act&&act.touch&&(act.lift||act.menu))||ttL.lift||btL.lift}
+function dropTouches(){
+ Object.keys(tt).forEach(function(k){delete tt[k]});Object.keys(bt).forEach(function(k){delete bt[k]});lpCancel(ttL);lpCancel(btL);
+ Object.keys(rg).forEach(function(k){if(/^\d+$/.test(k))delete rg[k]});rg.two=null;Object.keys(gg).forEach(function(k){if(/^\d+$/.test(k))delete gg[k]});gg.two=null;
+ if(act&&act.touch){lpCancel(act);act=null}}
+function markPalm(back){if(palmG)return;palmG=1;dropTouches();
+ if(st.tafel||st.blatt)return;
+ if(back&&gStart){palmLock=gStart.slice();if(scrollX!==gStart[0]||scrollY!==gStart[1])scrollTo(gStart[0],gStart[1])}
+ else if(!palmLock)palmLock=[scrollX,scrollY]}
 /* über Touch-Events zählen: beim nativen Scrollen bricht iOS die Pointer-Events der Hand ab, die Touch-Events laufen weiter */
 function palmCount(e){var n=0;for(var i=0;i<e.touches.length;i++)if(e.touches[i].touchType!=='stylus')n++;return n}
-addEventListener('touchstart',function(e){palmN=palmCount(e)},{capture:true,passive:true});
-function palmEnd(e){palmN=palmCount(e);if(!palmN)palmLock=null}
+addEventListener('touchstart',function(e){var before=palmN;palmN=palmCount(e);if(!before){gStart=[scrollX,scrollY];palmUntil=0}
+ var now=performance.now();
+ for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(t.touchType==='stylus')continue;
+  tk[t.identifier]={x:t.clientX,y:t.clientY,t:now,ok:0};
+  if(st.mode!=='off'&&!lifting()&&bigT(t))markPalm(true)}},{capture:true,passive:true});
+addEventListener('touchmove',function(e){if(st.mode==='off'||palmG)return;var now=performance.now();
+ for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i],k=tk[t.identifier];if(t.touchType==='stylus'||!k||k.ok)continue;
+  if(lifting()){k.ok=1;continue}
+  if(bigT(t)){markPalm(true);return}
+  if(Math.abs(t.clientX-k.x)+Math.abs(t.clientY-k.y)>=PALM_MOVE){
+   if(writing()&&now-k.t>PALM_SLOW){markPalm(true);return}
+   k.ok=1}}},{capture:true,passive:true});
+function palmEnd(e){palmN=palmCount(e);for(var i=0;i<e.changedTouches.length;i++)delete tk[e.changedTouches[i].identifier];
+ if(!palmN){if(palmG&&palmLock)palmUntil=performance.now()+600;else palmLock=null;palmG=0;tk={}}}
 addEventListener('touchend',palmEnd,{capture:true,passive:true});addEventListener('touchcancel',palmEnd,{capture:true,passive:true});
 addEventListener('pointerdown',function(e){
  if(e.pointerType!=='pen')return;penT=performance.now();penOn=1;
  if(!palmTouches()||st.mode==='off'||e.target.closest&&e.target.closest('#pz-bar,#pz-timer'))return;
  /* Hand lag schon auf: Ansicht festhalten und die Hand ab jetzt ignorieren */
- if(!st.tafel&&!st.blatt)palmLock=[scrollX,scrollY];
- Object.keys(tt).forEach(function(k){delete tt[k]});Object.keys(bt).forEach(function(k){delete bt[k]});lpCancel(ttL);lpCancel(btL);
- Object.keys(rg).forEach(function(k){if(/^\d+$/.test(k))delete rg[k]});rg.two=null;Object.keys(gg).forEach(function(k){if(/^\d+$/.test(k))delete gg[k]});gg.two=null;
- if(act&&act.touch){lpCancel(act);act=null}},true);
+ markPalm(false)},true);
 addEventListener('pointermove',function(e){if(e.pointerType==='pen')penT=performance.now()},true);
-function palmUp(e){if(e.pointerType==='pen'){penT=performance.now();penOn=0;palmLock=null}}
+function palmUp(e){if(e.pointerType==='pen'){penT=performance.now();penOn=0;if(!palmG)palmLock=null}}
 addEventListener('pointerup',palmUp,true);addEventListener('pointercancel',palmUp,true);
-/* schon laufendes Scrollen der aufliegenden Hand festhalten, solange der Stift schreibt */
-addEventListener('scroll',function(){if(palmLock&&penOn&&(scrollX!==palmLock[0]||scrollY!==palmLock[1]))scrollTo(palmLock[0],palmLock[1])},{passive:true});
+/* schon laufendes Scrollen der aufliegenden Hand festhalten (auch kurz nach dem Abheben, gegen den Schwung) */
+addEventListener('scroll',function(){if(!palmLock)return;
+ if(!penOn&&!palmG&&performance.now()>palmUntil){palmLock=null;return}
+ if(scrollX!==palmLock[0]||scrollY!==palmLock[1])scrollTo(palmLock[0],palmLock[1])},{passive:true});
 
 /* ---------- Präsentationsmodus ---------- */
 var fsDoc=document.documentElement,usedFs=false;
