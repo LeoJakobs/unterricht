@@ -7,113 +7,183 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<meta name="theme-color" content="#2F5BD0">
+<meta name="theme-color" content="#111111">
 <meta name="apple-mobile-web-app-title" content="Parteien">
 <title>Parteien und die Landtagswahl 2027</title>
-<meta name="claude:search" content="Lernseite für den Sozialwissenschaften-Unterricht der Einführungsphase zu Parteien, aufgebaut um die Landtagswahl in Nordrhein-Westfalen am 25. April 2027. Zwei Doppelstunden mit Erklärtexten, Aufgaben, Selbsttests mit Rückmeldung, einer Grafik zum Wahlergebnis 2022 und einer Auslosung der Gruppen und Parteien. Gedacht für den Beamer und für zu Hause.">
+<meta name="claude:search" content="Lernseite für den Sozialwissenschaften-Unterricht der Einführungsphase zu Parteien, aufgebaut um die Landtagswahl in Nordrhein-Westfalen am 25. April 2027. Gestaltet wie ein Stimmzettel mit schwarzer Schrift und Textmarker-Gelb. Zwei Doppelstunden mit Erklärtexten, Aufgaben, einer Grafik zum Wahlergebnis 2022 und einer Auslosung der Gruppen. Mit Beamer-Ansicht, die Folie für Folie nur die aktuelle Aufgabe zeigt.">
 <style>
-/* Plan: helle Arbeitsseite im Stil der SoWi-EF-Reihen. Kopfleiste mit vier Ansichten, darunter Karten mit je einer Aufgabe. */
+/* Plan: Stimmzettel. Warmes Papier, dicke schwarze Linien, Textmarker-Gelb für Aufgaben, Schritte als Wahlkreise.
+   Layout: Kopfleiste schwarz, darunter Karten mit hartem Schatten. Beamer-Ansicht zeigt eine Folie nach der anderen. */
 :root{
-  --paper:#EEF1F4; --card:#FCFCFB; --ink:#16202B; --ink2:#4A5663; --line:#C9D0D8;
-  --blue:#2F5BD0; --blue-t:#E6ECFB; --orange:#C2610A; --orange-t:#FFF1E0;
-  --ok:#1B7F4C; --ok-t:#E5F4EC; --bad:#B3261E; --bad-t:#FBE9E7;
-  --head:"Avenir Next Condensed","DIN Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
-  --body:"Avenir Next","Segoe UI",Arial,sans-serif;
+  --paper:#F4F1E7; --card:#FFFFFF; --ink:#111111; --ink2:#4B4B46; --line:#D8D3C4;
+  --hi:#FFE95C; --hi-t:#FFF6B8; --ok:#1B7F4C; --ok-t:#E3F3EA; --bad:#B3261E; --bad-t:#FBE6E3;
+  --head:Rockwell,"Rockwell Nova","Roboto Slab",Georgia,"Times New Roman",serif;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{color-scheme:light}
 body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.55 var(--body);-webkit-text-size-adjust:100%}
-h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.1;margin:0;letter-spacing:.01em;text-wrap:balance}
-h1{font-size:clamp(40px,8vw,68px)}
-h2{font-size:clamp(30px,5.5vw,42px);margin-bottom:6px}
-h3{font-size:24px;margin-bottom:8px}
+h1,h2,h3,h4{font-family:var(--head);font-weight:800;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,7vw,62px)}
+h2{font-size:clamp(28px,5vw,38px);margin-bottom:8px}
+h3{font-size:26px}
 p{margin:0 0 12px;max-width:70ch}
-a{color:var(--blue)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.view[hidden]{display:none}
+a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
 
-.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--ink)}
-.top-in{max-width:960px;margin:0 auto;display:flex;gap:4px;padding:0 8px;overflow-x:auto}
-.top a{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:6px 14px;text-decoration:none;color:var(--ink);border-bottom:4px solid transparent;font-size:15px;line-height:1.2}
-.top a b{font-family:var(--head);font-size:19px}
-.top a[aria-current="page"]{border-bottom-color:var(--blue)}
-.wrap{max-width:900px;margin:0 auto;padding:28px 16px 80px}
+/* Kopfleiste */
+.top{position:sticky;top:0;z-index:5;background:var(--ink)}
+.top-in{max-width:980px;margin:0 auto;display:flex;gap:2px;padding:0 8px;overflow-x:auto}
+.top a{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:6px 16px;text-decoration:none;color:#fff;border-bottom:6px solid transparent;font-size:14px;line-height:1.25;opacity:.8}
+.top a b{font-family:var(--head);font-size:18px}
+.top a[aria-current="page"]{border-bottom-color:var(--hi);opacity:1}
+.wrap{max-width:980px;margin:0 auto;padding:30px 16px 90px}
 
-.hero{margin-bottom:8px}
-.sub{color:var(--ink2);font-size:20px;margin-bottom:18px}
-.leit{border-left:8px solid var(--blue);background:var(--card);padding:14px 18px;margin:18px 0 26px;font-family:var(--head);font-weight:700;font-size:clamp(24px,4.5vw,34px);line-height:1.15}
-.card{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:0 20px 20px;margin:24px 0}
-.card>h3{margin:0 -20px 14px;padding:12px 20px;border-bottom:2px dashed var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tag{font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--ink);color:#fff;line-height:1.5}
-.tag.plus{background:var(--orange)}
-.fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
-.fact div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
-.fact b{display:block;font-family:var(--head);font-size:32px;line-height:1.1}
-.fact span{font-size:15px;color:var(--ink2)}
-.auf{background:var(--blue-t);border-left:8px solid var(--blue);padding:12px 18px;margin:18px 0 8px;border-radius:0 6px 6px 0}
-.auf h4{margin:0 0 6px;font-family:var(--head);font-size:22px}
+.titel{margin-bottom:6px}
+.ribbon{display:inline-block;background:var(--ink);color:var(--hi);font-family:var(--head);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;margin-bottom:12px}
+.sub{color:var(--ink2);font-size:20px;margin:10px 0 16px}
+.leit{border-top:5px solid var(--ink);border-bottom:5px solid var(--ink);padding:14px 4px;margin:20px 0 26px;font-family:var(--head);font-weight:800;font-size:clamp(24px,4.4vw,34px);line-height:1.18}
+.btn{font:inherit;font-weight:700;min-height:52px;padding:8px 22px;border:3px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.sek{background:#fff;color:var(--ink)}
+.btn.hi{background:var(--hi);color:var(--ink)}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+
+/* Karten und Schritte */
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:0 22px 22px;margin:32px 0}
+.card>h3{display:flex;align-items:center;gap:14px;margin:0 -22px 16px;padding:14px 22px;border-bottom:3px solid var(--ink);background:var(--paper)}
+.kreis{flex:0 0 auto;display:inline-grid;place-items:center;width:44px;height:44px;border:4px solid var(--ink);border-radius:50%;background:#fff;font-family:var(--head);font-size:22px}
+.fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.fact div{background:var(--ink);color:#fff;padding:12px 14px}
+.fact b{display:block;font-family:var(--head);font-size:36px;line-height:1.1;color:var(--hi)}
+.fact span{font-size:16px}
+.auf{position:relative;background:var(--hi-t);border:3px solid var(--ink);padding:24px 22px 14px;margin:30px 0 10px}
+.auf>h4{position:absolute;top:-17px;left:14px;margin:0;background:var(--ink);color:var(--hi);padding:2px 14px;font-size:19px;letter-spacing:.05em;text-transform:uppercase}
 .auf ol{margin:0;padding-left:1.4em}
-.auf li{margin:4px 0}
-.plusbox{background:var(--orange-t);border-left:8px solid var(--orange);padding:12px 18px;margin:18px 0 8px;border-radius:0 6px 6px 0}
-.plusbox h4{margin:0 0 6px;font-family:var(--head);font-size:22px}
-.regeln{background:var(--card);border:2px solid var(--blue);border-radius:6px;padding:12px 20px;margin:20px 0}
-.regeln ol{margin:6px 0 0;padding-left:1.3em}
-.regeln li{margin:6px 0}
-blockquote.gg{margin:12px 0;padding:10px 18px;border-left:6px solid var(--ink2);background:#F3F6FA;max-width:70ch}
-blockquote.gg small{display:block;color:var(--ink2);margin-top:4px;font-size:15px}
+.auf li{margin:6px 0}
+.plusbox{position:relative;background:#fff;border:3px dashed var(--ink);padding:24px 22px 12px;margin:30px 0 10px}
+.plusbox>h4{position:absolute;top:-17px;left:14px;margin:0;background:#fff;border:3px solid var(--ink);padding:0 12px;font-size:19px;letter-spacing:.05em;text-transform:uppercase}
+blockquote.gg{margin:14px 0;padding:14px 20px;border:3px solid var(--ink);background:var(--paper);font-family:var(--head);font-weight:700;font-size:1.1em;max-width:70ch}
+blockquote.gg small{display:block;margin-top:6px;font-family:var(--body);font-weight:400;color:var(--ink2);font-size:15px}
 details{margin:10px 0}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--blue)}
-dl.begriffe dt{font-weight:700;margin-top:8px}
-dl.begriffe dd{margin:0 0 4px}
-.tabelle{overflow-x:auto;margin:12px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+dl.begriffe{display:grid;grid-template-columns:max-content 1fr;gap:8px 22px;margin:12px 0}
+dl.begriffe dt{font-family:var(--head);font-weight:800}
+dl.begriffe dd{margin:0}
+.tabelle{overflow-x:auto;margin:14px 0}
 table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}
-th,td{border:2px solid var(--ink);padding:10px 12px;text-align:left;vertical-align:top;font-size:18px}
-th{background:var(--blue-t);font-family:var(--head);font-size:21px}
-td.leer{height:68px}
+th,td{border:3px solid var(--ink);padding:10px 12px;text-align:left;vertical-align:top;font-size:18px}
+th{background:var(--paper);font-family:var(--head)}
+td.leer{height:70px}
 .loes td{font-size:16px;line-height:1.4}
-.qrow{padding:12px 0;border-top:1px solid var(--line)}
+
+/* Auswahl wie auf dem Stimmzettel */
+.zq{display:grid;gap:0;margin:12px 0}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:3px solid var(--ink)}
 .qrow:first-child{border-top:0}
-.qn{display:inline-block;font-family:var(--head);font-weight:700;font-size:15px;background:var(--ink2);color:#fff;border-radius:4px;padding:0 7px;margin-right:8px;line-height:1.5}
-.choices{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.choices button{font:inherit;font-weight:600;min-height:48px;padding:6px 16px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
-.choices button:hover{background:var(--blue-t)}
+.qrow p{margin:0;font-weight:600}
+.qn{display:inline-block;font-family:var(--head);font-weight:800;font-size:15px;background:var(--ink);color:#fff;padding:0 8px;margin-right:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices button{font:inherit;font-weight:700;min-height:48px;padding:6px 14px 6px 10px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.choices button::before{content:"";flex:0 0 auto;width:26px;height:26px;border:3px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:17px;line-height:1}
+.choices button:hover{background:var(--hi-t)}
 .choices button.ok{background:var(--ok-t);border-color:var(--ok);color:var(--ok)}
+.choices button.ok::before{content:"✓"}
 .choices button.bad{background:var(--bad-t);border-color:var(--bad);color:var(--bad)}
+.choices button.bad::before{content:"✕"}
 .choices button[disabled]{cursor:default}
-.fb{margin:6px 0 0;padding:8px 14px;border-radius:6px;font-size:17px}
+.fb{grid-column:1 / -1;margin:0;padding:8px 14px;font-size:17px}
 .fb.ok{background:var(--ok-t)} .fb.bad{background:var(--bad-t)}
-.fb[hidden]{display:none}
-.bars{margin:14px 0}
-.brow{display:grid;grid-template-columns:120px 1fr 150px;gap:10px;align-items:center;margin:6px 0}
-.brow .lab{font-weight:700}
-.track{position:relative;height:30px;background:#fff;border:1px solid var(--line)}
+
+/* Balken */
+.bars{margin:16px 0}
+.brow{display:grid;grid-template-columns:120px 1fr 160px;gap:10px;align-items:center;margin:7px 0}
+.brow .lab{font-family:var(--head);font-weight:800}
+.track{position:relative;height:32px;background:#fff;border:3px solid var(--ink)}
 .bar{height:100%}
-.hurde{position:absolute;top:-4px;bottom:-4px;left:12.5%;border-left:3px dashed var(--bad)}
+.hurde{position:absolute;top:-8px;bottom:-8px;left:12.5%;border-left:4px dashed var(--bad)}
 .brow .val{font-size:16px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .legend{font-size:15px;color:var(--ink2);margin-top:4px}
-.legend i{display:inline-block;width:0;height:14px;border-left:3px dashed var(--bad);margin:0 6px -2px 0}
+.legend i{display:inline-block;width:0;height:14px;border-left:4px dashed var(--bad);margin:0 6px -2px 0}
+
+/* Auslosung */
 .los{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:14px 0}
-.los>div{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:14px 16px}
-.los h4{margin:0 0 8px;font-family:var(--head);font-size:24px}
-.big{font-family:var(--head);font-weight:700;font-size:84px;line-height:1;text-align:center;min-height:90px;color:var(--blue)}
-.big.partei{font-size:48px;min-height:60px}
-.btn{font:inherit;font-weight:700;min-height:52px;padding:8px 20px;border:2px solid var(--ink);border-radius:6px;background:var(--blue);color:#fff;cursor:pointer}
-.btn.sek{background:#fff;color:var(--ink)}
-.btn[disabled]{opacity:.45;cursor:default}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.zuteil{margin:10px 0 0;padding:0;list-style:none}
-.zuteil li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:20px}
+.los>div{background:#fff;border:3px solid var(--ink);padding:14px 16px}
+.los h4{margin:0 0 8px;font-size:24px}
+.big{font-family:var(--head);font-weight:800;font-size:84px;line-height:1;text-align:center;min-height:96px;display:grid;place-items:center;background:var(--hi);border:3px solid var(--ink);margin:10px 0}
+.big.partei{font-size:52px;min-height:96px}
+.zuteil{margin:12px 0 0;padding:0;list-style:none}
+.zuteil li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:2px solid var(--ink);font-size:21px}
 .zuteil li b{font-family:var(--head)}
-input[type=number]{font:inherit;width:70px;min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:6px}
+input[type=number]{font:inherit;width:76px;min-height:44px;padding:4px 8px;border:3px solid var(--ink)}
 .hinweis{font-size:15px;color:var(--ink2)}
-.quellen{font-size:15px;color:var(--ink2);border-top:2px solid var(--line);margin-top:34px;padding-top:12px}
+.quellen{font-size:15px;color:var(--ink2);margin-top:20px;padding-left:1.2em}
 .quellen li{margin-bottom:6px;overflow-wrap:anywhere}
-.nav-next{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
-.nav-next a{display:inline-flex;align-items:center;min-height:48px;padding:6px 18px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}
-.ueber{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.ueber a{display:block;padding:14px 16px;background:var(--card);border:2px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none}
+.nav-next{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
+.nav-next a{display:inline-flex;align-items:center;min-height:50px;padding:6px 20px;border:3px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font-weight:700}
+.ueber{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ueber a{display:block;padding:16px 18px;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);text-decoration:none}
 .ueber a b{display:block;font-family:var(--head);font-size:26px;margin-bottom:4px}
-@media (max-width:640px){.brow{grid-template-columns:90px 1fr}.brow .val{grid-column:1 / -1;margin-top:-4px}}
+.regeln{background:var(--hi-t);border:3px solid var(--ink);padding:14px 22px;margin:22px 0}
+.regeln ol{margin:6px 0 0;padding-left:1.3em}
+.regeln li{margin:6px 0}
+
+/* Beamer-Ansicht: genau eine Folie, nur die aktuelle Aufgabe */
+.bbar{display:none}
+body.beamer{font-size:30px;line-height:1.45}
+body.beamer .top{display:none}
+body.beamer .wrap{max-width:1500px;padding:26px 48px 130px}
+body.beamer .view{display:none}
+body.beamer .view.cur{display:block}
+body.beamer .btn-beamer{display:none}
+body.beamer .sl{display:none}
+body.beamer .sl.act{display:block}
+body.beamer .card{display:none;box-shadow:none;border:0;padding:0;margin:0;background:transparent}
+body.beamer .card.cur{display:block}
+body.beamer .card>h3{margin:0 0 22px;padding:0 0 16px;background:transparent;border-bottom:5px solid var(--ink);font-size:44px}
+body.beamer .kreis{width:64px;height:64px;font-size:34px}
+body.beamer h1{font-size:84px}
+body.beamer .leit{font-size:54px}
+body.beamer .sub{font-size:32px}
+body.beamer p{max-width:none}
+body.beamer .auf{font-size:34px;padding:34px 30px 18px}
+body.beamer .auf li{margin:12px 0}
+body.beamer .auf>h4,body.beamer .plusbox>h4{font-size:24px;top:-22px}
+body.beamer .fact b{font-size:64px}
+body.beamer .fact span{font-size:26px}
+body.beamer blockquote.gg{font-size:38px}
+body.beamer blockquote.gg small{font-size:22px}
+body.beamer dl.begriffe{font-size:30px}
+body.beamer th,body.beamer td{font-size:28px}
+body.beamer .loes td{font-size:24px}
+body.beamer td.leer{height:100px}
+body.beamer .brow{grid-template-columns:200px 1fr 260px}
+body.beamer .brow .val{font-size:24px}
+body.beamer .track{height:44px}
+body.beamer .legend{font-size:22px}
+body.beamer .zq{grid-template-columns:1fr 1fr;column-gap:36px}
+body.beamer .qrow{grid-template-columns:1fr;border-top:3px solid var(--ink)}
+body.beamer .qrow:nth-child(-n+2){border-top:0}
+body.beamer .qrow p{font-size:24px}
+body.beamer .qrow{padding:8px 0}
+body.beamer .choices button{font-size:22px;min-height:56px}
+body.beamer .fb{font-size:22px}
+body.beamer .big{font-size:150px;min-height:200px}
+body.beamer .big.partei{font-size:96px}
+body.beamer .los h4{font-size:36px}
+body.beamer .zuteil li{font-size:30px}
+body.beamer .btn{font-size:26px;min-height:68px}
+body.beamer .hinweis{font-size:20px}
+body.beamer summary{display:none}
+body.beamer details>*:not(summary){display:block}
+body.beamer .plusbox{font-size:32px}
+body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;gap:14px;padding:10px 18px;background:var(--ink);color:#fff}
+.bbar .pos{flex:1;text-align:center;font-family:var(--head);font-weight:800;font-size:20px}
+.bbar button{font:inherit;font-weight:700;min-height:54px;padding:6px 26px;border:3px solid #fff;background:var(--ink);color:#fff;cursor:pointer}
+.bbar button.go{background:var(--hi);color:var(--ink);border-color:var(--hi)}
+.bbar button[disabled]{opacity:.35;cursor:default}
+@media (max-width:640px){.brow{grid-template-columns:90px 1fr}.brow .val{grid-column:1 / -1;margin-top:-4px}.qrow{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -130,7 +200,8 @@ input[type=number]{font:inherit;width:70px;min-height:44px;padding:4px 8px;borde
 
 <!-- START -->
 <section class="view" id="v-start">
-  <header class="hero">
+  <header class="titel">
+    <span class="ribbon">Landtagswahl NRW · 25. April 2027</span>
     <h1>Parteien und die Landtagswahl 2027</h1>
     <p class="sub">Sozialwissenschaften EF · Buchkapitel 5</p>
   </header>
@@ -148,7 +219,7 @@ input[type=number]{font:inherit;width:70px;min-height:44px;padding:4px 8px;borde
       <li>Alle Parteien bekommen dieselben Aufgaben und dieselben Kriterien.</li>
       <li>Wir arbeiten mit den Originalprogrammen der Parteien, nicht mit Meinungen über sie.</li>
       <li>Du darfst am Ende begründet urteilen. „Gefällt mir“ oder „gefällt mir nicht“ reicht nicht, ein Grund gehört dazu.</li>
-      <li>Antworten schreibst du ins Heft. Die Selbsttests auf dieser Seite zeigen dir sofort, was stimmt.</li>
+      <li>Antworten schreibst du ins Heft.</li>
     </ol>
   </div>
 
@@ -163,212 +234,252 @@ input[type=number]{font:inherit;width:70px;min-height:44px;padding:4px 8px;borde
 
 <!-- STUNDE 1 -->
 <section class="view" id="v-stunde-1" hidden>
-  <header class="hero">
-    <h1>Stunde 1: Was sind Parteien?</h1>
-    <p class="sub">Grundlagen und die Landtagswahl im Überblick</p>
-  </header>
-  <div class="leit">Was tun Parteien eigentlich, und warum steht das im Grundgesetz?</div>
+  <div class="sl">
+    <header class="titel">
+      <span class="ribbon">Stunde 1</span>
+      <h1>Was sind Parteien?</h1>
+      <p class="sub">Grundlagen und die Landtagswahl im Überblick</p>
+    </header>
+    <div class="leit">Was tun Parteien eigentlich, und warum steht das im Grundgesetz?</div>
+    <button class="btn hi btn-beamer" data-beamer="stunde-1">▶ Beamer-Ansicht starten</button>
+  </div>
 
   <div class="card">
-    <h3><span class="tag">Schritt 1</span>Was weißt du schon?</h3>
-    <p>Parteien begegnen dir in Wahlkampfplakaten, Nachrichten und Gesprächen. Bevor wir sie genau untersuchen, sammeln wir euer Vorwissen.</p>
-    <div class="auf">
-      <h4>Aufgabe</h4>
-      <ol>
-        <li>Schreibe ins Heft auf, welche Parteien du kennst und was dir zu Parteien einfällt.</li>
-        <li>Schlage Buch S. 158 auf. Beschreibe die linke Karikatur in zwei Sätzen: Was wird an Parteien kritisiert?</li>
-      </ol>
+    <h3><span class="kreis">1</span>Was weißt du schon?</h3>
+    <div class="sl">
+      <p>Parteien begegnen dir in Wahlkampfplakaten, Nachrichten und Gesprächen. Bevor wir sie genau untersuchen, sammeln wir euer Vorwissen.</p>
+      <div class="auf">
+        <h4>Aufgabe</h4>
+        <ol>
+          <li>Schreibe ins Heft auf, welche Parteien du kennst und was dir zu Parteien einfällt.</li>
+          <li>Schlage Buch S. 158 auf. Beschreibe die linke Karikatur in zwei Sätzen: Was wird an Parteien kritisiert?</li>
+        </ol>
+      </div>
     </div>
   </div>
 
   <div class="card">
-    <h3><span class="tag">Schritt 2</span>Parteien im Grundgesetz</h3>
-    <blockquote class="gg">„Die Parteien wirken bei der politischen Willensbildung des Volkes mit. Ihre Gründung ist frei. Ihre innere Ordnung muss demokratischen Grundsätzen entsprechen.“<small>Grundgesetz, Artikel 21 Absatz 1 (Auszug)</small></blockquote>
-    <p>Parteien sind also Teil des politischen Systems. Sie verbinden die Bevölkerung mit Parlament und Regierung. Dafür erfüllen sie vier Aufgaben:</p>
-    <dl class="begriffe">
-      <dt>Interessen bündeln</dt><dd>Viele einzelne Wünsche werden gesammelt und zu gemeinsamen Forderungen zusammengefasst.</dd>
-      <dt>Ziele und Programme entwickeln</dt><dd>Die Partei legt fest, was sie politisch erreichen will.</dd>
-      <dt>Personal auswählen</dt><dd>Die Partei stellt Kandidatinnen und Kandidaten für Wahlen auf.</dd>
-      <dt>Regierung tragen oder kontrollieren</dt><dd>Parteien mit Mehrheit bilden die Regierung, die anderen kontrollieren sie als Opposition.</dd>
-    </dl>
-    <div class="auf">
-      <h4>Aufgabe</h4>
-      <ol>
-        <li>Erkläre mit dem Schaubild auf S. 162 („Aufgaben der Parteien in Deutschland“) in vier Sätzen, was Parteien zwischen Bevölkerung und Regierung tun.</li>
-        <li>Prüfe dich: Welche Aufgabe passt?</li>
-      </ol>
+    <h3><span class="kreis">2</span>Parteien im Grundgesetz</h3>
+    <div class="sl">
+      <blockquote class="gg">„Die Parteien wirken bei der politischen Willensbildung des Volkes mit. Ihre Gründung ist frei. Ihre innere Ordnung muss demokratischen Grundsätzen entsprechen.“<small>Grundgesetz, Artikel 21 Absatz 1 (Auszug)</small></blockquote>
+      <p>Parteien verbinden die Bevölkerung mit Parlament und Regierung. Dafür erfüllen sie vier Aufgaben:</p>
+      <dl class="begriffe">
+        <dt>Interessen bündeln</dt><dd>Viele einzelne Wünsche werden gesammelt und zu gemeinsamen Forderungen zusammengefasst.</dd>
+        <dt>Ziele und Programme entwickeln</dt><dd>Die Partei legt fest, was sie politisch erreichen will.</dd>
+        <dt>Personal auswählen</dt><dd>Die Partei stellt Kandidatinnen und Kandidaten für Wahlen auf.</dd>
+        <dt>Regierung tragen oder kontrollieren</dt><dd>Parteien mit Mehrheit bilden die Regierung, die anderen kontrollieren sie als Opposition.</dd>
+      </dl>
     </div>
-    <div class="quiz" id="q-funktion"></div>
+    <div class="sl">
+      <div class="auf">
+        <h4>Aufgabe</h4>
+        <ol>
+          <li>Erkläre mit dem Schaubild auf S. 162 („Aufgaben der Parteien in Deutschland“) in vier Sätzen, was Parteien zwischen Bevölkerung und Regierung tun.</li>
+          <li>Stell dir vor, Schülerinnen und Schüler gründen eine neue Partei „Schule jetzt“. Nenne für jede der vier Aufgaben eine konkrete Handlung, die sie in den ersten sechs Monaten erledigen müsste.</li>
+        </ol>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <h3><span class="tag">Schritt 3</span>Rechts, links und die Farben</h3>
-    <p>„Links“ und „rechts“ kennst du aus den Nachrichten. Die Begriffe stammen aus dem Jahr 1789 und beschreiben nur eine grobe Richtung. Parteien haben außerdem feste Farben, die sich über die Zeit eingebürgert haben.</p>
-    <div class="auf">
-      <h4>Aufgabe</h4>
-      <ol>
-        <li>Lies im Buch S. 163, M5a. Erkläre in zwei Sätzen, woher „links“ und „rechts“ kommen.</li>
-        <li>Lies M5b. Suche zwei Parteien aus, die du kennst, und erkläre, warum sie ihre Farbe haben.</li>
-        <li>Warum ist eine Einordnung auf einer Linie von „links“ nach „rechts“ nur eine Orientierung? Gib einen Grund an.</li>
-      </ol>
+    <h3><span class="kreis">3</span>Rechts, links und die Farben</h3>
+    <div class="sl">
+      <p>„Links“ und „rechts“ kennst du aus den Nachrichten. Die Begriffe stammen aus dem Jahr 1789 und beschreiben nur eine grobe Richtung. Parteien haben außerdem feste Farben, die sich über die Zeit eingebürgert haben.</p>
+      <p>Eine Partei kann bei Wirtschaft eher in die eine Richtung neigen und bei Gesellschaftsthemen in die andere. Eine einzige Linie kann das nicht zeigen.</p>
     </div>
-    <details><summary>Hilfe</summary><p>Eine Partei kann bei Wirtschaft eher in die eine Richtung neigen und bei Gesellschaftsthemen in die andere. Eine einzige Linie kann das nicht zeigen.</p></details>
+    <div class="sl">
+      <div class="auf">
+        <h4>Aufgabe</h4>
+        <ol>
+          <li>Lies im Buch S. 163, M5a. Erkläre in zwei Sätzen, woher „links“ und „rechts“ kommen.</li>
+          <li>Lies M5b. Suche zwei Parteien aus, die du kennst, und erkläre, warum sie ihre Farbe haben.</li>
+          <li>Warum ist eine Einordnung auf einer Linie von „links“ nach „rechts“ nur eine Orientierung? Gib einen Grund an.</li>
+        </ol>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <h3><span class="tag">Schritt 4</span>Die Landtagswahl 2027</h3>
-    <div class="fact">
-      <div><b>25.04.2027</b><span>Wahltag</span></div>
-      <div><b>ab 16</b><span>Wahlalter, 2025 per Verfassungsänderung gesenkt</span></div>
-      <div><b>195</b><span>Sitze im Landtag seit 2022</span></div>
+    <h3><span class="kreis">4</span>Die Landtagswahl 2027</h3>
+    <div class="sl">
+      <div class="fact">
+        <div><b>25.04.2027</b><span>Wahltag</span></div>
+        <div><b>ab 16</b><span>Wahlalter, 2025 per Verfassungsänderung gesenkt</span></div>
+        <div><b>195</b><span>Sitze im Landtag seit 2022</span></div>
+      </div>
+      <p>Seit 2022 regiert in NRW eine Koalition aus CDU und Grünen. Im Landtag sitzen außerdem SPD, FDP und AfD. Bei Kommunalwahlen in NRW gilt das Wahlalter 16 schon länger, für den Landtag ist es neu. Wer selbst Abgeordneter werden will, muss weiterhin volljährig sein.</p>
     </div>
-    <p>Seit 2022 regiert in NRW eine Koalition aus CDU und Grünen. Im Landtag sitzen außerdem SPD, FDP und AfD. Bei Kommunalwahlen in NRW gilt das Wahlalter 16 schon länger, für den Landtag ist es neu. Wer selbst Abgeordneter werden will, muss weiterhin volljährig sein.</p>
-    <div class="auf">
-      <h4>Aufgabe</h4>
-      <ol>
-        <li>Entscheide bei jeder Aussage, ob sie wahr oder falsch ist, und lies die Rückmeldung.</li>
-      </ol>
+    <div class="sl">
+      <div class="auf">
+        <h4>Aufgabe</h4>
+        <ol>
+          <li>Sammle je zwei Argumente, die für und gegen ein Wahlalter von 16 bei Landtagswahlen sprechen.</li>
+          <li>Welches Mindestalter hältst du für richtig? Begründe in drei Sätzen.</li>
+        </ol>
+      </div>
     </div>
-    <div class="quiz" id="q-wahl"></div>
   </div>
 
-  <div class="nav-next"><a href="#start">← Start</a><a href="#stunde-2">Weiter zu Stunde 2 →</a></div>
+  <div class="nav-next btn-beamer"><a href="#start">← Start</a><a href="#stunde-2">Weiter zu Stunde 2 →</a></div>
 </section>
 
 <!-- STUNDE 2 -->
 <section class="view" id="v-stunde-2" hidden>
-  <header class="hero">
-    <h1>Stunde 2: Wofür stehen Parteien?</h1>
-    <p class="sub">Weltanschauungen, Wahlergebnis 2022 und Zuständigkeiten</p>
-  </header>
-  <div class="leit">Welche Ideen stehen hinter Parteien, und worüber entscheidet der Landtag überhaupt?</div>
+  <div class="sl">
+    <header class="titel">
+      <span class="ribbon">Stunde 2</span>
+      <h1>Wofür stehen Parteien?</h1>
+      <p class="sub">Weltanschauungen, Wahlergebnis 2022 und Zuständigkeiten</p>
+    </header>
+    <div class="leit">Welche Ideen stehen hinter Parteien, und worüber entscheidet der Landtag überhaupt?</div>
+    <button class="btn hi btn-beamer" data-beamer="stunde-2">▶ Beamer-Ansicht starten</button>
+  </div>
 
   <div class="card">
-    <h3><span class="tag">Schritt 1</span>Drei große Weltanschauungen</h3>
-    <p>Hinter Parteiprogrammen stehen Grundideen davon, wie eine Gesellschaft sein soll. Drei davon sind besonders wichtig: Konservatismus, Liberalismus und Sozialismus.</p>
-    <div class="auf">
-      <h4>Aufgabe (Partnerarbeit)</h4>
-      <ol>
-        <li>Lest im Buch S. 176, M15a bis c.</li>
-        <li>Zeichnet die Tabelle ins Heft und füllt sie mit Stichworten aus.</li>
-      </ol>
-    </div>
-    <div class="tabelle"><table>
-      <thead><tr><th></th><th>Konservatismus</th><th>Liberalismus</th><th>Sozialismus</th></tr></thead>
-      <tbody>
-        <tr><th>Grundidee</th><td class="leer"></td><td class="leer"></td><td class="leer"></td></tr>
-        <tr><th>Wichtigster Wert</th><td class="leer"></td><td class="leer"></td><td class="leer"></td></tr>
-        <tr><th>Haltung zu Veränderung</th><td class="leer"></td><td class="leer"></td><td class="leer"></td></tr>
-      </tbody>
-    </table></div>
-    <details>
-      <summary>Vergleiche mit einem Vorschlag</summary>
-      <div class="tabelle"><table class="loes">
-        <thead><tr><th></th><th>Konservatismus</th><th>Liberalismus</th><th>Sozialismus</th></tr></thead>
-        <tbody>
-          <tr><th>Grundidee</th><td>Bewährte Werte und Ordnungen wie Familie, Religion und Eigentum bewahren.</td><td>Das Individuum und seine Selbstbestimmung stehen im Mittelpunkt. Der Staat hält sich zurück.</td><td>Lebensbedingungen verbessern, vor allem für Arbeiterinnen und Arbeiter, durch Veränderung von Wirtschaft und Gesellschaft.</td></tr>
-          <tr><th>Wichtigster Wert</th><td>Bewahren, Ordnung. Eigentum und Freiheit gehören zusammen.</td><td>Freiheit, Bürger- und Menschenrechte.</td><td>Gleichheit und Solidarität.</td></tr>
-          <tr><th>Haltung zu Veränderung</th><td>Reformen nur vorsichtig und langsam, skeptisch gegenüber dem Zeitgeist.</td><td>Märkte frei, der Staat greift nur ein, wo nötig. Sozialliberale wollen Härten ausgleichen.</td><td>Revolutionär (Umsturz) oder demokratisch (Reformen auf Grundlage der Demokratie).</td></tr>
-        </tbody>
-      </table></div>
-    </details>
-    <details><summary>Wörter erklärt</summary>
+    <h3><span class="kreis">1</span>Drei große Weltanschauungen</h3>
+    <div class="sl">
+      <p>Hinter Parteiprogrammen stehen Grundideen davon, wie eine Gesellschaft sein soll. Drei davon sind besonders wichtig: Konservatismus, Liberalismus und Sozialismus.</p>
       <dl class="begriffe">
         <dt>konservieren</dt><dd>bewahren, erhalten</dd>
         <dt>Individuum</dt><dd>der einzelne Mensch</dd>
         <dt>Solidarität</dt><dd>Zusammenhalt, füreinander einstehen</dd>
       </dl>
-    </details>
-    <div class="plusbox"><h4><span class="tag plus">Plus</span> bei Zeit</h4><p>Keine Partei passt genau in eine Schublade. Überlege, warum Parteien oft Ideen aus mehreren Weltanschauungen verbinden.</p></div>
+    </div>
+    <div class="sl">
+      <div class="auf">
+        <h4>Aufgabe (Partnerarbeit)</h4>
+        <ol>
+          <li>Lest im Buch S. 176, M15a bis c.</li>
+          <li>Zeichnet die Tabelle ins Heft und füllt sie mit Stichworten aus.</li>
+        </ol>
+      </div>
+      <div class="tabelle"><table>
+        <thead><tr><th></th><th>Konservatismus</th><th>Liberalismus</th><th>Sozialismus</th></tr></thead>
+        <tbody>
+          <tr><th>Grundidee</th><td class="leer"></td><td class="leer"></td><td class="leer"></td></tr>
+          <tr><th>Wichtigster Wert</th><td class="leer"></td><td class="leer"></td><td class="leer"></td></tr>
+          <tr><th>Haltung zu Veränderung</th><td class="leer"></td><td class="leer"></td><td class="leer"></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="sl">
+      <details>
+        <summary>Vergleiche mit einem Vorschlag</summary>
+        <div class="tabelle"><table class="loes">
+          <thead><tr><th></th><th>Konservatismus</th><th>Liberalismus</th><th>Sozialismus</th></tr></thead>
+          <tbody>
+            <tr><th>Grundidee</th><td>Bewährte Werte und Ordnungen wie Familie, Religion und Eigentum bewahren.</td><td>Das Individuum und seine Selbstbestimmung stehen im Mittelpunkt. Der Staat hält sich zurück.</td><td>Lebensbedingungen verbessern, vor allem für Arbeiterinnen und Arbeiter, durch Veränderung von Wirtschaft und Gesellschaft.</td></tr>
+            <tr><th>Wichtigster Wert</th><td>Bewahren, Ordnung. Eigentum und Freiheit gehören zusammen.</td><td>Freiheit, Bürger- und Menschenrechte.</td><td>Gleichheit und Solidarität.</td></tr>
+            <tr><th>Haltung zu Veränderung</th><td>Reformen nur vorsichtig und langsam, skeptisch gegenüber dem Zeitgeist.</td><td>Märkte frei, der Staat greift nur ein, wo nötig. Sozialliberale wollen Härten ausgleichen.</td><td>Revolutionär (Umsturz) oder demokratisch (Reformen auf Grundlage der Demokratie).</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </div>
+    <div class="sl">
+      <div class="plusbox"><h4>Plus</h4><p>Keine Partei passt genau in eine Schublade. Überlege, warum Parteien oft Ideen aus mehreren Weltanschauungen verbinden.</p></div>
+    </div>
   </div>
 
   <div class="card">
-    <h3><span class="tag">Schritt 2</span>Wie hat NRW 2022 gewählt?</h3>
-    <p>Bei der Landtagswahl am 15. Mai 2022 erhielten die Parteien diese Zweitstimmen. Der Landtag hat mindestens 181 Sitze, 2022 waren es 195 (durch Überhang- und Ausgleichsmandate). Nur Parteien mit mindestens 5 Prozent ziehen in den Landtag ein. Das ist die Fünf-Prozent-Hürde.</p>
-    <div class="bars" id="bars" role="img" aria-label="Balkendiagramm der Zweitstimmen bei der Landtagswahl NRW 2022 mit Fünf-Prozent-Hürde"></div>
-    <p class="legend"><i></i>Fünf-Prozent-Hürde. Quelle: Landeswahlleiter NRW, amtliches Endergebnis 2022.</p>
-    <div class="auf">
-      <h4>Aufgabe</h4>
-      <ol>
-        <li>Welche Parteien sind 2022 in den Landtag gekommen, welche nicht? Nenne die Prozentwerte.</li>
-        <li>FDP und AfD haben knapp über der Hürde je 12 Sitze bekommen. Erkläre, was die Fünf-Prozent-Hürde bewirkt.</li>
-        <li>Lies M12 auf S. 169 und erkläre in einem Satz, was ein „fluides Parteiensystem“ ist.</li>
-      </ol>
-    </div>
-    <details><summary>Wörter erklärt</summary>
+    <h3><span class="kreis">2</span>Wie hat NRW 2022 gewählt?</h3>
+    <div class="sl">
+      <p>Bei der Landtagswahl am 15. Mai 2022 erhielten die Parteien unterschiedlich viele Zweitstimmen. Nur Parteien mit mindestens 5 Prozent ziehen in den Landtag ein. Das ist die Fünf-Prozent-Hürde.</p>
+      <p>Der Landtag hat mindestens 181 Sitze, 2022 waren es 195 (durch Überhang- und Ausgleichsmandate).</p>
       <dl class="begriffe">
         <dt>fluid</dt><dd>flüssig, beweglich</dd>
         <dt>Volatilität</dt><dd>Schwankung, hier: Wählerinnen und Wähler wechseln häufiger die Partei</dd>
         <dt>Zweitstimme</dt><dd>Stimme für eine Partei. Sie entscheidet über die Sitzverteilung im Landtag.</dd>
       </dl>
-    </details>
+    </div>
+    <div class="sl">
+      <div class="bars" id="bars" role="img" aria-label="Balkendiagramm der Zweitstimmen bei der Landtagswahl NRW 2022 mit Fünf-Prozent-Hürde"></div>
+      <p class="legend"><i></i>Fünf-Prozent-Hürde. Quelle: Landeswahlleiter NRW, amtliches Endergebnis 2022.</p>
+      <div class="auf">
+        <h4>Aufgabe</h4>
+        <ol>
+          <li>Welche Parteien sind 2022 in den Landtag gekommen, welche nicht? Nenne die Prozentwerte.</li>
+          <li>FDP und AfD haben knapp über der Hürde je 12 Sitze bekommen. Erkläre, was die Fünf-Prozent-Hürde bewirkt.</li>
+          <li>Lies M12 auf S. 169 und erkläre in einem Satz, was ein „fluides Parteiensystem“ ist.</li>
+        </ol>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <h3><span class="tag">Schritt 3</span>Land oder Bund?</h3>
-    <p>Wer den Landtag wählt, wählt Politik für NRW. Viele Themen aus Wahlprogrammen entscheidet aber der Bund. Das merken wir uns für die Gruppenarbeit.</p>
-    <div class="auf">
-      <h4>Aufgabe</h4>
-      <ol>
-        <li>Entscheide bei jedem Thema, wer zuständig ist: das Land NRW oder der Bund. Lies danach die Begründung.</li>
-      </ol>
+    <h3><span class="kreis">3</span>Land oder Bund?</h3>
+    <div class="sl">
+      <p>Wer den Landtag wählt, wählt Politik für NRW. Viele Themen aus Wahlprogrammen entscheidet aber der Bund, oder beide gemeinsam. Das merken wir uns für die Gruppenarbeit.</p>
     </div>
-    <div class="quiz" id="q-zustaendig"></div>
-    <div class="plusbox"><h4><span class="tag plus">Plus</span> bei Zeit</h4><p>Beim Klimaschutz reden Bund und Land mit. Finde heraus, was das Land NRW dazu beitragen kann.</p></div>
+    <div class="sl">
+      <div class="auf">
+        <h4>Aufgabe</h4>
+        <ol>
+          <li>Entscheide bei jedem Thema, wer zuständig ist: das Land NRW, der Bund oder beide. Lies danach die Begründung.</li>
+          <li>Wähle zwei Themen aus und schreibe auf, woran du die Zuständigkeit erkannt hast.</li>
+        </ol>
+      </div>
+      <div class="zq" id="q-zustaendig"></div>
+    </div>
+    <div class="sl">
+      <div class="plusbox"><h4>Plus</h4><p>Beim Klimaschutz reden Bund und Land mit. Finde heraus, was das Land NRW dazu beitragen kann.</p></div>
+    </div>
   </div>
 
   <div class="card">
-    <h3><span class="tag">Schritt 4</span>Gruppen und Parteien auslosen</h3>
-    <p>Nach den Ferien untersucht jede Gruppe eine Partei. Wir lösen aus: erst eure Gruppennummer, dann die Partei der Gruppe. Wir betrachten die fünf Parteien im jetzigen Landtag und zusätzlich Die Linke. Sie ist 2022 mit 2,1 Prozent nicht eingezogen, liegt aber in aktuellen Umfragen deutlich über 5 Prozent.</p>
-    <div class="los">
-      <div>
-        <h4>1. Gruppennummer ziehen</h4>
-        <label for="anzahl">Anzahl Schülerinnen und Schüler:</label>
-        <input type="number" id="anzahl" value="21" min="6" max="40">
-        <div class="big" id="nr" aria-live="polite">?</div>
-        <div class="row">
-          <button class="btn" id="ziehNr">Nummer ziehen</button>
-          <button class="btn sek" id="resetNr">Neu mischen</button>
+    <h3><span class="kreis">4</span>Gruppen und Parteien auslosen</h3>
+    <div class="sl">
+      <p>Nach den Ferien untersucht jede Gruppe eine Partei. Wir lösen aus: erst eure Gruppennummer, dann die Partei der Gruppe. Wir betrachten die fünf Parteien im jetzigen Landtag und zusätzlich Die Linke. Sie ist 2022 mit 2,1 Prozent nicht eingezogen, liegt aber in aktuellen Umfragen deutlich über 5 Prozent.</p>
+      <div class="los">
+        <div>
+          <h4>1. Gruppennummer ziehen</h4>
+          <label for="anzahl">Anzahl Schülerinnen und Schüler:</label>
+          <input type="number" id="anzahl" value="21" min="6" max="40">
+          <div class="big" id="nr" aria-live="polite">?</div>
+          <div class="row">
+            <button class="btn" id="ziehNr">Nummer ziehen</button>
+            <button class="btn sek" id="resetNr">Neu mischen</button>
+          </div>
+          <p class="hinweis" id="restNr"></p>
         </div>
-        <p class="hinweis" id="restNr"></p>
-      </div>
-      <div>
-        <h4>2. Partei für die Gruppe ziehen</h4>
-        <div class="big partei" id="par" aria-live="polite">?</div>
-        <div class="row">
-          <button class="btn" id="ziehPar">Partei für Gruppe 1 ziehen</button>
-          <button class="btn sek" id="resetPar">Neu auslosen</button>
+        <div>
+          <h4>2. Partei für die Gruppe ziehen</h4>
+          <div class="big partei" id="par" aria-live="polite">?</div>
+          <div class="row">
+            <button class="btn" id="ziehPar">Partei für Gruppe 1 ziehen</button>
+            <button class="btn sek" id="resetPar">Neu auslosen</button>
+          </div>
+          <ul class="zuteil" id="zuteil"></ul>
         </div>
-        <ul class="zuteil" id="zuteil"></ul>
       </div>
+      <p class="hinweis">Die Auslosung gilt nur auf dem Gerät, auf dem sie läuft. Das Ergebnis wird in der Stunde festgehalten.</p>
     </div>
-    <p class="hinweis">Die Auslosung gilt nur auf dem Gerät, auf dem sie läuft. Das Ergebnis wird in der Stunde festgehalten.</p>
-
-    <h3 style="margin-top:22px">So arbeitet ihr nach den Ferien (Vorschau)</h3>
-    <p>Jede Gruppe beantwortet für ihre Partei dieselben fünf Leitfragen. Die vollständige Gruppenaufgabe folgt.</p>
-    <div class="auf">
-      <h4>Leitfragen für jede Partei</h4>
-      <ol>
-        <li>Welche Grundwerte und welche Weltanschauung stehen hinter der Partei?</li>
-        <li>Welche drei Schwerpunkte setzt sie für NRW?</li>
-        <li>Welche dieser Forderungen kann das Land überhaupt umsetzen, welche der Bund?</li>
-        <li>Welche Forderung überzeugt euch, welche seht ihr skeptisch? Begründet nach Kriterien wie Wertebezug, Wirkung und Finanzierbarkeit.</li>
-        <li>Wie stellt ihr die Partei vor? Das Produkt wählt ihr selbst, zum Beispiel Plakat, Präsentation oder Erklärvideo.</li>
-      </ol>
+    <div class="sl">
+      <p>Nach den Ferien arbeitet jede Gruppe für ihre Partei mit denselben fünf Leitfragen. Die vollständige Gruppenaufgabe folgt.</p>
+      <div class="auf">
+        <h4>Leitfragen für jede Partei (Vorschau)</h4>
+        <ol>
+          <li>Welche Grundwerte und welche Weltanschauung stehen hinter der Partei?</li>
+          <li>Welche drei Schwerpunkte setzt sie für NRW?</li>
+          <li>Welche dieser Forderungen kann das Land überhaupt umsetzen, welche der Bund?</li>
+          <li>Welche Forderung überzeugt euch, welche seht ihr skeptisch? Begründet nach Kriterien wie Wertebezug, Wirkung und Finanzierbarkeit.</li>
+          <li>Wie stellt ihr die Partei vor? Das Produkt wählt ihr selbst, zum Beispiel Plakat, Präsentation oder Erklärvideo.</li>
+        </ol>
+      </div>
+      <p class="hinweis">Eine Anleitung zur Analyse von Wahlprogrammen findet ihr im Buch auf S. 179.</p>
     </div>
-    <p>Eine Anleitung zur Analyse von Wahlprogrammen findet ihr im Buch auf S. 179.</p>
   </div>
 
-  <div class="nav-next"><a href="#stunde-1">← Stunde 1</a><a href="#quellen">Quellen →</a></div>
+  <div class="nav-next btn-beamer"><a href="#stunde-1">← Stunde 1</a><a href="#quellen">Quellen →</a></div>
 </section>
 
 <!-- QUELLEN -->
 <section class="view" id="v-quellen" hidden>
-  <header class="hero">
+  <header class="titel">
+    <span class="ribbon">Nachweise</span>
     <h1>Quellen und Hinweise</h1>
     <p class="sub">Woher die Zahlen und Texte stammen</p>
   </header>
-  <ul class="quellen" style="padding-left:1.2em">
+  <ul class="quellen">
     <li>Sowi NRW Einführungsphase, Kapitel 5 (S. 158–191), C.C. Buchner, ISBN 978-3-661-72060-9.</li>
     <li>Grundgesetz für die Bundesrepublik Deutschland, Artikel 21: <a href="https://www.gesetze-im-internet.de/gg/art_21.html">gesetze-im-internet.de/gg/art_21.html</a></li>
     <li>Landeswahlleiter NRW: endgültiges amtliches Ergebnis der Landtagswahl 2022 (Zweitstimmen und Sitze): <a href="https://www.im.nrw/system/files/media/document/file/landtagswahl-2022-endgultige-amtliche-wahlergebnis.pdf">im.nrw.de</a></li>
@@ -385,16 +496,27 @@ input[type=number]{font:inherit;width:70px;min-height:44px;padding:4px 8px;borde
 
 </main>
 
+<div class="bbar" id="bbar">
+  <button type="button" id="bEnd">✕ Beenden</button>
+  <button type="button" id="bPrev">← Zurück</button>
+  <span class="pos" id="bPos"></span>
+  <button type="button" id="bNext" class="go">Weiter →</button>
+</div>
+
 <script>
 (function(){
-  /* Ansichten per Adresse: #start, #stunde-1, #stunde-2, #quellen */
   var views=['start','stunde-1','stunde-2','quellen'];
-  function show(){
+  var slides=[],idx=0,bview=null;
+
+  /* Adressen: #start, #stunde-1 ... und #b-stunde-1-3 für Beamer-Folie 3 */
+  function route(){
     var h=(location.hash||'').replace('#','');
+    var m=/^b-(stunde-[12])-(\d+)$/.exec(h);
+    if(m){beamer(m[1],parseInt(m[2],10));return;}
+    document.body.classList.remove('beamer');
+    clearSlides();
     if(views.indexOf(h)<0)h='start';
-    views.forEach(function(v){
-      document.getElementById('v-'+v).hidden=(v!==h);
-    });
+    views.forEach(function(v){var s=document.getElementById('v-'+v);s.hidden=(v!==h);s.classList.remove('cur');});
     var links=document.querySelectorAll('#nav a');
     for(var i=0;i<links.length;i++){
       if(links[i].getAttribute('data-v')===h)links[i].setAttribute('aria-current','page');
@@ -402,10 +524,43 @@ input[type=number]{font:inherit;width:70px;min-height:44px;padding:4px 8px;borde
     }
     window.scrollTo(0,0);
   }
-  window.addEventListener('hashchange',show);
-  show();
+  function clearSlides(){
+    var a=document.querySelectorAll('.sl.act,.card.cur');
+    for(var i=0;i<a.length;i++)a[i].classList.remove('act','cur');
+    var d=document.querySelectorAll('details[data-bopen]');
+    for(var j=0;j<d.length;j++){d[j].open=false;d[j].removeAttribute('data-bopen');}
+  }
+  function beamer(v,i){
+    document.body.classList.add('beamer');
+    clearSlides();
+    views.forEach(function(x){var s=document.getElementById('v-'+x);s.hidden=(x!==v);s.classList.toggle('cur',x===v);});
+    bview=v;
+    slides=Array.prototype.slice.call(document.querySelectorAll('#v-'+v+' .sl'));
+    idx=Math.max(0,Math.min(i,slides.length-1));
+    var s=slides[idx];s.classList.add('act');
+    var card=s.closest('.card');if(card)card.classList.add('cur');
+    var d=s.querySelectorAll('details');
+    for(var k=0;k<d.length;k++){d[k].open=true;d[k].setAttribute('data-bopen','1');}
+    document.getElementById('bPos').textContent=(v==='stunde-1'?'Stunde 1':'Stunde 2')+' · Folie '+(idx+1)+' von '+slides.length;
+    document.getElementById('bPrev').disabled=idx===0;
+    document.getElementById('bNext').disabled=idx===slides.length-1;
+    window.scrollTo(0,0);
+  }
+  function go(n){location.hash='b-'+bview+'-'+n;}
+  document.getElementById('bNext').addEventListener('click',function(){if(idx<slides.length-1)go(idx+1);});
+  document.getElementById('bPrev').addEventListener('click',function(){if(idx>0)go(idx-1);});
+  document.getElementById('bEnd').addEventListener('click',function(){location.hash=bview;});
+  var bs=document.querySelectorAll('[data-beamer]');
+  for(var b=0;b<bs.length;b++)bs[b].addEventListener('click',function(e){location.hash='b-'+e.currentTarget.getAttribute('data-beamer')+'-0';});
+  document.addEventListener('keydown',function(e){
+    if(!document.body.classList.contains('beamer'))return;
+    var t=e.target;if(t&&t.closest&&t.closest('input,textarea,[contenteditable="true"]'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){if(idx<slides.length-1)go(idx+1);e.preventDefault();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){if(idx>0)go(idx-1);e.preventDefault();}
+  });
+  window.addEventListener('hashchange',route);
 
-  /* Selbsttests mit sofortiger Rückmeldung */
+  /* Auswahlaufgabe mit Rückmeldung */
   function quiz(id,items){
     var box=document.getElementById(id);
     items.forEach(function(it,i){
@@ -432,31 +587,16 @@ input[type=number]{font:inherit;width:70px;min-height:44px;padding:4px 8px;borde
       row.appendChild(p);row.appendChild(ch);row.appendChild(fb);box.appendChild(row);
     });
   }
-  var F=['Interessen bündeln','Ziele und Programme','Personal auswählen','Regierung tragen oder kontrollieren'];
-  quiz('q-funktion',[
-    {t:'Auf einem Parteitag beschließen die Mitglieder, welche Ziele die Partei in den nächsten Jahren verfolgen will.',o:F,a:1,w:'Ziele und Programme werden in der Partei festgelegt.'},
-    {t:'Die Partei stellt in jedem Wahlkreis eine Kandidatin oder einen Kandidaten für den Landtag auf.',o:F,a:2,w:'Parteien wählen Personal für Wahlen aus.'},
-    {t:'Wünsche von Eltern, Beschäftigten und Vereinen werden gesammelt und zu einer gemeinsamen Forderung zusammengefasst.',o:F,a:0,w:'Das nennt man Interessen bündeln.'},
-    {t:'Eine Fraktion im Landtag stellt Fragen an die Landesregierung und prüft ihre Entscheidungen.',o:F,a:3,w:'Die Opposition kontrolliert die Regierung. Die Regierungsparteien tragen sie.'}
-  ]);
-  var WF=['wahr','falsch'];
-  quiz('q-wahl',[
-    {t:'Parteien dürfen in Deutschland frei gegründet werden.',o:WF,a:0,w:'Das steht in Artikel 21 des Grundgesetzes.'},
-    {t:'Die innere Ordnung einer Partei muss demokratischen Grundsätzen entsprechen.',o:WF,a:0,w:'Auch dies regelt Artikel 21. Eine Partei muss also selbst demokratisch aufgebaut sein.'},
-    {t:'Parteien entscheiden allein, wer Abgeordnete oder Abgeordneter wird.',o:WF,a:1,w:'Parteien schlagen Kandidatinnen und Kandidaten vor. Gewählt wird durch die Wählerinnen und Wähler.'},
-    {t:'Bei der Landtagswahl am 25. April 2027 dürfen erstmals auch 16-Jährige wählen.',o:WF,a:0,w:'Die Verfassung von NRW wurde im Dezember 2025 entsprechend geändert.'},
-    {t:'Mit 16 Jahren kann man in NRW auch selbst als Abgeordnete oder Abgeordneter in den Landtag gewählt werden.',o:WF,a:1,w:'Das Wahlalter wurde gesenkt, wählbar bleiben aber nur Volljährige.'}
-  ]);
-  var LB=['Land NRW','Bund'];
+  var LB=['Land NRW','Bund','Beide'];
   quiz('q-zustaendig',[
     {t:'Lehrpläne und Schulgesetz für die Schulen in NRW',o:LB,a:0,w:'Bildung ist Sache der Länder.'},
-    {t:'Die Polizei, die auf NRWs Straßen im Einsatz ist',o:LB,a:0,w:'Das Polizeirecht regeln die Länder.'},
-    {t:'Die Bundeswehr',o:LB,a:1,w:'Verteidigung ist Bundessache.'},
-    {t:'Die Höhe des gesetzlichen Mindestlohns',o:LB,a:1,w:'Arbeits- und Sozialrecht ist überwiegend Bundessache.'},
-    {t:'Die Hochschulgesetze für die Universitäten in NRW',o:LB,a:0,w:'Die Hochschulen gehören zur Zuständigkeit der Länder.'},
     {t:'Die gesetzliche Rente',o:LB,a:1,w:'Die Rentenversicherung wird bundesweit geregelt.'},
-    {t:'Das Strafgesetzbuch',o:LB,a:1,w:'Das Strafrecht gilt bundesweit und wird vom Bund gemacht.'},
-    {t:'Rundfunk und der WDR',o:LB,a:0,w:'Rundfunk und Medien sind Länderthema, der WDR hat ein Landesgesetz.'}
+    {t:'Klimaschutz',o:LB,a:2,w:'Der Bund setzt Gesetze und Ziele, das Land macht eigene Klima- und Energiepolitik.'},
+    {t:'Die Höhe des gesetzlichen Mindestlohns',o:LB,a:1,w:'Arbeits- und Sozialrecht ist überwiegend Bundessache.'},
+    {t:'Die Polizei, die auf NRWs Straßen im Einsatz ist',o:LB,a:0,w:'Das Polizeirecht regeln die Länder.'},
+    {t:'Aufnahme und Unterbringung von Geflüchteten',o:LB,a:2,w:'Das Asylrecht macht der Bund, Land und Kommunen bringen die Menschen unter.'},
+    {t:'Die Hochschulgesetze für die Universitäten in NRW',o:LB,a:0,w:'Die Hochschulen gehören zur Zuständigkeit der Länder.'},
+    {t:'Die Bundeswehr',o:LB,a:1,w:'Verteidigung ist Bundessache.'}
   ]);
 
   /* Balkendiagramm: Landtagswahl 2022, Zweitstimmen in Prozent (Achse bis 40 %) */
@@ -479,15 +619,13 @@ input[type=number]{font:inherit;width:70px;min-height:44px;padding:4px 8px;borde
 
   /* Auslosung: Gruppennummern und Parteien, ohne Speicherung */
   var pool=[],ziel=6;
+  function zufall(n){return Math.floor(Math.random()*n);}
+  function rest(){document.getElementById('restNr').textContent='Noch '+pool.length+' Karten im Topf.';document.getElementById('ziehNr').disabled=pool.length===0;}
   function bauePool(){
     var n=parseInt(document.getElementById('anzahl').value,10)||21;
-    pool=[];
-    for(var i=0;i<n;i++)pool.push((i%ziel)+1);
-    document.getElementById('nr').textContent='?';
-    rest();
+    pool=[];for(var i=0;i<n;i++)pool.push((i%ziel)+1);
+    document.getElementById('nr').textContent='?';rest();
   }
-  function rest(){document.getElementById('restNr').textContent='Noch '+pool.length+' Karten im Topf.';document.getElementById('ziehNr').disabled=pool.length===0;}
-  function zufall(n){return Math.floor(Math.random()*n);}
   document.getElementById('ziehNr').addEventListener('click',function(){
     if(!pool.length)return;
     var i=zufall(pool.length);
@@ -500,25 +638,23 @@ input[type=number]{font:inherit;width:70px;min-height:44px;padding:4px 8px;borde
 
   var parteien=['CDU','SPD','Grüne','FDP','AfD','Die Linke'];
   var offen=[],gruppe=1,liste=document.getElementById('zuteil');
-  function neuPar(){
-    offen=parteien.slice();gruppe=1;liste.innerHTML='';
-    document.getElementById('par').textContent='?';
-    labelPar();
-  }
   function labelPar(){
     var b=document.getElementById('ziehPar');
     if(offen.length){b.textContent='Partei für Gruppe '+gruppe+' ziehen';b.disabled=false;}
     else{b.textContent='Alle Parteien vergeben';b.disabled=true;}
   }
+  function neuPar(){offen=parteien.slice();gruppe=1;liste.innerHTML='';document.getElementById('par').textContent='?';labelPar();}
   document.getElementById('ziehPar').addEventListener('click',function(){
     if(!offen.length)return;
-    var i=zufall(offen.length),p=offen.splice(i,1)[0];
+    var p=offen.splice(zufall(offen.length),1)[0];
     document.getElementById('par').textContent=p;
     var li=document.createElement('li');li.innerHTML='<span>Gruppe '+gruppe+'</span><b>'+p+'</b>';
     liste.appendChild(li);gruppe++;labelPar();
   });
   document.getElementById('resetPar').addEventListener('click',neuPar);
   neuPar();
+
+  route();
 })();
 </script>
 <script src="../../pen.js?v=20261210"></script>
