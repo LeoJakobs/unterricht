@@ -301,7 +301,7 @@ if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(siz
 
 /* Tafel: leere Karo-Seiten */
 var tafel=document.createElement('div');tafel.id='pz-tafel';tafel.hidden=true;
-tafel.innerHTML='<div id="pz-thead"><button type="button" id="pz-tclose" title="Tafel schließen (Esc)">✕ Schließen</button><button type="button" id="pz-tprev" title="Vorige Seite">‹</button><span class="pz-pg" id="pz-tpg">Seite 1 / 1</span><button type="button" id="pz-tnext" title="Nächste Seite">›</button><button type="button" id="pz-tnew" title="Neue leere Seite">+ Neue Seite</button><span id="pz-tbg" role="group" aria-label="Papier" style="display:inline-flex;gap:0;border:2px solid #D5DAEC;border-radius:12px;overflow:hidden;background:#fff"><button type="button" data-bg="k" title="Kariert" style="border:0;border-radius:0">▦ Kariert</button><button type="button" data-bg="l" title="Liniert" style="border:0;border-radius:0;border-left:2px solid #D5DAEC">☰ Liniert</button><button type="button" data-bg="n" title="Leer" style="border:0;border-radius:0;border-left:2px solid #D5DAEC">▢ Leer</button></span><button type="button" id="pz-tzoom" title="Zoom zurücksetzen (zwei Finger zum Zoomen, ein Finger zum Verschieben)">100 %</button><button type="button" id="pz-tsave" title="Diese Seite als Bild speichern">Als Bild speichern</button><span id="pz-tmsg" style="font-size:14px;color:#5B6178"></span></div>';
+tafel.innerHTML='<div id="pz-thead"><button type="button" id="pz-tclose" title="Tafel schließen (Esc)">✕ Schließen</button><button type="button" id="pz-tprev" title="Vorige Seite">‹</button><span class="pz-pg" id="pz-tpg">Seite 1 / 1</span><button type="button" id="pz-tnext" title="Nächste Seite">›</button><button type="button" id="pz-tnew" title="Neue leere Seite">+ Neue Seite</button><span id="pz-tbg" role="group" aria-label="Papier" style="display:inline-flex;gap:0;border:2px solid #D5DAEC;border-radius:12px;overflow:hidden;background:#fff"><button type="button" data-bg="k" title="Kariert" style="border:0;border-radius:0">▦ Kariert</button><button type="button" data-bg="l" title="Liniert" style="border:0;border-radius:0;border-left:2px solid #D5DAEC">☰ Liniert</button><button type="button" data-bg="n" title="Leer" style="border:0;border-radius:0;border-left:2px solid #D5DAEC">▢ Leer</button></span><button type="button" id="pz-tzoom" title="Zoom zurücksetzen (zwei Finger zum Zoomen, ein Finger zum Verschieben)">100 %</button><button type="button" id="pz-tsave" title="Diese Seite als Bild speichern">Als Bild</button><button type="button" id="pz-tpdf" title="Alle Seiten als PDF speichern (A4)">Als PDF</button><span id="pz-tmsg" style="font-size:14px;color:#5B6178"></span></div>';
 var tsv=mk('svg',{});tafel.appendChild(tsv);document.body.appendChild(tafel);
 var tw=mk('g',{},tsv),tv={z:1,x:0,y:0};
 var tbox=function(){return {left:tv.x,top:tv.y,width:0}};
@@ -326,6 +326,7 @@ document.getElementById('pz-tnew').onclick=function(){clearSel();var np=new Surf
 document.getElementById('pz-tbg').addEventListener('click',function(e){var b=e.target.closest('[data-bg]');if(!b)return;pages[pi].bg=b.dataset.bg;markDirty(pages[pi]);tview()});
 document.getElementById('pz-tzoom').onclick=function(){tv={z:1,x:0,y:0};tview()};
 document.getElementById('pz-tsave').onclick=function(){exportPage()};
+document.getElementById('pz-tpdf').onclick=function(){exportPDF()};
 showPage();tview();
 
 /* Tafel-Seite als PNG speichern (Inhalt mit Rand, Karo-Hintergrund) */
@@ -334,17 +335,42 @@ function saveBlob(blob,name,msg){
   if(d){await d.save({filename:name,data:blob});msg('Gespeichert.');return}}catch(e){if(e&&e.code==='declined'){msg('Abgebrochen.');return}}
   try{var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);msg('Gespeichert.')}
   catch(e){msg('Speichern hat nicht geklappt.')}})()}
-function exportPage(){var pg=pages[pi],m=document.getElementById('pz-tmsg');function msg(t){m.textContent=t;setTimeout(function(){m.textContent=''},3000)}
- if(!pg.strokes.length){msg('Die Seite ist leer.');return}
+function tmsg(t){var m=document.getElementById('pz-tmsg');m.textContent=t;clearTimeout(tmsg.t);tmsg.t=setTimeout(function(){m.textContent=''},3000)}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function exportPage(){var pg=pages[pi];if(!pg.strokes.length){tmsg('Die Seite ist leer.');return}
+ pageImg(pg,4000,function(c){if(!c){tmsg('Speichern hat nicht geklappt.');return}c.toBlob(function(b){saveBlob(b,'Tafel_'+today()+'_Seite'+(pi+1)+'.png',tmsg)},'image/png')})}
+/* Seite als Canvas (Inhalt mit Rand, Papier-Hintergrund); cb(canvas,breite) oder cb(null) */
+function pageImg(pg,maxPx,cb){
  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pg.strokes.forEach(function(s){s.pts.forEach(function(q){x0=Math.min(x0,q[0]-s.w);y0=Math.min(y0,q[1]-s.w);x1=Math.max(x1,q[0]+s.w);y1=Math.max(y1,q[1]+s.w)})});
  x0=Math.floor((x0-40)/28)*28;y0=Math.floor((y0-40)/28)*28;x1=Math.ceil((x1+40)/28)*28;y1=Math.ceil((y1+40)/28)*28;
- var W=x1-x0,H=y1-y0,S=Math.min(2,4000/Math.max(W,H));
+ var W=x1-x0,H=y1-y0,S=Math.min(2,maxPx/Math.max(W,H));
  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.round(W*S)+'" height="'+Math.round(H*S)+'" viewBox="'+x0+' '+y0+' '+W+' '+H+'"><defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c9dcec" stroke-width="1"/></pattern><pattern id="l" width="'+W+'" height="36" patternUnits="userSpaceOnUse"><path d="M0 0H'+W+'" fill="none" stroke="#b9cde3" stroke-width="1"/></pattern></defs><rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="#fff"/>'+(pg.bg==='n'?'':'<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="url(#'+(pg.bg==='l'?'l':'g')+')"/>')+
   pg.strokes.map(function(s){if(s.el.tagName==='image'){var u=s.el.getAttribute('href');if(!u||u.indexOf('data:')!==0)return '';return '<image x="'+s.el.getAttribute('x')+'" y="'+s.el.getAttribute('y')+'" width="'+s.el.getAttribute('width')+'" height="'+s.el.getAttribute('height')+'" preserveAspectRatio="xMidYMid meet" href="'+u+'"/>'}if(s.e){var c=s.el.cloneNode(true);c.removeAttribute('style');c.setAttribute('font-family',s.el.style.fontFamily||'sans-serif');if(s.el.style.fontWeight)c.setAttribute('font-weight',s.el.style.fontWeight);if(s.b===1)c.setAttribute('paint-order','stroke');return new XMLSerializer().serializeToString(c).replace(/ xmlns="[^"]*"/,'')}return '<path d="'+pathD(s.pts,s.l)+'" fill="none" stroke="'+s.c+'" stroke-width="'+s.w+'" stroke-linecap="round" stroke-linejoin="round"'+(s.m?' stroke-opacity="0.45"':'')+'/>'}).join('')+'</svg>';
- var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=Math.round(W*S);c.height=Math.round(H*S);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  c.toBlob(function(b){var d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');saveBlob(b,'Tafel_'+ds+'_Seite'+(pi+1)+'.png',msg)},'image/png')};
- img.onerror=function(){msg('Speichern hat nicht geklappt.')};
+ var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=Math.round(W*S);c.height=Math.round(H*S);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c,W)};
+ img.onerror=function(){cb(null)};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+/* Alle Tafel-Seiten als PDF (A4, eine Tafel-Seite pro PDF-Seite, ohne Bibliothek) */
+function exportPDF(){var ps=pages.filter(function(p){return p.strokes.length});if(!ps.length){tmsg('Die Tafel ist leer.');return}
+ var m=document.getElementById('pz-tmsg');m.textContent='PDF wird erstellt …';var out=[],k=0;
+ (function next(){if(k>=ps.length){var b;try{b=makePDF(out)}catch(e){tmsg('Speichern hat nicht geklappt.');return}saveBlob(b,'Tafel_'+today()+'.pdf',tmsg);return}
+  pageImg(ps[k++],2400,function(c,W){if(!c){tmsg('Speichern hat nicht geklappt.');return}
+   var u=c.toDataURL('image/jpeg',0.9),bs=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(bs.length);for(var i=0;i<bs.length;i++)a[i]=bs.charCodeAt(i);
+   out.push({d:a,w:c.width,h:c.height,W:W});c.width=c.height=1;setTimeout(next,0)})})()}
+function makePDF(imgs){var parts=[],len=0,offs=[];
+ function put(x){if(typeof x==='string'){var a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i)&255;x=a}parts.push(x);len+=x.length}
+ function obj(n,t){offs[n]=len;put(n+' 0 obj\n'+t+'\nendobj\n')}
+ put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+ var n=imgs.length,kids=[];for(var i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>');
+ imgs.forEach(function(im,i){var p=3+i*3,land=im.w>im.h,PW=land?841.89:595.28,PH=land?595.28:841.89,M=28,
+   k=Math.min((PW-2*M)/im.w,(PH-2*M)/im.h,0.75*im.W/im.w),w=im.w*k,h=im.h*k,x=(PW-w)/2,y=PH-M-h,
+   cs='q '+w.toFixed(2)+' 0 0 '+h.toFixed(2)+' '+x.toFixed(2)+' '+y.toFixed(2)+' cm /Im0 Do Q';
+  obj(p,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 '+(p+2)+' 0 R >> >> /Contents '+(p+1)+' 0 R >>');
+  obj(p+1,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+  offs[p+2]=len;put((p+2)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.d.length+' >>\nstream\n');put(im.d);put('\nendstream\nendobj\n')});
+ var N=3+n*3,sx=len,t='xref\n0 '+N+'\n0000000000 65535 f \n';for(var j=1;j<N;j++)t+=String(offs[j]).padStart(10,'0')+' 00000 n \n';
+ put(t+'trailer\n<< /Size '+N+' /Root 1 0 R >>\nstartxref\n'+sx+'\n%%EOF\n');
+ return new Blob(parts,{type:'application/pdf'})}
 
 /* Tafel: ein Finger verschiebt, zwei Finger zoomen; Mac: Scrollen verschiebt, Pinch/Strg+Scrollen zoomt */
 var tt={};
