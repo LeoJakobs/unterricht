@@ -416,7 +416,7 @@ var rg={};
 rul.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();
  /* Stift auf dem Lineal: an der Kante zeichnen */
  if(inkMode()&&(e.pointerType==='pen'||(e.pointerType==='mouse'&&rulHit(e)&&!e.target.closest('#pz-rrot')))){rul.setPointerCapture(e.pointerId);rg.draw=e.pointerId;down(e,!!ovHost());return}
- if(e.pointerType==='touch'&&penOn)return;rul.setPointerCapture(e.pointerId);rg[e.pointerId]=[e.clientX,e.clientY];
+ if(handOff(e))return;rul.setPointerCapture(e.pointerId);rg[e.pointerId]=[e.clientX,e.clientY];
  rg.rot=!!e.target.closest('#pz-rrot');rg.two=null});
 rul.addEventListener('pointermove',function(e){
  if(rg.draw===e.pointerId){moveEv(e);return}
@@ -485,7 +485,7 @@ function gdHit(e){if(!GD.on)return null;var p=gLocal(e),L=GD.L,H=GD.H,w=(st.mode
 var gg={};
 gd.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();
  if(inkMode()&&(e.pointerType==='pen'||(e.pointerType==='mouse'&&gdHit(e)&&!e.target.closest('#pz-grot')))){gd.setPointerCapture(e.pointerId);gg.draw=e.pointerId;down(e,!!ovHost());return}
- if(e.pointerType==='touch'&&penOn)return;gd.setPointerCapture(e.pointerId);gg[e.pointerId]=[e.clientX,e.clientY];gg.rot=!!e.target.closest('#pz-grot');gg.two=null});
+ if(handOff(e))return;gd.setPointerCapture(e.pointerId);gg[e.pointerId]=[e.clientX,e.clientY];gg.rot=!!e.target.closest('#pz-grot');gg.two=null});
 gd.addEventListener('pointermove',function(e){
  if(gg.draw===e.pointerId){moveEv(e);return}
  var o=gg[e.pointerId];if(!o)return;var ids=Object.keys(gg).filter(function(k){return /^\d+$/.test(k)});
@@ -547,7 +547,7 @@ function zArc(surf,s,a0,a1){var n=Math.max(1,Math.ceil(Math.abs(a1-a0)/1.5));for
 function zStart(){var surf=surfAt({clientX:ZK.cx,clientY:ZK.cy});if(!surf)return null;var t=ZK.a*Math.PI/180;
  var s=surf.make([surf.pt({clientX:ZK.cx+ZK.r*Math.cos(t),clientY:ZK.cy+ZK.r*Math.sin(t)})],COLORS[st.color][0],r1(st.pw*surf.unit()),0,2);return {surf:s?surf:null,s:s}}
 var zg=null,zLastTap=0;
-zk.addEventListener('pointerdown',function(e){var h=e.target.getAttribute&&e.target.getAttribute('data-z');if(!h)return;e.preventDefault();e.stopPropagation();
+zk.addEventListener('pointerdown',function(e){var h=e.target.getAttribute&&e.target.getAttribute('data-z');if(!h)return;if(handOff(e)){e.preventDefault();e.stopPropagation();return}e.preventDefault();e.stopPropagation();
  try{zk.setPointerCapture(e.pointerId)}catch(_){}
  zg={id:e.pointerId,h:h,x:e.clientX,y:e.clientY,
   /* Abstand zwischen Stiftspitze und Nadel/Mine merken: so springt nichts, wenn man den Anfasskreis nicht genau in der Mitte trifft */
@@ -581,13 +581,13 @@ var bv=blatt.querySelector('#pz-bv'),bvw={z:1,x:0,y:0},bOld=null;
 function bview(){bv.style.transform='translate('+bvw.x+'px,'+bvw.y+'px) scale('+bvw.z+')';document.getElementById('pz-bzoom').textContent=Math.round(bvw.z*100)+' %';if(sel)selBox();gScale()}
 function bzoom(nz,cx,cy){nz=Math.max(0.2,Math.min(6,nz));bvw.x=cx-(cx-bvw.x)/bvw.z*nz;bvw.y=cy-(cy-bvw.y)/bvw.z*nz;bvw.z=nz;bview()}
 function bfit(wide){var W=innerWidth,H=innerHeight,top=70;bvw.z=wide?(W-24)/794:Math.min((W-24)/794,(H-top-12)/1123);bvw.x=(W-794*bvw.z)/2;bvw.y=top;bview()}
-function openBlatt(s){if(!s||!s.wrap)return;clearSel();hidePaste();if(st.tafel)setTafel(false);
+function openBlatt(s){if(!s||!s.wrap)return;if(ed)edCommit();clearSel();hidePaste();if(st.tafel)setTafel(false);
  var src=s.wrap.querySelector('.sheet')||s.wrap.firstElementChild,cl=src.cloneNode(true);cl.classList.add('pz-clone');
  bv.className=s.wrap.className;
  bv.innerHTML='';bv.appendChild(cl);
  var ov=s.g.parentNode;bOld={s:s,ov:ov,box:s.box,m:st.mode,ph:panel.hidden};bv.appendChild(ov);s.box=function(){return bv.getBoundingClientRect()};
  st.blatt=s;blatt.hidden=false;if(st.mode==='off'||st.mode==='erase'&&false)st.mode='pen';openPanel();bfit(innerWidth<innerHeight);sync()}
-function closeBlatt(){if(!st.blatt)return;setTimeout(gScale,0);clearSel();hidePaste();var o=bOld;o.s.wrap.appendChild(o.ov);o.s.box=o.box;bv.innerHTML='';st.blatt=null;blatt.hidden=true;bOld=null;act=null;bt={};bt0=null;
+function closeBlatt(){if(!st.blatt)return;if(ed)edCommit();setTimeout(gScale,0);clearSel();hidePaste();var o=bOld;o.s.wrap.appendChild(o.ov);o.s.box=o.box;bv.innerHTML='';st.blatt=null;blatt.hidden=true;bOld=null;act=null;bt={};bt0=null;
  /* Modus von vorher wiederherstellen: war der Stift aus, ist er wieder aus und die Seite scrollt normal */
  if(o.m==='off'){st.mode='off';if(o.ph){panel.hidden=true;fab.setAttribute('aria-expanded','false')}}sync()}
 document.getElementById('pz-bclose').onclick=closeBlatt;
@@ -916,7 +916,7 @@ function liftAt(cx,cy){var s=surfAt({clientX:cx,clientY:cy});if(!s)return null;v
 function lpBegin(o,cx,cy){clearTimeout(o.lpT);o.menu=false;
  /* in eine bestehende Auswahl tippen: sofort ziehen */
  if(sel&&inSel({clientX:cx,clientY:cy})){o.lift={multi:1,x:cx,y:cy,dx:0,dy:0};return}
- o.lpT=setTimeout(function(){var h=liftAt(cx,cy);
+ o.lpT=setTimeout(function(){if(palm())return;var h=liftAt(cx,cy);
   if(h){o.lift={multi:1,x:cx,y:cy,dx:0,dy:0};clearSel();sel={items:[{s:h.s,list:[h.it]}]};addKids();selBox();return}
   /* freie Stelle: Menü zum Einfügen */
   o.menu=true;clearSel();showPaste(cx,cy,true)},LP)}
@@ -986,7 +986,7 @@ function smooth(a,ev){var x=ev.clientX,y=ev.clientY,t=ev.timeStamp||performance.
 function relax(s){var p=s.pts;if(p.length<5)return;for(var k=0;k<2;k++){var q=p.map(function(o){return o.slice()});
  for(var i=1;i<p.length-1;i++){q[i][0]=(p[i-1][0]+2*p[i][0]+p[i+1][0])/4;q[i][1]=(p[i-1][1]+2*p[i][1]+p[i+1][1])/4}p=q}s.pts=p}
 function up(e,onTafel){
- if(!act||act.id!==e.pointerId)return;var a=act;act=null;clearTimeout(a.holdT);if(st.mode==='laser')laserUp();
+ if(!act||act.id!==e.pointerId)return;var a=act;act=null;clearTimeout(a.holdT);if(st.mode==='laser'&&!a.touch)laserUp();
  var tap=a.moved<8&&(a.touch||performance.now()-a.t0<400);
  if(a.touch){if(lpEnd(a))return;if(tap&&!onTafel&&noteTap(e))return;if(tap&&!onTafel&&sel&&!inSel(e)){var u_=under(e);if(!(u_&&u_.closest(INTER))){clearSel();return}}if(tap&&!onTafel){if(st.mode==='text')textTap(e,false);else fireTap(e)}return}
  if(a.txt){if(tap&&!onTafel&&!a.txt.hit&&fireTap(e))return;if(tap)edOpen(a.txt.s,a.txt.hit,a.txt.x,a.txt.y);return}
@@ -1024,7 +1024,7 @@ function commit(a){var parts=[];
  if(a.s){parts.push({s:a.surf,add:a.s})}
  var m=[];a.gone.forEach(function(x){var f=m.filter(function(p){return p.s===x.s})[0];if(f)f.del=f.del.concat(x.l);else m.push({s:x.s,del:x.l.slice()})});parts=parts.concat(m);
  if(parts.length){push({parts:parts});parts.forEach(function(p){markDirty(p.s)})}}
-function cancel(e){if(st.mode==='laser')laserUp();if(act&&act.id===e.pointerId){if(act.touch)lpEnd(act);clearTimeout(act.holdT);lassoEnd();if(!act.touch&&!act.poly&&!act.drag)commit(act);act=null}}
+function cancel(e){if(act&&act.id===e.pointerId){if(st.mode==='laser'&&!act.touch)laserUp();if(act.touch)lpEnd(act);clearTimeout(act.holdT);lassoEnd();if(!act.touch&&!act.poly&&!act.drag)commit(act);act=null}}
 [[layer,false],[tafel,true],[blatt,true]].forEach(function(h){var el=h[0],t=h[1];
  el.addEventListener('pointerdown',function(e){if(t&&e.target.closest('#pz-thead,.pz-head'))return;down(e,t)});
  el.addEventListener('pointermove',moveEv);
@@ -1049,7 +1049,14 @@ tafel.addEventListener('touchmove',function(e){if(!e.target.closest('#pz-thead')
    und bleibt dort, bis die Hand abgehoben ist. Normales Finger-Wischen scrollt weiter nativ mit Schwung. */
 var PALM=1000,WRITE=4000,PALM_R=40,PALM_RW=30,PALM_SLOW=250,PALM_MOVE=8;
 var penT=-1e9,penOn=0,palmN=0,palmLock=null,palmG=0,palmUntil=0,tk={},gStart=null;
-function palm(){return penOn||palmG||performance.now()-penT<PALM}
+/* Stift gilt als aufliegend, bis pointerup kommt; geht das verloren (z. B. App-Wechsel), nach 5 s ohne Stift-Ereignis zurücksetzen */
+function penIsOn(){if(penOn&&performance.now()-penT>5000)penOn=0;return penOn}
+function palm(){return penIsOn()||palmG||performance.now()-penT<PALM}
+/* Finger an Lineal, Geodreieck oder Zirkel zählt nicht, solange der Stift aufliegt oder eine Hand erkannt ist */
+function handOff(e){return e.pointerType==='touch'&&(penIsOn()||palmG)}
+/* Berührung auf einem Werkzeug (Lineal, Geodreieck, Zirkel, Timer, Leiste, Auswahl, Textfeld): scrollt nie, also kein Handballen durch langsames Ziehen */
+function onTool(el){if(!el||!el.closest)return false;if(el.closest('#pz-ruler,#pz-geo,#pz-zirkel,#pz-timer,#pz-bar'))return true;
+ return [selH,selBar,pasteBar,edBox,edOpt].some(function(x){return x.contains(el)})}
 function palmTouches(){return palmN}
 function writing(){return performance.now()-penT<WRITE}
 function palmR(){return writing()?PALM_RW:PALM_R}
@@ -1066,10 +1073,14 @@ function markPalm(back){if(palmG)return;palmG=1;dropTouches();
  else if(!palmLock)palmLock=[scrollX,scrollY]}
 /* über Touch-Events zählen: beim nativen Scrollen bricht iOS die Pointer-Events der Hand ab, die Touch-Events laufen weiter */
 function palmCount(e){var n=0;for(var i=0;i<e.touches.length;i++)if(e.touches[i].touchType!=='stylus')n++;return n}
-addEventListener('touchstart',function(e){var before=palmN;palmN=palmCount(e);if(!before){gStart=[scrollX,scrollY];palmUntil=0}
+addEventListener('touchstart',function(e){var before=palmN,fresh=0;palmN=palmCount(e);
+ for(var j=0;j<e.changedTouches.length;j++)if(e.changedTouches[j].touchType!=='stylus')fresh++;
+ /* iOS hat ein Touch-Ende verschluckt (z. B. Systemgeste): alte Hand-Sperre auflösen, sonst bleibt das Scrollen blockiert */
+ if(before&&palmN===fresh){before=0;palmG=0;palmLock=null;tk={}}
+ if(!before){gStart=[scrollX,scrollY];palmUntil=0}
  var now=performance.now();
  for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(t.touchType==='stylus')continue;
-  tk[t.identifier]={x:t.clientX,y:t.clientY,t:now,ok:0};
+  tk[t.identifier]={x:t.clientX,y:t.clientY,t:now,ok:onTool(t.target)?1:0};
   if(st.mode!=='off'&&!lifting()&&bigT(t))markPalm(true)}},{capture:true,passive:true});
 addEventListener('touchmove',function(e){if(st.mode==='off'||palmG)return;var now=performance.now();
  for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i],k=tk[t.identifier];if(t.touchType==='stylus'||!k||k.ok)continue;
@@ -1080,7 +1091,10 @@ addEventListener('touchmove',function(e){if(st.mode==='off'||palmG)return;var no
    k.ok=1}}},{capture:true,passive:true});
 function palmEnd(e){palmN=palmCount(e);for(var i=0;i<e.changedTouches.length;i++)delete tk[e.changedTouches[i].identifier];
  if(!palmN){if(palmG&&palmLock)palmUntil=performance.now()+600;else palmLock=null;palmG=0;tk={}}}
-addEventListener('touchend',palmEnd,{capture:true,passive:true});addEventListener('touchcancel',palmEnd,{capture:true,passive:true});
+addEventListener('touchend',palmEnd,{capture:true,passive:true});
+/* App- oder Tab-Wechsel mitten in einer Berührung: kein Ende kommt an, darum alles zurücksetzen */
+document.addEventListener('visibilitychange',function(){if(!document.hidden)return;penOn=0;palmG=0;palmN=0;palmLock=null;palmUntil=0;tk={};dropTouches();
+ if(act&&!act.touch){clearTimeout(act.holdT);lassoEnd();if(!act.poly&&!act.drag)commit(act)}act=null});addEventListener('touchcancel',palmEnd,{capture:true,passive:true});
 addEventListener('pointerdown',function(e){
  if(e.pointerType!=='pen')return;penT=performance.now();penOn=1;
  if(!palmTouches()||st.mode==='off'||e.target.closest&&e.target.closest('#pz-bar,#pz-timer'))return;
@@ -1091,7 +1105,7 @@ function palmUp(e){if(e.pointerType==='pen'){penT=performance.now();penOn=0;if(!
 addEventListener('pointerup',palmUp,true);addEventListener('pointercancel',palmUp,true);
 /* schon laufendes Scrollen der aufliegenden Hand festhalten (auch kurz nach dem Abheben, gegen den Schwung) */
 addEventListener('scroll',function(){if(!palmLock)return;
- if(!penOn&&!palmG&&performance.now()>palmUntil){palmLock=null;return}
+ if(!penIsOn()&&!palmG&&performance.now()>palmUntil){palmLock=null;return}
  if(scrollX!==palmLock[0]||scrollY!==palmLock[1])scrollTo(palmLock[0],palmLock[1])},{passive:true});
 
 /* ---------- Präsentationsmodus ---------- */
@@ -1167,7 +1181,7 @@ function sync(){
 var userCollapsed=false;
 function openPanel(force){if(userCollapsed&&!force)return;panel.hidden=false;fab.setAttribute('aria-expanded','true')}
 function setMode(m){if(ed)edCommit();if(m!=='lasso')clearSel();hidePaste();st.mode=m;act=null;if(m!=='off')openPanel();sync()}
-function setTafel(on){clearSel();if(on&&st.blatt)closeBlatt();setTimeout(gScale,0);st.tafel=on;tafel.hidden=!on;if(on&&st.mode!=='laser'&&st.mode!=='mark')st.mode='pen';act=null;if(on)openPanel();sync()}
+function setTafel(on){if(ed)edCommit();clearSel();if(on&&st.blatt)closeBlatt();setTimeout(gScale,0);st.tafel=on;tafel.hidden=!on;if(on&&st.mode!=='laser'&&st.mode!=='mark')st.mode='pen';act=null;if(on)openPanel();sync()}
 function pickColor(i){st.color=i;saveSettings();if(ed)ta.style.color=COLORS[i][0];if(sel){recolorSel();sync();return}if(!inkMode()&&st.mode!=='text'&&st.mode!=='sticker')setMode('pen');else sync()}
 function toggleW(on){if(on)closePops('w');wpop.hidden=!on;document.getElementById('pz-wbtn').setAttribute('aria-expanded',on)}
 function togglePop(id,btn,on){if(on)closePops(id);var p=document.getElementById(id);p.hidden=!on;document.getElementById(btn).setAttribute('aria-expanded',on)}
