@@ -55,8 +55,24 @@ css.textContent=[
 '#pz-thead{position:absolute;left:16px;top:14px;display:flex;gap:8px;align-items:center;z-index:2;font:600 17px/1 system-ui,sans-serif;color:#16192B}',
 '#pz-thead button{min-width:44px;height:44px;border-radius:12px;border:2px solid #D5DAEC;background:#fff;font:600 17px/1 system-ui,sans-serif;color:#16192B;padding:0 12px;cursor:pointer}',
 '#pz-thead button:disabled{opacity:.4}',
+'#pz-tafel.pz-sheet{background:#E6E9F1!important}',
+'#pz-thead .pz-tnav{display:inline-flex;gap:4px;align-items:center}',
+'#pz-thead .pz-tsp{flex:1}',
+'#pz-tmsg{font-size:14px;color:#5B6178;background:rgba(255,255,255,.9);border-radius:10px;padding:0 6px}',
+'#pz-tmsg:empty{display:none}',
+'#pz-thead .pz-tpop{position:absolute;top:54px;display:flex;flex-direction:column;align-items:stretch;gap:6px;background:#fff;border:2px solid #D5DAEC;border-radius:16px;padding:10px;box-shadow:0 8px 24px rgba(22,25,43,.18);min-width:250px}',
+'#pz-thead .pz-tpop[hidden]{display:none}',
+
+
+'#pz-thead .pz-tpop>button{text-align:left}',
+'#pz-thead .pz-tlab{font:600 13px/1 system-ui,sans-serif;color:#5B6178;margin:6px 2px 0}',
+'#pz-thead .pz-tseg{display:flex;border:2px solid #D5DAEC;border-radius:12px;overflow:hidden;background:#fff}',
+'#pz-thead .pz-tseg button{flex:1;border:0;border-radius:0;padding:0 8px;white-space:nowrap}',
+'#pz-thead .pz-tseg button+button{border-left:2px solid #D5DAEC}',
+'#pz-tfmt button[aria-pressed=true]{background:#16192B!important;color:#fff!important}',
+'#pz-thead .pz-tdanger{color:#B42318}',
 '#pz-tbg button[aria-pressed=true]{background:#16192B!important;color:#fff!important}',
-'#pz-thead{flex-wrap:wrap;right:16px}',
+'#pz-thead{right:16px}',
 '#pz-thead .pz-pg{background:rgba(255,255,255,.9);padding:12px;border-radius:12px;border:2px solid #D5DAEC}',
 '#pz-bar{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:10px;font-family:system-ui,sans-serif}',
 '#pz-fab{width:58px;height:58px;border-radius:50%;border:0;background:#6D3FE8;color:#fff;box-shadow:0 8px 22px -8px rgba(20,30,90,.6);cursor:pointer;display:grid;place-items:center;padding:0}',
@@ -299,35 +315,62 @@ function sizeLayer(){layer.style.height='0px';layer.style.width='0px';var de=doc
 sizeLayer();addEventListener('resize',sizeLayer);addEventListener('load',sizeLayer);
 if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(sizeLayer)}).observe(document.body);
 
-/* Tafel: leere Karo-Seiten */
+/* Tafel: Seiten als A4-Blatt (hoch/quer) oder endlos, Papier kariert/liniert/leer */
+var FMT={h:[794,1123],q:[1123,794]};
 var tafel=document.createElement('div');tafel.id='pz-tafel';tafel.hidden=true;
-tafel.innerHTML='<div id="pz-thead"><button type="button" id="pz-tclose" title="Tafel schließen (Esc)">✕ Schließen</button><button type="button" id="pz-tprev" title="Vorige Seite">‹</button><span class="pz-pg" id="pz-tpg">Seite 1 / 1</span><button type="button" id="pz-tnext" title="Nächste Seite">›</button><button type="button" id="pz-tnew" title="Neue leere Seite">+ Neue Seite</button><span id="pz-tbg" role="group" aria-label="Papier" style="display:inline-flex;gap:0;border:2px solid #D5DAEC;border-radius:12px;overflow:hidden;background:#fff"><button type="button" data-bg="k" title="Kariert" style="border:0;border-radius:0">▦ Kariert</button><button type="button" data-bg="l" title="Liniert" style="border:0;border-radius:0;border-left:2px solid #D5DAEC">☰ Liniert</button><button type="button" data-bg="n" title="Leer" style="border:0;border-radius:0;border-left:2px solid #D5DAEC">▢ Leer</button></span><button type="button" id="pz-tzoom" title="Zoom zurücksetzen (zwei Finger zum Zoomen, ein Finger zum Verschieben)">100 %</button><button type="button" id="pz-tsave" title="Diese Seite als Bild speichern">Als Bild</button><button type="button" id="pz-tpdf" title="Alle Seiten als PDF speichern (A4)">Als PDF</button><span id="pz-tmsg" style="font-size:14px;color:#5B6178"></span></div>';
+tafel.innerHTML='<div id="pz-thead"><button type="button" id="pz-tclose" title="Tafel schließen (Esc)">✕</button><span class="pz-tnav"><button type="button" id="pz-tprev" title="Vorige Seite">‹</button><button type="button" id="pz-tpg" class="pz-tpgb" aria-haspopup="true" aria-expanded="false" title="Seite: neu, Papier, Format, löschen">Seite 1 / 1 ▾</button><button type="button" id="pz-tnext" title="Nächste Seite">›</button></span><button type="button" id="pz-tshare" aria-haspopup="true" aria-expanded="false" title="Als PDF oder Bild speichern">Teilen ⤴</button><span id="pz-tmsg"></span>'+
+ '<div id="pz-tmenu" class="pz-tpop" hidden><button type="button" id="pz-tnew">＋ Neue Seite</button><div class="pz-tlab">Papier</div><span id="pz-tbg" class="pz-tseg" role="group" aria-label="Papier"><button type="button" data-bg="k">▦ Kariert</button><button type="button" data-bg="l">☰ Liniert</button><button type="button" data-bg="n">▢ Leer</button></span><div class="pz-tlab">Format</div><span id="pz-tfmt" class="pz-tseg" role="group" aria-label="Format"><button type="button" data-f="h">A4 hoch</button><button type="button" data-f="q">A4 quer</button><button type="button" data-f="e">Endlos</button></span><button type="button" id="pz-tzoom">Ansicht zurücksetzen</button><button type="button" id="pz-tdel" class="pz-tdanger">Seite löschen</button></div>'+
+ '<div id="pz-tsmenu" class="pz-tpop" hidden><button type="button" id="pz-tpdf">Als PDF (alle Seiten)</button><button type="button" id="pz-tsave">Als Bild (diese Seite)</button></div></div>';
 var tsv=mk('svg',{});tafel.appendChild(tsv);document.body.appendChild(tafel);
+tsv.innerHTML='<defs><pattern id="pz-pk" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c9dcec" stroke-width="1"/></pattern><pattern id="pz-pl" width="28" height="36" patternUnits="userSpaceOnUse"><path d="M0 0H28" fill="none" stroke="#b9cde3" stroke-width="1"/></pattern><filter id="pz-psh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#16192B" flood-opacity=".18"/></filter></defs>';
+var tpap=mk('g',{},tsv),tsheet=mk('rect',{x:0,y:0,fill:'#fff',filter:'url(#pz-psh)'},tpap),tgrid=mk('rect',{x:0,y:0},tpap);
 var tw=mk('g',{},tsv),tv={z:1,x:0,y:0};
 var tbox=function(){return {left:tv.x,top:tv.y,width:0}};
-function tview(){tw.setAttribute('transform','translate('+tv.x+' '+tv.y+') scale('+tv.z+')');
- var bg=(pages[pi]&&pages[pi].bg)||'k',z=tv.z;
- if(bg==='l'){tafel.style.backgroundImage='linear-gradient(#b9cde3 1px,transparent 1px)';tafel.style.backgroundSize='100% '+(36*z)+'px'}
- else if(bg==='n'){tafel.style.backgroundImage='none'}
- else{tafel.style.backgroundImage='';tafel.style.backgroundSize=(28*z)+'px '+(28*z)+'px'}
- tafel.style.backgroundPosition=tv.x+'px '+tv.y+'px';
+function pfmt(p){return (p&&p.fmt)||'e'}
+function tview(){var pg=pages[pi],f=pfmt(pg),bg=(pg&&pg.bg)||'k',z=tv.z,sz=FMT[f];
+ if(sz){var vw=innerWidth,vh=innerHeight,m=80;tv.x=Math.min(vw-m,Math.max(m-sz[0]*z,tv.x));tv.y=Math.min(vh-m,Math.max(m-sz[1]*z,tv.y))}
+ var tr='translate('+tv.x+' '+tv.y+') scale('+z+')';tw.setAttribute('transform',tr);tpap.setAttribute('transform',tr);
+ if(sz){tafel.classList.add('pz-sheet');tafel.style.backgroundImage='none';tpap.style.display='';
+  [tsheet,tgrid].forEach(function(r){r.setAttribute('width',sz[0]);r.setAttribute('height',sz[1])});tgrid.setAttribute('fill',bg==='n'?'none':bg==='l'?'url(#pz-pl)':'url(#pz-pk)');
+  tw.setAttribute('clip-path','url(#pz-pclip)');pclip.setAttribute('width',sz[0]);pclip.setAttribute('height',sz[1])}
+ else{tafel.classList.remove('pz-sheet');tpap.style.display='none';tw.removeAttribute('clip-path');
+  if(bg==='l'){tafel.style.backgroundImage='linear-gradient(#b9cde3 1px,transparent 1px)';tafel.style.backgroundSize='100% '+(36*z)+'px'}
+  else if(bg==='n'){tafel.style.backgroundImage='none'}
+  else{tafel.style.backgroundImage='';tafel.style.backgroundSize=(28*z)+'px '+(28*z)+'px'}
+  tafel.style.backgroundPosition=tv.x+'px '+tv.y+'px'}
  document.querySelectorAll('#pz-tbg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.bg===bg)});
- var zb=document.getElementById('pz-tzoom');if(zb)zb.textContent=Math.round(tv.z*100)+' %';if(sel)selBox();if(typeof gScale==='function')gScale()}
+ document.querySelectorAll('#pz-tfmt button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
+ if(sel)selBox();if(typeof gScale==='function')gScale()}
+var pclip=(function(){var c=mk('clipPath',{id:'pz-pclip'},tsv.querySelector('defs'));return mk('rect',{x:0,y:0,width:794,height:1123},c)})();
+/* Blatt auf Bildschirmbreite einpassen (oben ausgerichtet); endlos: 100 % */
+function tfit(){var sz=FMT[pfmt(pages[pi])];if(!sz){tv={z:1,x:0,y:0};tview();return}
+ var vw=innerWidth,vh=innerHeight,top=70,side=vw>700?110:16,z=Math.min((vw-2*side)/sz[0],1.6);
+ if(sz[0]>sz[1])z=Math.min(z,(vh-top-16)/sz[1]);z=Math.max(0.3,z);tv={z:z,x:(vw-sz[0]*z)/2,y:top};tview()}
 function tzoom(nz,cx,cy){nz=Math.max(0.3,Math.min(5,nz));tv.x=cx-(cx-tv.x)/tv.z*nz;tv.y=cy-(cy-tv.y)/tv.z*nz;tv.z=nz;tview()}
-var tdata=load('tafel')||[[]],tbgs=load('tafelbg')||[],pages=tdata.map(function(d,i){var p=new Surface('tafel',tw,tbox,'z',d);p.bg=tbgs[i]||'k';return p}),pi=0;
-function saveTafel(){var any=pages.some(function(p){return p.strokes.length});store('tafel',any?pages.map(function(p){return p.dump()}):null);store('tafelbg',any?pages.map(function(p){return p.bg||'k'}):null)}
-function showPage(){pages.forEach(function(p,i){p.show(i===pi)});
- document.getElementById('pz-tpg').textContent='Seite '+(pi+1)+' / '+pages.length;
- document.getElementById('pz-tprev').disabled=pi===0;document.getElementById('pz-tnext').disabled=pi===pages.length-1;tview()}
-document.getElementById('pz-tclose').onclick=function(){setTafel(false)};
-document.getElementById('pz-tprev').onclick=function(){clearSel();if(pi>0){pi--;showPage()}};
-document.getElementById('pz-tnext').onclick=function(){clearSel();if(pi<pages.length-1){pi++;showPage()}};
-document.getElementById('pz-tnew').onclick=function(){clearSel();var np=new Surface('tafel',tw,tbox,'z');np.bg=(pages[pi]&&pages[pi].bg)||'k';pages.push(np);pi=pages.length-1;showPage()};
+var tdata=load('tafel')||null,tbgs=load('tafelbg')||[],tfmts=load('tafelfmt')||[],pages=(tdata||[[]]).map(function(d,i){var p=new Surface('tafel',tw,tbox,'z',d);p.bg=tbgs[i]||'k';p.fmt=tfmts[i]||(tdata?'e':'h');return p}),pi=0;
+function saveTafel(){var any=pages.some(function(p){return p.strokes.length});store('tafel',any?pages.map(function(p){return p.dump()}):null);store('tafelbg',any?pages.map(function(p){return p.bg||'k'}):null);store('tafelfmt',any?pages.map(function(p){return pfmt(p)}):null)}
+function tmenus(which){[['pz-tmenu','pz-tpg'],['pz-tsmenu','pz-tshare']].forEach(function(a){var on=a[0]===which;document.getElementById(a[0]).hidden=!on;document.getElementById(a[1]).setAttribute('aria-expanded',on)});var d=document.getElementById('pz-tdel');d.textContent='Seite löschen';d._sure=0}
+function showPage(fit){pages.forEach(function(p,i){p.show(i===pi)});
+ document.getElementById('pz-tpg').textContent='Seite '+(pi+1)+' / '+pages.length+' ▾';
+ document.getElementById('pz-tprev').disabled=pi===0;document.getElementById('pz-tnext').disabled=pi===pages.length-1;if(fit)tfit();else tview()}
+function goPage(i){clearSel();tmenus(null);var f0=pfmt(pages[pi]);pi=i;showPage(pfmt(pages[pi])!==f0||!!FMT[f0])}
+document.getElementById('pz-tclose').onclick=function(){tmenus(null);setTafel(false)};
+document.getElementById('pz-tprev').onclick=function(){if(pi>0)goPage(pi-1)};
+document.getElementById('pz-tnext').onclick=function(){if(pi<pages.length-1)goPage(pi+1)};
+document.getElementById('pz-tpg').onclick=function(){var m=document.getElementById('pz-tmenu');m.style.left=this.offsetLeft+'px';tmenus(m.hidden?'pz-tmenu':null)};
+document.getElementById('pz-tshare').onclick=function(){var m=document.getElementById('pz-tsmenu');m.style.left=this.offsetLeft+'px';tmenus(m.hidden?'pz-tsmenu':null)};
+document.getElementById('pz-tnew').onclick=function(){clearSel();var cur=pages[pi],np=new Surface('tafel',tw,tbox,'z');np.bg=(cur&&cur.bg)||'k';np.fmt=FMT[pfmt(cur)]?pfmt(cur):'h';pages.push(np);tmenus(null);pi=pages.length-1;showPage(true);markDirty(np)};
 document.getElementById('pz-tbg').addEventListener('click',function(e){var b=e.target.closest('[data-bg]');if(!b)return;pages[pi].bg=b.dataset.bg;markDirty(pages[pi]);tview()});
-document.getElementById('pz-tzoom').onclick=function(){tv={z:1,x:0,y:0};tview()};
-document.getElementById('pz-tsave').onclick=function(){exportPage()};
-document.getElementById('pz-tpdf').onclick=function(){exportPDF()};
-showPage();tview();
+document.getElementById('pz-tfmt').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;clearSel();pages[pi].fmt=b.dataset.f;markDirty(pages[pi]);tfit()});
+document.getElementById('pz-tzoom').onclick=function(){tmenus(null);tfit()};
+document.getElementById('pz-tdel').onclick=function(){var d=this;if(!d._sure){d._sure=1;d.textContent='Wirklich löschen? Nochmal tippen';return}
+ clearSel();var p=pages[pi];if(pages.length===1){var np=new Surface('tafel',tw,tbox,'z');np.bg=p.bg;np.fmt=FMT[pfmt(p)]?pfmt(p):'h';pages.push(np)}
+ pages.splice(pi,1);p.g.remove();if(pi>=pages.length)pi=pages.length-1;tmenus(null);saveTafel();showPage(true);tmsg('Seite gelöscht.')};
+document.getElementById('pz-tsave').onclick=function(){tmenus(null);exportPage()};
+document.getElementById('pz-tpdf').onclick=function(){tmenus(null);exportPDF()};
+tafel.addEventListener('pointerdown',function(e){if(!e.target.closest('.pz-tpop,#pz-tpg,#pz-tshare'))tmenus(null)},true);
+addEventListener('resize',function(){if(st.tafel&&FMT[pfmt(pages[pi])])tview()});
+showPage(true);
 
 /* Tafel-Seite als PNG speichern (Inhalt mit Rand, Karo-Hintergrund) */
 function saveBlob(blob,name,msg){
@@ -343,19 +386,20 @@ function exportPage(){var pg=pages[pi];if(!pg.strokes.length){tmsg('Die Seite is
 function pageImg(pg,maxPx,cb){
  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pg.strokes.forEach(function(s){s.pts.forEach(function(q){x0=Math.min(x0,q[0]-s.w);y0=Math.min(y0,q[1]-s.w);x1=Math.max(x1,q[0]+s.w);y1=Math.max(y1,q[1]+s.w)})});
  x0=Math.floor((x0-40)/28)*28;y0=Math.floor((y0-40)/28)*28;x1=Math.ceil((x1+40)/28)*28;y1=Math.ceil((y1+40)/28)*28;
+ var sz=FMT[pfmt(pg)];if(sz){x0=0;y0=0;x1=sz[0];y1=sz[1]}
  var W=x1-x0,H=y1-y0,S=Math.min(2,maxPx/Math.max(W,H));
  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.round(W*S)+'" height="'+Math.round(H*S)+'" viewBox="'+x0+' '+y0+' '+W+' '+H+'"><defs><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c9dcec" stroke-width="1"/></pattern><pattern id="l" width="'+W+'" height="36" patternUnits="userSpaceOnUse"><path d="M0 0H'+W+'" fill="none" stroke="#b9cde3" stroke-width="1"/></pattern></defs><rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="#fff"/>'+(pg.bg==='n'?'':'<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="url(#'+(pg.bg==='l'?'l':'g')+')"/>')+
   pg.strokes.map(function(s){if(s.el.tagName==='image'){var u=s.el.getAttribute('href');if(!u||u.indexOf('data:')!==0)return '';return '<image x="'+s.el.getAttribute('x')+'" y="'+s.el.getAttribute('y')+'" width="'+s.el.getAttribute('width')+'" height="'+s.el.getAttribute('height')+'" preserveAspectRatio="xMidYMid meet" href="'+u+'"/>'}if(s.e){var c=s.el.cloneNode(true);c.removeAttribute('style');c.setAttribute('font-family',s.el.style.fontFamily||'sans-serif');if(s.el.style.fontWeight)c.setAttribute('font-weight',s.el.style.fontWeight);if(s.b===1)c.setAttribute('paint-order','stroke');return new XMLSerializer().serializeToString(c).replace(/ xmlns="[^"]*"/,'')}return '<path d="'+pathD(s.pts,s.l)+'" fill="none" stroke="'+s.c+'" stroke-width="'+s.w+'" stroke-linecap="round" stroke-linejoin="round"'+(s.m?' stroke-opacity="0.45"':'')+'/>'}).join('')+'</svg>';
- var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=Math.round(W*S);c.height=Math.round(H*S);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c,W)};
+ var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=Math.round(W*S);c.height=Math.round(H*S);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c,W,!!sz)};
  img.onerror=function(){cb(null)};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
-/* Alle Tafel-Seiten als PDF (A4, eine Tafel-Seite pro PDF-Seite, ohne Bibliothek) */
+/* Alle Tafel-Seiten als PDF (A4, eine Tafel-Seite pro PDF-Seite, ohne Bibliothek); A4-Blätter randlos 1:1 */
 function exportPDF(){var ps=pages.filter(function(p){return p.strokes.length});if(!ps.length){tmsg('Die Tafel ist leer.');return}
  var m=document.getElementById('pz-tmsg');m.textContent='PDF wird erstellt …';var out=[],k=0;
  (function next(){if(k>=ps.length){var b;try{b=makePDF(out)}catch(e){tmsg('Speichern hat nicht geklappt.');return}saveBlob(b,'Tafel_'+today()+'.pdf',tmsg);return}
-  pageImg(ps[k++],2400,function(c,W){if(!c){tmsg('Speichern hat nicht geklappt.');return}
+  pageImg(ps[k++],2400,function(c,W,sheet){if(!c){tmsg('Speichern hat nicht geklappt.');return}
    var u=c.toDataURL('image/jpeg',0.9),bs=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(bs.length);for(var i=0;i<bs.length;i++)a[i]=bs.charCodeAt(i);
-   out.push({d:a,w:c.width,h:c.height,W:W});c.width=c.height=1;setTimeout(next,0)})})()}
+   out.push({d:a,w:c.width,h:c.height,W:W,sheet:sheet});c.width=c.height=1;setTimeout(next,0)})})()}
 function makePDF(imgs){var parts=[],len=0,offs=[];
  function put(x){if(typeof x==='string'){var a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i)&255;x=a}parts.push(x);len+=x.length}
  function obj(n,t){offs[n]=len;put(n+' 0 obj\n'+t+'\nendobj\n')}
@@ -363,7 +407,7 @@ function makePDF(imgs){var parts=[],len=0,offs=[];
  var n=imgs.length,kids=[];for(var i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>');
  imgs.forEach(function(im,i){var p=3+i*3,land=im.w>im.h,PW=land?841.89:595.28,PH=land?595.28:841.89,M=28,
-   k=Math.min((PW-2*M)/im.w,(PH-2*M)/im.h,0.75*im.W/im.w),w=im.w*k,h=im.h*k,x=(PW-w)/2,y=PH-M-h,
+   k=im.sheet?PW/im.w:Math.min((PW-2*M)/im.w,(PH-2*M)/im.h,0.75*im.W/im.w),w=im.w*k,h=im.h*k,x=im.sheet?0:(PW-w)/2,y=im.sheet?PH-h:PH-M-h,
    cs='q '+w.toFixed(2)+' 0 0 '+h.toFixed(2)+' '+x.toFixed(2)+' '+y.toFixed(2)+' cm /Im0 Do Q';
   obj(p,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 '+(p+2)+' 0 R >> >> /Contents '+(p+1)+' 0 R >>');
   obj(p+1,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
