@@ -760,7 +760,8 @@ edBox.style.cssText='position:absolute;z-index:4;display:none;flex-direction:col
 edBox.innerHTML='<textarea id="pz-ta" rows="1" spellcheck="true" style="min-width:160px;max-width:70vw;padding:4px 6px;border:2px dashed #6D3FE8;border-radius:8px;background:rgba(255,255,255,.92);outline:none;resize:none;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:600;line-height:1.25;white-space:pre;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default"></textarea>'+
  '<div style="display:flex;gap:4px"><button type="button" data-ed="ok" style="height:36px;padding:0 14px;border:0;border-radius:9px;background:#16192B;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer">✓ Fertig</button><button type="button" data-ed="x" style="height:36px;padding:0 12px;border:2px solid #D5DAEC;border-radius:9px;background:#fff;color:#16192B;font:600 14px system-ui,sans-serif;cursor:pointer">Abbrechen</button></div>';
 var ta=edBox.querySelector('textarea');
-['pointerdown','pointerup','pointermove','touchmove','contextmenu'].forEach(function(t){edBox.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+/* touchstart nicht an die Ebene weiterreichen: dort blockiert preventDefault (Stift/Handballen) sonst das Antippen des Felds (keine Tastatur) und der Knöpfe */
+['pointerdown','pointerup','pointermove','touchstart','touchmove','contextmenu'].forEach(function(t){edBox.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
 edBox.addEventListener('click',function(e){var b=e.target.closest('[data-ed]');if(!b)return;e.stopPropagation();if(b.dataset.ed==='ok')edCommit();else edCancel()});
 function edSize(){if(ed&&ed.note)return;ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';ta.style.width='auto';ta.style.width=Math.min(innerWidth*0.7,Math.max(160,ta.scrollWidth+4))+'px'}
 ta.addEventListener('input',function(){edSize();edOptPos()});
@@ -770,10 +771,13 @@ var TSZ=[['S',18],['M',28],['L',40],['XL',60]],edOpt=document.createElement('div
 edOpt.style.cssText='position:absolute;z-index:5;display:none;gap:4px;padding:5px;background:#16192B;border-radius:12px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);align-items:center;flex-wrap:wrap;max-width:calc(100vw - 16px)';
 ['pointerdown','mousedown','touchstart'].forEach(function(t){edOpt.addEventListener(t,function(e){e.stopPropagation();if(e.target.closest('button'))e.preventDefault()},{passive:false})});
 ['pointerup','pointermove','click','contextmenu'].forEach(function(t){edOpt.addEventListener(t,function(e){e.stopPropagation()})});
-edOpt.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!ed)return;var k=ed.surf.scale();
+/* Auf dem iPad löst ein Knopf nach preventDefault bei touchstart (nötig, damit die Tastatur offen bleibt) kein click aus: darum beim Loslassen auswerten */
+edOpt.addEventListener('pointerup',function(e){var b=e.target.closest('button');if(b)edOptAct(b)});
+edOpt.addEventListener('click',function(e){if(e.detail===0){var b=e.target.closest('button');if(b)edOptAct(b)}});
+function edOptAct(b){if(!ed)return;var k=ed.surf.scale();
  if(b.dataset.sz){st.tw=+b.dataset.sz;saveSettings();ed.fs=st.tw*ed.surf.unit()/k;edFont()}
  if(b.dataset.bg!=null){ed.bg=b.dataset.bg||undefined;ta.style.background=ed.bg||'rgba(255,255,255,.92)'}
- edOptDraw()});
+ edOptDraw();if(document.activeElement!==ta){try{ta.focus({preventScroll:true})}catch(_){ta.focus()}}}
 function edOptDraw(){if(!ed)return;var k=ed.surf.scale(),cur=ed.fs*k,best=null,h='';
  if(!ed.note){TSZ.forEach(function(z){if(best==null||Math.abs(z[1]-cur)<Math.abs(best-cur))best=z[1]});
   h+=TSZ.map(function(z){var on=z[1]===best;return '<button type="button" data-sz="'+z[1]+'" style="min-width:38px;height:38px;border:0;border-radius:8px;background:'+(on?'#6D3FE8':'transparent')+';color:#fff;font:700 '+(11+z[0].length*0+TSZ.indexOf(z)*2)+'px system-ui,sans-serif;cursor:pointer">'+z[0]+'</button>'}).join('')+'<span style="width:1px;height:24px;background:#3A3F5C;margin:0 4px"></span>'}
