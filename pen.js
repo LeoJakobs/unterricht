@@ -3,7 +3,7 @@
    iPad: nur der Apple Pencil malt, der Finger scrollt und tippt Knöpfe an.
    Mac: Maus/Trackpad malt im Stift-Modus.
    Tasten: S Stift · M Textmarker · L Laser · R Radierer · A Lasso · T Tafel · P Präsentation ·
- G Lineal ([ ] drehen) · U Timer ·
+ G Geodreieck ([ ] drehen) · U Timer ·
    1–4 Farbe · D Strichstärke · Z Rückgängig · Entf löschen · Esc aus
    Stift am Ende still halten = gerade Linie (rastet an Linienenden bzw. waagerecht/senkrecht ein)
    oder bei geschlossenem Strich: Kreis, Ellipse, Dreieck, Rechteck, Vieleck.
@@ -56,6 +56,8 @@ css.textContent=[
 '#pz-thead button{min-width:44px;height:44px;border-radius:12px;border:2px solid #D5DAEC;background:#fff;font:600 17px/1 system-ui,sans-serif;color:#16192B;padding:0 12px;cursor:pointer}',
 '#pz-thead button:disabled{opacity:.4}',
 '#pz-tafel.pz-sheet{background:#E6E9F1!important}',
+'#pz-thead>button,#pz-thead .pz-tnav button{white-space:nowrap}',
+'@media (max-width:520px){#pz-thead{gap:4px;left:8px;right:8px}#pz-thead button{padding:0 8px;font-size:15px}}',
 '#pz-thead .pz-tnav{display:inline-flex;gap:4px;align-items:center}',
 '#pz-thead .pz-tsp{flex:1}',
 '#pz-tmsg{font-size:14px;color:#5B6178;background:rgba(255,255,255,.9);border-radius:10px;padding:0 6px}',
@@ -316,14 +318,15 @@ sizeLayer();addEventListener('resize',sizeLayer);addEventListener('load',sizeLay
 if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(sizeLayer)}).observe(document.body);
 
 /* Tafel: Seiten als A4-Blatt (hoch/quer) oder endlos, Papier kariert/liniert/leer */
-var FMT={h:[794,1123],q:[1123,794]};
+/* A4 im Tafel-Maßstab: 2 Kästchen (56 px) = 1 cm, also 21 × 29,7 cm wie Geodreieck und Zirkel */
+var FMT={h:[1176,1663],q:[1663,1176]};
 var tafel=document.createElement('div');tafel.id='pz-tafel';tafel.hidden=true;
 tafel.innerHTML='<div id="pz-thead"><button type="button" id="pz-tclose" title="Tafel schließen (Esc)">✕</button><span class="pz-tnav"><button type="button" id="pz-tprev" title="Vorige Seite">‹</button><button type="button" id="pz-tpg" class="pz-tpgb" aria-haspopup="true" aria-expanded="false" title="Seite: neu, Papier, Format, löschen">Seite 1 / 1 ▾</button><button type="button" id="pz-tnext" title="Nächste Seite">›</button></span><button type="button" id="pz-tshare" aria-haspopup="true" aria-expanded="false" title="Als PDF oder Bild speichern">Teilen ⤴</button><span id="pz-tmsg"></span>'+
  '<div id="pz-tmenu" class="pz-tpop" hidden><button type="button" id="pz-tnew">＋ Neue Seite</button><div class="pz-tlab">Papier</div><span id="pz-tbg" class="pz-tseg" role="group" aria-label="Papier"><button type="button" data-bg="k">▦ Kariert</button><button type="button" data-bg="l">☰ Liniert</button><button type="button" data-bg="n">▢ Leer</button></span><div class="pz-tlab">Format</div><span id="pz-tfmt" class="pz-tseg" role="group" aria-label="Format"><button type="button" data-f="h">A4 hoch</button><button type="button" data-f="q">A4 quer</button><button type="button" data-f="e">Endlos</button></span><button type="button" id="pz-tzoom">Ansicht zurücksetzen</button><button type="button" id="pz-tdel" class="pz-tdanger">Seite löschen</button></div>'+
  '<div id="pz-tsmenu" class="pz-tpop" hidden><button type="button" id="pz-tpdf">Als PDF (alle Seiten)</button><button type="button" id="pz-tsave">Als Bild (diese Seite)</button></div></div>';
 var tsv=mk('svg',{});tafel.appendChild(tsv);document.body.appendChild(tafel);
-tsv.innerHTML='<defs><pattern id="pz-pk" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c9dcec" stroke-width="1"/></pattern><pattern id="pz-pl" width="28" height="36" patternUnits="userSpaceOnUse"><path d="M0 0H28" fill="none" stroke="#b9cde3" stroke-width="1"/></pattern><filter id="pz-psh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#16192B" flood-opacity=".18"/></filter></defs>';
-var tpap=mk('g',{},tsv),tsheet=mk('rect',{x:0,y:0,fill:'#fff',filter:'url(#pz-psh)'},tpap),tgrid=mk('rect',{x:0,y:0},tpap);
+tsv.innerHTML='<defs><pattern id="pz-pk" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c9dcec" stroke-width="1"/></pattern><pattern id="pz-pl" width="28" height="36" patternUnits="userSpaceOnUse"><path d="M0 0H28" fill="none" stroke="#b9cde3" stroke-width="1"/></pattern></defs>';
+var tpap=mk('g',{},tsv),tshad=mk('rect',{x:2,y:4,fill:'#16192B','fill-opacity':'.12'},tpap),tsheet=mk('rect',{x:0,y:0,fill:'#fff'},tpap),tgrid=mk('rect',{x:0,y:0},tpap);
 var tw=mk('g',{},tsv),tv={z:1,x:0,y:0};
 var tbox=function(){return {left:tv.x,top:tv.y,width:0}};
 function pfmt(p){return (p&&p.fmt)||'e'}
@@ -331,7 +334,7 @@ function tview(){var pg=pages[pi],f=pfmt(pg),bg=(pg&&pg.bg)||'k',z=tv.z,sz=FMT[f
  if(sz){var vw=innerWidth,vh=innerHeight,m=80;tv.x=Math.min(vw-m,Math.max(m-sz[0]*z,tv.x));tv.y=Math.min(vh-m,Math.max(m-sz[1]*z,tv.y))}
  var tr='translate('+tv.x+' '+tv.y+') scale('+z+')';tw.setAttribute('transform',tr);tpap.setAttribute('transform',tr);
  if(sz){tafel.classList.add('pz-sheet');tafel.style.backgroundImage='none';tpap.style.display='';
-  [tsheet,tgrid].forEach(function(r){r.setAttribute('width',sz[0]);r.setAttribute('height',sz[1])});tgrid.setAttribute('fill',bg==='n'?'none':bg==='l'?'url(#pz-pl)':'url(#pz-pk)');
+  [tshad,tsheet,tgrid].forEach(function(r){r.setAttribute('width',sz[0]);r.setAttribute('height',sz[1])});tgrid.setAttribute('fill',bg==='n'?'none':bg==='l'?'url(#pz-pl)':'url(#pz-pk)');
   tw.setAttribute('clip-path','url(#pz-pclip)');pclip.setAttribute('width',sz[0]);pclip.setAttribute('height',sz[1])}
  else{tafel.classList.remove('pz-sheet');tpap.style.display='none';tw.removeAttribute('clip-path');
   if(bg==='l'){tafel.style.backgroundImage='linear-gradient(#b9cde3 1px,transparent 1px)';tafel.style.backgroundSize='100% '+(36*z)+'px'}
@@ -341,12 +344,12 @@ function tview(){var pg=pages[pi],f=pfmt(pg),bg=(pg&&pg.bg)||'k',z=tv.z,sz=FMT[f
  document.querySelectorAll('#pz-tbg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.bg===bg)});
  document.querySelectorAll('#pz-tfmt button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
  if(sel)selBox();if(typeof gScale==='function')gScale()}
-var pclip=(function(){var c=mk('clipPath',{id:'pz-pclip'},tsv.querySelector('defs'));return mk('rect',{x:0,y:0,width:794,height:1123},c)})();
+var pclip=(function(){var c=mk('clipPath',{id:'pz-pclip'},tsv.querySelector('defs'));return mk('rect',{x:0,y:0,width:1176,height:1663},c)})();
 /* Blatt auf Bildschirmbreite einpassen (oben ausgerichtet); endlos: 100 % */
 function tfit(){var sz=FMT[pfmt(pages[pi])];if(!sz){tv={z:1,x:0,y:0};tview();return}
  var vw=innerWidth,vh=innerHeight,top=70,side=vw>700?110:16,z=Math.min((vw-2*side)/sz[0],1.6);
- if(sz[0]>sz[1])z=Math.min(z,(vh-top-16)/sz[1]);z=Math.max(0.3,z);tv={z:z,x:(vw-sz[0]*z)/2,y:top};tview()}
-function tzoom(nz,cx,cy){nz=Math.max(0.3,Math.min(5,nz));tv.x=cx-(cx-tv.x)/tv.z*nz;tv.y=cy-(cy-tv.y)/tv.z*nz;tv.z=nz;tview()}
+ if(sz[0]>sz[1])z=Math.min(z,(vh-top-16)/sz[1]);z=Math.max(0.2,z);tv={z:z,x:(vw-sz[0]*z)/2,y:top};tview()}
+function tzoom(nz,cx,cy){nz=Math.max(0.2,Math.min(5,nz));tv.x=cx-(cx-tv.x)/tv.z*nz;tv.y=cy-(cy-tv.y)/tv.z*nz;tv.z=nz;tview()}
 var tdata=load('tafel')||null,tbgs=load('tafelbg')||[],tfmts=load('tafelfmt')||[],pages=(tdata||[[]]).map(function(d,i){var p=new Surface('tafel',tw,tbox,'z',d);p.bg=tbgs[i]||'k';p.fmt=tfmts[i]||(tdata?'e':'h');return p}),pi=0;
 function saveTafel(){var any=pages.some(function(p){return p.strokes.length});store('tafel',any?pages.map(function(p){return p.dump()}):null);store('tafelbg',any?pages.map(function(p){return p.bg||'k'}):null);store('tafelfmt',any?pages.map(function(p){return pfmt(p)}):null)}
 function tmenus(which){[['pz-tmenu','pz-tpg'],['pz-tsmenu','pz-tshare']].forEach(function(a){var on=a[0]===which;document.getElementById(a[0]).hidden=!on;document.getElementById(a[1]).setAttribute('aria-expanded',on)});var d=document.getElementById('pz-tdel');d.textContent='Seite löschen';d._sure=0}
@@ -1190,9 +1193,8 @@ B('id="pz-undo"','Rückgängig (Z)','Rückgängig',I.undo)+
 B('id="pz-clear"','Löschen: Auswahl oder alles, was gerade zu sehen ist (Entf) – mit Rückgängig zurückholbar','Löschen',I.trash)+
 B('id="pz-ibtn" aria-expanded="false"','Bild einfügen','Bild einfügen',ic('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-7 8"/><path d="M19 2v6M16 5h6" stroke-width="2.4"/>'))+
 B('id="pz-zbtn"','Zirkel (K)','Zirkel',ic('<circle cx="12" cy="4" r="1.6"/><path d="M12 5.6L6 20M12 5.6L18 20"/><path d="M6 20l-.5 1.5"/><path d="M5 15a9 9 0 0014 0" stroke-dasharray="2 2" stroke-width="1.4"/>'))+
-B('id="pz-gbtn"','Geodreieck (Umschalt+G)','Geodreieck',ic('<path d="M3 18h18L12 6z"/><path d="M8 18a4 4 0 018 0" stroke-width="1.4"/><path d="M12 18v-3" stroke-width="1.4"/>'))+
+B('id="pz-gbtn"','Geodreieck (G)','Geodreieck',ic('<path d="M3 18h18L12 6z"/><path d="M8 18a4 4 0 018 0" stroke-width="1.4"/><path d="M12 18v-3" stroke-width="1.4"/>'))+
 B('id="pz-tmbtn"','Timer (U): Minuten wählen, starten, Fenster frei verschieben','Timer',ic('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M12 13.5l2.5 2"/><path d="M10 3h4M12 3v2.5M18.5 6.5l1.5-1.5"/>'))+
-B('id="pz-rbtn"','Lineal mit Winkelanzeige (G)','Lineal',ic('<rect x="2" y="8" width="20" height="8" rx="1.5" transform="rotate(-30 12 12)"/><path d="M7.5 13.8l-1-1.7M10.6 12l-1-1.7M13.7 10.2l-1-1.7M16.8 8.4l-1-1.7" transform="rotate(0)"/>'))+
 '<div id="pz-cpop" class="pz-pop" hidden><p class="pz-hint">Ersetzt die gewählte deiner 4 Farben.</p><div class="pz-grid">'+PALETTE.map(function(c){return '<button type="button" data-pc="'+c+'" style="background:'+c+'" aria-label="Farbe '+c+'"></button>'}).join('')+'</div><label><input type="color" id="pz-ccustom"> Eigene Farbe</label></div>'+
 '<div id="pz-spop" class="pz-pop" hidden><p class="pz-hint">Antippen, dann auf die Seite tippen. Größe über den Punkt-Knopf.</p><div class="pz-grid">'+STICKERS.map(function(t){return '<button type="button" data-st="'+t+'" aria-label="Sticker '+t+'">'+t+'</button>'}).join('')+'</div><p class="pz-hint" style="margin-top:6px">Weihnachten</p><div class="pz-grid">'+Object.keys(XMAS).map(function(id){return '<button type="button" data-st="svg:'+id+'" aria-label="'+XMAS_LABEL[id]+'"><img src="'+xmUrl(id)+'" alt="" style="width:30px;height:30px"></button>'}).join('')+XMAS_EMOJI.map(function(t){return '<button type="button" data-st="'+t+'" aria-label="Sticker '+t+'">'+t+'</button>'}).join('')+'</div><div class="pz-badges">'+BADGES.map(function(t){return '<button type="button" data-st="'+t+'">'+t+'</button>'}).join('')+'</div></div>'+
 '<div id="pz-ipop" class="pz-pop" hidden><p class="pz-hint">Einfügen</p><button type="button" id="pz-inote" style="width:100%!important;height:auto!important;display:flex!important;justify-content:flex-start;gap:8px;margin-top:8px;padding:10px!important;font:600 14px system-ui,sans-serif;border-radius:10px;background:#FFF3A3!important">🟨 Post-it</button><label class="pz-ibig" style="display:flex;align-items:center;gap:8px;margin:8px 0;padding:10px;border-radius:10px;background:#F1F3FB;cursor:pointer">🖼️ Foto oder Datei wählen<input type="file" id="pz-ifile" accept="image/*" style="display:none"></label>'+(CAN_READ?'<button type="button" id="pz-iclip" style="width:100%!important;height:auto!important;display:flex!important;justify-content:flex-start;gap:8px;padding:10px!important;font:600 14px system-ui,sans-serif;border-radius:10px">📋 Aus der Zwischenablage</button>':'')+'<div id="pz-pastebox" data-pzpaste="1" contenteditable="true"'+(CAN_READ?' hidden':'')+' style="margin-top:8px;padding:10px;border:2px dashed #6D3FE8;border-radius:10px;font:500 13px system-ui,sans-serif;color:#5B6178;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default">📋 Aus der Zwischenablage: hier lange drücken und „Einfügen“ wählen.</div><p class="pz-hint" style="margin-top:8px">Am Mac auch: ⌘V oder Bild auf die Seite ziehen.</p><p class="pz-hint" id="pz-imsg" style="color:#d32f2f"></p></div>'+
@@ -1323,10 +1325,9 @@ document.addEventListener('keydown',function(e){
  else if(k==='e')setMode(st.mode==='sticker'?'off':'sticker');
  else if(k==='w')setMode(st.mode==='text'?'off':'text');
  else if(k==='t')setTafel(!st.tafel);
- else if(k==='g'&&e.shiftKey)setGeo(!GD.on);
+ else if(k==='g')setGeo(!GD.on);
  else if(k==='k')setZirkel(!ZK.on);
  else if(k==='u')setTimerOpen(!TM.open);
- else if(k==='g')setRuler(!RL.on);
  else if((k==='['||k===']')&&(RL.on||GD.on)){if(GD.on){GD.a+=k===']'?1:-1;gview()}else{RL.a+=k===']'?1:-1;rview()}}
  else if(k==='p')setPres(!st.pres);
  else if(k==='d'){var wk=wKey(),pr=PRE[wk],i=0;while(i<pr.length&&pr[i]<=st[wk])i++;st[wk]=pr[i%pr.length];saveSettings();sync()}
