@@ -27,7 +27,9 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:800;line-height:1.12;margin:0;te
 h1{font-size:clamp(36px,7vw,62px)}
 h2{font-size:clamp(28px,5vw,38px);margin-bottom:8px}
 h3{font-size:26px}
-p{margin:0 0 12px;max-width:70ch}
+p{margin:0 0 14px;max-width:70ch}
+.sl>p:last-child{margin-bottom:0}
+.sl>.auf:first-child,.sl>.plusbox:first-child{margin-top:30px}
 a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
 :focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
@@ -52,26 +54,27 @@ a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
 
 /* Karten und Schritte */
 .card{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:0 22px 22px;margin:32px 0}
+.card .sl+.sl{margin-top:26px;padding-top:6px}
 .card>h3{display:flex;align-items:center;gap:14px;margin:0 -22px 16px;padding:14px 22px;border-bottom:3px solid var(--ink);background:var(--paper)}
 .kreis{flex:0 0 auto;display:inline-grid;place-items:center;width:44px;height:44px;border:4px solid var(--ink);border-radius:50%;background:#fff;font-family:var(--head);font-size:22px}
-.fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0 18px}
 .fact div{background:var(--ink);color:#fff;padding:12px 14px}
 .fact b{display:block;font-family:var(--head);font-size:36px;line-height:1.1;color:var(--hi)}
 .fact span{font-size:16px}
-.auf{position:relative;background:var(--hi-t);border:3px solid var(--ink);padding:24px 22px 14px;margin:30px 0 10px}
-.auf>h4{position:absolute;top:-17px;left:14px;margin:0;background:var(--ink);color:var(--hi);padding:2px 14px;font-size:19px;letter-spacing:.05em;text-transform:uppercase}
+.auf{position:relative;background:var(--hi-t);border:3px solid var(--ink);padding:30px 24px 16px;margin:36px 0 14px}
+.auf>h4{position:absolute;top:-22px;left:16px;margin:0;background:var(--ink);color:var(--hi);padding:7px 16px 6px;font-size:17px;line-height:1;letter-spacing:.08em;text-transform:uppercase}
 .auf ol{margin:0;padding-left:1.4em}
 .auf li{margin:6px 0}
-.plusbox{position:relative;background:#fff;border:3px dashed var(--ink);padding:24px 22px 12px;margin:30px 0 10px}
-.plusbox>h4{position:absolute;top:-17px;left:14px;margin:0;background:#fff;border:3px solid var(--ink);padding:0 12px;font-size:19px;letter-spacing:.05em;text-transform:uppercase}
-blockquote.gg{margin:14px 0;padding:14px 20px;border:3px solid var(--ink);background:var(--paper);font-family:var(--head);font-weight:700;font-size:1.1em;max-width:70ch}
+.plusbox{position:relative;background:#fff;border:3px dashed var(--ink);padding:30px 24px 14px;margin:36px 0 14px}
+.plusbox>h4{position:absolute;top:-22px;left:16px;margin:0;background:#fff;border:3px solid var(--ink);padding:5px 14px 4px;font-size:17px;line-height:1;letter-spacing:.08em;text-transform:uppercase}
+blockquote.gg{margin:16px 0 20px;padding:14px 20px;border:3px solid var(--ink);background:var(--paper);font-family:var(--head);font-weight:700;font-size:1.1em;max-width:70ch}
 blockquote.gg small{display:block;margin-top:6px;font-family:var(--body);font-weight:400;color:var(--ink2);font-size:15px}
 details{margin:10px 0}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
-dl.begriffe{display:grid;grid-template-columns:max-content 1fr;gap:8px 22px;margin:12px 0}
+dl.begriffe{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:16px 0 8px}
 dl.begriffe dt{font-family:var(--head);font-weight:800}
 dl.begriffe dd{margin:0}
-.tabelle{overflow-x:auto;margin:14px 0}
+.tabelle{overflow-x:auto;margin:18px 0 8px}
 table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}
 th,td{border:3px solid var(--ink);padding:10px 12px;text-align:left;vertical-align:top;font-size:18px}
 th{background:var(--paper);font-family:var(--head)}
@@ -104,6 +107,7 @@ td.leer{height:70px}
 .bar{height:100%}
 .hurde{position:absolute;top:-8px;bottom:-8px;left:12.5%;border-left:4px dashed var(--bad)}
 .brow .val{font-size:16px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.bars-klein{display:none}
 .legend{font-size:15px;color:var(--ink2);margin-top:4px}
 .legend i{display:inline-block;width:0;height:14px;border-left:4px dashed var(--bad);margin:0 6px -2px 0}
 
@@ -131,9 +135,9 @@ input[type=number]{font:inherit;width:76px;min-height:44px;padding:4px 8px;borde
 
 /* Beamer-Ansicht: genau eine Folie, nur die aktuelle Aufgabe */
 .bbar{display:none}
-body.beamer{font-size:30px;line-height:1.45}
+body.beamer{font-size:27px;line-height:1.4}
 body.beamer .top{display:none}
-body.beamer .wrap{max-width:1500px;padding:26px 48px 130px}
+body.beamer .wrap{max-width:1500px;padding:22px 48px 110px}
 body.beamer .view{display:none}
 body.beamer .view.cur{display:block}
 body.beamer .btn-beamer{display:none}
@@ -141,48 +145,55 @@ body.beamer .sl{display:none}
 body.beamer .sl.act{display:block}
 body.beamer .card{display:none;box-shadow:none;border:0;padding:0;margin:0;background:transparent}
 body.beamer .card.cur{display:block}
-body.beamer .card>h3{margin:0 0 22px;padding:0 0 16px;background:transparent;border-bottom:5px solid var(--ink);font-size:44px}
-body.beamer .kreis{width:64px;height:64px;font-size:34px}
-body.beamer h1{font-size:84px}
-body.beamer .leit{font-size:54px}
-body.beamer .sub{font-size:32px}
+body.beamer .card>h3{margin:0 0 22px;padding:0 0 14px;background:transparent;border-bottom:5px solid var(--ink);font-size:40px}
+body.beamer .kreis{width:56px;height:56px;font-size:30px}
+body.beamer h1{font-size:76px}
+body.beamer .leit{font-size:46px}
+body.beamer .sub{font-size:28px}
 body.beamer p{max-width:none}
-body.beamer .auf{font-size:34px;padding:34px 30px 18px}
-body.beamer .auf li{margin:12px 0}
-body.beamer .auf>h4,body.beamer .plusbox>h4{font-size:24px;top:-22px}
-body.beamer .fact b{font-size:64px}
-body.beamer .fact span{font-size:26px}
-body.beamer blockquote.gg{font-size:38px}
+body.beamer .auf{font-size:28px;padding:36px 30px 18px;margin-top:40px}
+body.beamer .auf li{margin:10px 0}
+body.beamer .auf>h4,body.beamer .plusbox>h4{font-size:21px;top:-26px;padding:9px 18px 8px}
+body.beamer .fact b{font-size:54px}
+body.beamer .fact span{font-size:23px}
+body.beamer blockquote.gg{font-size:34px}
 body.beamer blockquote.gg small{font-size:22px}
-body.beamer dl.begriffe{font-size:30px}
-body.beamer th,body.beamer td{font-size:28px}
-body.beamer .loes td{font-size:24px}
-body.beamer td.leer{height:100px}
-body.beamer .brow{grid-template-columns:200px 1fr 260px}
-body.beamer .brow .val{font-size:24px}
-body.beamer .track{height:44px}
-body.beamer .legend{font-size:22px}
+body.beamer dl.begriffe{font-size:27px}
+body.beamer th,body.beamer td{font-size:25px}
+body.beamer .loes td{font-size:21px;padding:8px 10px}
+body.beamer .tabelle{overflow:visible}
+body.beamer table{min-width:0}
+body.beamer td.leer{height:92px}
+body.beamer .brow{grid-template-columns:180px 1fr 250px;margin:4px 0}
+body.beamer .brow .val{font-size:22px}
+body.beamer .track{height:30px}
+body.beamer .bars-klein{display:block;margin:0 0 4px}
+body.beamer .bars-klein .track{height:16px}
+body.beamer .bars-klein .brow{margin:2px 0}
+body.beamer .bars-klein .val,body.beamer .bars-klein .lab{font-size:18px}
+body.beamer .legend{font-size:19px;margin:6px 0 0}
 body.beamer .zq{grid-template-columns:1fr 1fr;column-gap:36px}
 body.beamer .qrow{grid-template-columns:1fr;border-top:3px solid var(--ink)}
 body.beamer .qrow:nth-child(-n+2){border-top:0}
-body.beamer .qrow p{font-size:24px}
-body.beamer .qrow{padding:8px 0}
+body.beamer .qrow p{font-size:25px}
 body.beamer .choices button{font-size:22px;min-height:56px}
 body.beamer .fb{font-size:22px}
-body.beamer .big{font-size:150px;min-height:200px}
-body.beamer .big.partei{font-size:96px}
+body.beamer .big{font-size:110px;min-height:150px}
+body.beamer .big.partei{font-size:80px}
 body.beamer .los h4{font-size:36px}
-body.beamer .zuteil li{font-size:30px}
-body.beamer .btn{font-size:26px;min-height:68px}
-body.beamer .hinweis{font-size:20px}
+body.beamer .zuteil li{font-size:24px;padding:3px 0}
+body.beamer .btn{font-size:24px;min-height:62px}
+body.beamer .hinweis{font-size:19px}
 body.beamer summary{display:none}
 body.beamer details>*:not(summary){display:block}
-body.beamer .plusbox{font-size:32px}
+body.beamer .plusbox{font-size:29px}
 body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;gap:14px;padding:10px 18px;background:var(--ink);color:#fff}
 .bbar .pos{flex:1;text-align:center;font-family:var(--head);font-weight:800;font-size:20px}
 .bbar button{font:inherit;font-weight:700;min-height:54px;padding:6px 26px;border:3px solid #fff;background:var(--ink);color:#fff;cursor:pointer}
 .bbar button.go{background:var(--hi);color:var(--ink);border-color:var(--hi)}
 .bbar button[disabled]{opacity:.35;cursor:default}
+@media (max-width:1250px){body.beamer{zoom:.88}}
+@media (max-width:1100px){body.beamer{zoom:.78}}
 @media (max-width:640px){.brow{grid-template-columns:90px 1fr}.brow .val{grid-column:1 / -1;margin-top:-4px}.qrow{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -394,6 +405,9 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
     <div class="sl">
       <div class="bars" id="bars" role="img" aria-label="Balkendiagramm der Zweitstimmen bei der Landtagswahl NRW 2022 mit Fünf-Prozent-Hürde"></div>
       <p class="legend"><i></i>Fünf-Prozent-Hürde. Quelle: Landeswahlleiter NRW, amtliches Endergebnis 2022.</p>
+    </div>
+    <div class="sl">
+      <div class="bars bars-klein" id="bars2" role="img" aria-label="Wahlergebnis 2022 (Wiederholung)"></div>
       <div class="auf">
         <h4>Aufgabe</h4>
         <ol>
@@ -409,8 +423,6 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
     <h3><span class="kreis">3</span>Land oder Bund?</h3>
     <div class="sl">
       <p>Wer den Landtag wählt, wählt Politik für NRW. Viele Themen aus Wahlprogrammen entscheidet aber der Bund, oder beide gemeinsam. Das merken wir uns für die Gruppenarbeit.</p>
-    </div>
-    <div class="sl">
       <div class="auf">
         <h4>Aufgabe</h4>
         <ol>
@@ -418,7 +430,10 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
           <li>Wähle zwei Themen aus und schreibe auf, woran du die Zuständigkeit erkannt hast.</li>
         </ol>
       </div>
-      <div class="zq" id="q-zustaendig"></div>
+      <div class="zq" id="q-z1"></div>
+    </div>
+    <div class="sl">
+      <div class="zq" id="q-z2"></div>
     </div>
     <div class="sl">
       <div class="plusbox"><h4>Plus</h4><p>Beim Klimaschutz reden Bund und Land mit. Finde heraus, was das Land NRW dazu beitragen kann.</p></div>
@@ -429,6 +444,8 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
     <h3><span class="kreis">4</span>Gruppen und Parteien auslosen</h3>
     <div class="sl">
       <p>Nach den Ferien untersucht jede Gruppe eine Partei. Wir lösen aus: erst eure Gruppennummer, dann die Partei der Gruppe. Wir betrachten die fünf Parteien im jetzigen Landtag und zusätzlich Die Linke. Sie ist 2022 mit 2,1 Prozent nicht eingezogen, liegt aber in aktuellen Umfragen deutlich über 5 Prozent.</p>
+    </div>
+    <div class="sl">
       <div class="los">
         <div>
           <h4>1. Gruppennummer ziehen</h4>
@@ -561,12 +578,12 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
   window.addEventListener('hashchange',route);
 
   /* Auswahlaufgabe mit Rückmeldung */
-  function quiz(id,items){
+  function quiz(id,items,start){start=start||0;
     var box=document.getElementById(id);
     items.forEach(function(it,i){
       var row=document.createElement('div');row.className='qrow';
       var p=document.createElement('p');
-      p.innerHTML='<span class="qn">'+(i+1)+'</span>';
+      p.innerHTML='<span class="qn">'+(i+1+start)+'</span>';
       p.appendChild(document.createTextNode(it.t));
       var ch=document.createElement('div');ch.className='choices';
       var fb=document.createElement('p');fb.className='fb';fb.hidden=true;
@@ -588,7 +605,7 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
     });
   }
   var LB=['Land NRW','Bund','Beide'];
-  quiz('q-zustaendig',[
+  var Q=[
     {t:'Lehrpläne und Schulgesetz für die Schulen in NRW',o:LB,a:0,w:'Bildung ist Sache der Länder.'},
     {t:'Die gesetzliche Rente',o:LB,a:1,w:'Die Rentenversicherung wird bundesweit geregelt.'},
     {t:'Klimaschutz',o:LB,a:2,w:'Der Bund setzt Gesetze und Ziele, das Land macht eigene Klima- und Energiepolitik.'},
@@ -597,7 +614,8 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
     {t:'Aufnahme und Unterbringung von Geflüchteten',o:LB,a:2,w:'Das Asylrecht macht der Bund, Land und Kommunen bringen die Menschen unter.'},
     {t:'Die Hochschulgesetze für die Universitäten in NRW',o:LB,a:0,w:'Die Hochschulen gehören zur Zuständigkeit der Länder.'},
     {t:'Die Bundeswehr',o:LB,a:1,w:'Verteidigung ist Bundessache.'}
-  ]);
+  ];
+  quiz('q-z1',Q.slice(0,4),0);quiz('q-z2',Q.slice(4),4);
 
   /* Balkendiagramm: Landtagswahl 2022, Zweitstimmen in Prozent (Achse bis 40 %) */
   var data=[
@@ -609,13 +627,13 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
     ['Die Linke',2.1,'0 Sitze','#8E3B8F'],
     ['Sonstige',6.1,'0 Sitze','#8A94A0']
   ];
-  var bars=document.getElementById('bars');
+  ['bars','bars2'].forEach(function(id){var bars=document.getElementById(id);
   data.forEach(function(d){
     var r=document.createElement('div');r.className='brow';
     var pct=String(d[1]).replace('.',',');
     r.innerHTML='<span class="lab">'+d[0]+'</span><div class="track"><div class="bar" style="width:'+(d[1]/40*100)+'%;background:'+d[3]+'"></div><span class="hurde"></span></div><span class="val">'+pct+' % · '+d[2]+'</span>';
     bars.appendChild(r);
-  });
+  });});
 
   /* Auslosung: Gruppennummern und Parteien, ohne Speicherung */
   var pool=[],ziel=6;
