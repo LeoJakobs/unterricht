@@ -253,6 +253,15 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
       <p class="sub">Grundlagen und die Landtagswahl im Überblick</p>
     </header>
     <div class="leit">Was tun Parteien eigentlich, und warum steht das im Grundgesetz?</div>
+    <div class="regeln nb">
+      <h3>Eigenarbeit zu Hause (EVA)</h3>
+      <p>Diese Doppelstunde arbeitest du allein zu Hause. Du brauchst nur das Schulbuch (Kapitel 5, S. 158 bis 165), dein Heft und diese Seite. Plane etwa 90 Minuten ein.</p>
+      <ol>
+        <li>Arbeite die vier Schritte der Reihe nach durch.</li>
+        <li>Schreibe alle Antworten ins Heft, mit der Schrittnummer als Überschrift.</li>
+        <li>Wenn du nicht weiterkommst, schreibe die Frage auf. Wir klären sie in Stunde 2.</li>
+      </ol>
+    </div>
     <button class="btn hi btn-beamer" data-beamer="stunde-1">▶ Beamer-Ansicht starten</button>
   </div>
 
@@ -327,8 +336,24 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
         <ol>
           <li>Sammle je zwei Argumente, die für und gegen ein Wahlalter von 16 bei Landtagswahlen sprechen.</li>
           <li>Welches Mindestalter hältst du für richtig? Begründe in drei Sätzen.</li>
+          <li>Frage zwei Erwachsene aus deinem Umfeld: „Gehst du wählen? Was ist dir bei einer Wahl wichtig?“ Notiere Stichworte, ohne Namen.</li>
         </ol>
       </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="kreis">✓</span>Abschluss und Selbstkontrolle</h3>
+    <div class="sl">
+      <div class="auf">
+        <h4>Aufgabe</h4>
+        <ol>
+          <li>Prüfe dich: Entscheide bei jeder Aussage, ob sie stimmt.</li>
+          <li>Schreibe ins Heft einen Satz: „Das war mir neu: …“ und eine Frage, die noch offen ist.</li>
+          <li>Lege dein Heft mit allen Antworten für Stunde 2 bereit.</li>
+        </ol>
+      </div>
+      <div class="zq" id="q-eva"></div>
     </div>
   </div>
 
@@ -605,6 +630,13 @@ body.beamer .bbar{display:flex;padding-right:90px!important;position:fixed;left:
       row.appendChild(p);row.appendChild(ch);row.appendChild(fb);box.appendChild(row);
     });
   }
+  var JN=['Stimmt','Stimmt nicht'];
+  quiz('q-eva',[
+    {t:'Eine Partei darf nur gegründet werden, wenn der Staat zustimmt.',o:JN,a:1,w:'Nach Art. 21 GG ist die Gründung von Parteien frei.'},
+    {t:'Die Opposition kontrolliert die Regierung, ist aber selbst nicht an der Regierung beteiligt.',o:JN,a:0,w:'Parteien ohne Mehrheit übernehmen diese Kontrollaufgabe.'},
+    {t:'Wer bei der Landtagswahl 2027 kandidieren will, darf auch unter 18 sein.',o:JN,a:1,w:'Gewählt werden darf nur, wer volljährig ist. Wählen dürfen ab 16.'},
+    {t:'„Links“ und „rechts“ sagen genau, wofür eine Partei in jedem Thema steht.',o:JN,a:1,w:'Die Begriffe sind nur eine grobe Orientierung.'}
+  ]);
   var LB=['Land NRW','Bund','Beide'];
   var Q=[
     {t:'Lehrpläne und Schulgesetz für die Schulen in NRW',o:LB,a:0,w:'Bildung ist Sache der Länder.'},
