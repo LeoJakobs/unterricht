@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <meta name="theme-color" content="#2447D6">
 <meta name="apple-mobile-web-app-title" content="Dezimalzahlen">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ueben.css">
 <style>.sheetwrap .sheet.cb *{box-sizing:content-box}</style>
@@ -25,7 +26,7 @@
 <svg viewBox="0 0 180 160" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M10 112h160" stroke-width="3"/><path d="M162 104l10 8-10 8" stroke-width="3"/><path d="M20 100v24M84 100v24M148 100v24" stroke-width="3"/><path d="M32.8 106v12M45.6 106v12M58.4 106v12M71.2 106v12M96.8 106v12M109.6 106v12M122.4 106v12M135.2 106v12" stroke-width="2"/><circle cx="109.6" cy="112" r="6" fill="#fff" stroke="none"/><text x="90" y="72" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-size="58" font-weight="700" fill="#fff" stroke="none">0,7</text></svg>
 </div></header>
 <div class="wrap">
-<nav class="jump" aria-label="Ansicht"><a href="#erklaerung" id="tab-e">Erklärung</a><a href="#arbeitsplan" id="tab-a">Arbeitsplan</a><a href="#ueben" id="tab-u">Üben</a></nav>
+<nav class="jump" aria-label="Ansicht"><a href="#erklaerung" id="tab-e">Erklärung</a><a href="#arbeitsplan" id="tab-a">Arbeitsplan</a><a href="#ueben" id="tab-u">Üben</a><a href="#aufgaben" id="tab-l">Aufgaben</a></nav>
 <main>
 <section class="sec" id="anim" style="margin-top:0">
 <div class="seg" id="scnbtns" role="group" aria-label="Teil der Erklärung"></div>
@@ -556,6 +557,7 @@
 </div>
 <div id="u-stage"></div>
 </section>
+<section class="sec" id="aufg" style="margin-top:0" hidden><div id="lp"></div><p class="hint">Beamer-Ansicht: Das Stift-Werkzeug funktioniert auch dort. Mit Esc geht es zurück.</p></section>
 </main>
 </div>
 <script>
@@ -564,9 +566,9 @@ var N=2,weg='orange';var PDF={orange:'2-Arbeitsplan-Dezimalzahlen-vergleichen-un
 function fit(){document.querySelectorAll('[data-sheet]').forEach(function(w){if(w.offsetParent===null)return;var s=w.querySelector('.sheet'),k=w.clientWidth/794;if(!k)return;s.style.transform='scale('+k+')';w.style.height=(1123*k)+'px'})}
 window.addEventListener('resize',fit);
 if(window.ResizeObserver)document.querySelectorAll('.sheets').forEach(function(e){new ResizeObserver(fit).observe(e)});
-function route(){var v=location.hash==='#arbeitsplan'?'a':location.hash==='#ueben'?'u':'e';
-document.getElementById('anim').hidden=v!=='e';document.getElementById('plan').hidden=v!=='a';document.getElementById('ueben').hidden=v!=='u';
-['e','a','u'].forEach(function(k){var t=document.getElementById('tab-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+function route(){var v=location.hash==='#arbeitsplan'?'a':location.hash==='#ueben'?'u':location.hash==='#aufgaben'?'l':'e';
+document.getElementById('anim').hidden=v!=='e';document.getElementById('plan').hidden=v!=='a';document.getElementById('ueben').hidden=v!=='u';document.getElementById('aufg').hidden=v!=='l';if(v==='l'&&window.LP)LP.fit();
+['e','a','u','l'].forEach(function(k){var t=document.getElementById('tab-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
 fit();setTimeout(fit,60);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 var seg=document.getElementById('weg');
@@ -584,7 +586,9 @@ await d.save({filename:PDF[weg],data:bl});msg.textContent='Gespeichert. Jetzt au
 catch(e){msg.textContent=(e&&e.code==='declined')?'Abgebrochen.':'Das Speichern hat nicht geklappt. Bitte frag deine Lehrkraft nach dem Blatt.'}})}catch(e){}})();
 })();
 </script>
-<script src="anim.js"></script><script src="fr.js"></script><script src="dz.js"></script><script src="scenes-2.js"></script><script src="anim-ui.js"></script><script src="ueben-2.js"></script><script src="ueben.js"></script><script src="../../pen.js?v=20261210a5"></script>
+<script src="anim.js"></script><script src="fr.js"></script><script src="dz.js"></script><script src="scenes-2.js"></script><script src="anim-ui.js"></script><script src="ueben-2.js"></script><script src="ueben.js"></script><script src="linienplan.js"></script>
+<script>window.LP=Linienplan.mount({el:"lp",folien:[{"titel": "Dezimalzahlen vergleichen und runden", "start": "Buch S. 62, die drei ▸-Aufgaben in den grünen Kästen", "linien": [{"farbe": "gelb", "start": [{"seite": "Heft S. 33", "nr": [2]}, {"seite": "Heft S. 36", "nr": [1]}], "basis": [{"seite": "Heft S. 34", "nr": [4, 5]}, {"seite": "Heft S. 35", "nr": [8]}, {"seite": "Heft S. 36", "nr": [3, 4]}], "plus": [{"seite": "Heft S. 34", "nr": [6]}, {"seite": "Heft S. 35", "nr": [9, 11]}, {"seite": "Heft S. 36", "nr": [2]}, {"seite": "Heft S. 37", "nr": [5, 6, 8]}, {"seite": "Heft S. 38", "nr": [10, 11, 13]}], "bonus": {"farbe": "orange", "gruppen": [{"seite": "Buch S. 63", "nr": [2, 3, 9, 11]}]}}, {"farbe": "orange", "basis": [{"seite": "Buch S. 63", "nr": [2, 3, 9, 12]}], "plus": [{"seite": "Buch S. 63", "nr": [5, 6, 7, 8, 10, 11]}], "bonus": {"farbe": "pink", "gruppen": [{"seite": "Buch S. 64", "nr": [1, 2, 7, 10]}]}}, {"farbe": "pink", "basis": [{"seite": "Buch S. 64", "nr": [1, 2, 7, 10]}], "plus": [{"seite": "Buch S. 64", "nr": [4, 5, 6, 8, 9, 11]}], "bonus": {"farbe": "lila", "gruppen": [{"seite": "Buch S. 65", "nr": [2, 3, 6, 9]}]}}]}]});if(location.hash==="#aufgaben")LP.fit();</script>
+<script src="../../pen.js?v=20261210a5"></script>
 <script src="../../pdfview.js?v=1"></script>
 </body>
 </html>
