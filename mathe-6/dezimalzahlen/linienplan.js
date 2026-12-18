@@ -70,10 +70,11 @@ function render(host,data){
   /* Bonus-Pillen zuerst bauen und messen */
   var lines=data.linien.map(function(l){
     var a=stops(l),b=l.bonus,nc=COL[b.farbe],pill=el('div','lp-end');
-    var same=b.farbe===l.farbe;
+    var same=b.farbe===l.farbe, hasLine=data.linien.some(function(x){return x.farbe===b.farbe});
     pill.innerHTML='<small>'+(same?'Bonus':'Bonus: umsteigen')+'</small>';
     var p=el('div','lp-pill');
     var h='';
+    if(!same&&hasLine){h='<span class="d" style="background:'+nc.c+'"></span><em>'+esc(nc.name)+'<i>Linie wechseln</i></em>';p.innerHTML=h;p.style.paddingLeft='10px';pill.appendChild(p);stage.appendChild(pill);return {l:l,a:a,pill:pill,p:p}}
     b.gruppen.forEach(function(g,gi){
       if(gi)h+='<span class="sep"></span>';
       h+='<em>'+(gi===0&&!same?esc(nc.name):'')+'<i>'+esc(g.seite)+'</i></em>';
