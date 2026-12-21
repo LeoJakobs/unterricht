@@ -277,6 +277,8 @@ body.beamer .reveal{display:inline-flex}
 .shirt{display:flex;height:64px;border-radius:6px;overflow:hidden;margin:12px 0 6px}
 .shirt span{display:flex;align-items:center;justify-content:center;font:700 13px var(--body);color:#fff;text-align:center;line-height:1.15;padding:0 2px;overflow:hidden}
 .shirt .e1,.shirtlist .e1{background:#6b2a1c}.shirt .e2,.shirtlist .e2{background:#a23b24}.shirt .e3,.shirtlist .e3{background:#8f531b}.shirt .e4,.shirtlist .e4{background:#5b6770}.shirt .e5,.shirtlist .e5{background:#3f3632}.shirt .e6,.shirtlist .e6{background:#d9a400;color:#1e1b19}
+.grp4{margin:6px 0 12px;grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.grp4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.grp4{grid-template-columns:1fr}}body.beamer .grp4{grid-template-columns:repeat(2,minmax(0,1fr))}.grp4 p{margin:0 0 4px}
+body.beamer .grp4 .cap{font-size:22px}
 .aufg{border:2px solid var(--line);border-radius:6px;padding:8px 14px;margin:10px 0}.aufg>summary{cursor:pointer;font-size:19px;min-height:40px;display:flex;align-items:center}
 .shirtlist{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
 .shirtlist li{display:flex;gap:10px;align-items:center}
@@ -743,16 +745,16 @@ body.beamer .shirt{height:90px}body.beamer .shirt span{font-size:18px}
     <p class="src"><span class="qn">M10</span> Buch S. 259: Kinder vor einer Suppenküche in Berlin, 1894</p>
     <div class="heft"><ol><li>Beschreibe das Bild in zwei Sätzen.</li><li>Was denkt das Mädchen vorne? Schreibe einen Satz in eine Gedankenblase. (Buch S. 261, Aufgabe 1)</li></ol></div>
   </div>
-  <div class="task step" data-label="2" data-name="Ziel oder Interesse">
-    <h3><span class="tag">Pflicht</span> Aufgabe 2: Ziel oder Interesse?</h3>
-    <p class="auftrag">Jede Gruppe wollte den Arbeitern helfen. Aber jede Gruppe hatte auch etwas selbst davon. Sortiere die Aussagen.</p>
-    <p class="cap">Tippe erst eine Karte an, dann das passende Feld. Frage dich: Hilft das den Arbeitern, oder hat die Gruppe selbst etwas davon?</p>
-    <div class="sorter" id="sort7"></div>
-  </div>
-  <div class="task step" data-label="3" data-name="Wahl 2" data-gate="Mein Steckbrief ist fertig.">
-    <h3><span class="tag wahl">Wahl 2</span> Aufgabe 3: Deine Gruppe</h3>
-    <p class="auftrag">Wähle eine Gruppe. In der nächsten Stunde spricht jemand für sie auf einer Bürgerversammlung.</p>
-    <p class="cap">Jede Gruppe sollte von mehreren gewählt werden.</p>
+  <div class="task step" data-label="2" data-name="Wahl 2" data-gate="Mein Steckbrief ist fertig.">
+    <h3><span class="tag wahl">Wahl 2</span> Aufgabe 2: Deine Gruppe</h3>
+    <p class="auftrag">Vier Gruppen versuchten, die Not der Arbeiter zu lindern. Wähle eine Gruppe und lies ihr Material im Buch. In der nächsten Stunde spricht jemand für sie auf einer Bürgerversammlung.</p>
+    <div class="cmp grp4">
+      <div><p class="dl">Die Kirchen</p><p><span class="qn">M11</span> Buch S. 259</p><p class="cap">Christen wie Amalie Sieveking und Adolph Kolping helfen Armen, Kranken und jungen Handwerkern.</p></div>
+      <div><p class="dl">Die Unternehmer</p><p><span class="qn">M12</span> Buch S. 260</p><p class="cap">Fabrikbesitzer helfen den Arbeitern in ihrer eigenen Fabrik.</p></div>
+      <div><p class="dl">Die Arbeiterbewegung</p><p><span class="qn">M14</span> Buch S. 260</p><p class="cap">Die Arbeiter schließen sich zusammen und helfen sich selbst.</p></div>
+      <div><p class="dl">Der Staat</p><p><span class="qn">M15</span> Buch S. 261</p><p class="cap">Reichskanzler Bismarck und die Regierung des Kaiserreichs machen Gesetze.</p></div>
+    </div>
+    <p class="cap">Jede Gruppe sollte von mehreren gewählt werden. Den Text in einfacher Sprache findest du, wenn du die Gruppe antippst.</p>
     <div class="choices" id="w2" role="group" aria-label="Gruppe wählen"></div>
     <div class="panel" id="w2p" aria-live="polite"></div>
     <div class="heft">
@@ -772,6 +774,13 @@ body.beamer .shirt{height:90px}body.beamer .shirt span{font-size:18px}
         </ul>
       </details>
     </div>
+  </div>
+  <div class="task step" data-label="3" data-name="Ziel oder Interesse" data-gate="1">
+    <h3><span class="tag">Pflicht</span> Aufgabe 3: Ziel oder Interesse?</h3>
+    <p class="auftrag">Jede Gruppe wollte den Arbeitern helfen. Aber jede Gruppe hatte auch etwas selbst davon. Sortiere die Aussagen.</p>
+    <p class="cap">Wer die Gruppe auf der Karte untersucht hat, entscheidet: Hilft das den Arbeitern, oder hat die Gruppe selbst etwas davon? Tippe erst eine Karte an, dann das passende Feld.</p>
+    <div class="sorter" id="sort7"></div>
+    <div class="heft"><h4>Ins Heft</h4><ol><li>Prüfe deinen Steckbrief: Stehen bei „Ziel“ und „Interesse“ wirklich verschiedene Dinge? Verbessere ihn, wenn nötig.</li></ol></div>
   </div>
   <div class="task step" data-label="Plus" data-name="Plus-Aufgabe" data-plus="1">
     <h3><span class="tag plus">Plus</span> Zuckerbrot und Peitsche</h3>
