@@ -49,6 +49,8 @@ css.textContent=[
 '.pz-ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:5}',
 '#anim .paper{position:relative}',
 '#pz-tafel svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}',
+/* Berührung darf nicht an einem Strich hängen: wird er gelöscht, käme das Loslassen nie an */
+'#pz-tafel>svg{pointer-events:none}',
 '#pz-laser{position:fixed;left:0;top:0;z-index:80;pointer-events:none}',
 '#pz-tafel{position:fixed;inset:0;z-index:60;background-color:#fff;background-image:linear-gradient(#c9dcec 1px,transparent 1px),linear-gradient(90deg,#c9dcec 1px,transparent 1px);background-size:28px 28px;touch-action:none;-webkit-user-select:none;user-select:none;cursor:crosshair}',
 '#pz-tafel[hidden]{display:none}',
@@ -181,9 +183,14 @@ function big(svg,n){return svg.replace('aria-hidden','width="'+n+'" height="'+n+
 /* ---------- Speichern im Browser ---------- */
 function load(k){try{var v=localStorage.getItem(PFX+k);return v?JSON.parse(v):null}catch(e){return null}}
 function store(k,v){try{if(v==null)localStorage.removeItem(PFX+k);else localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}
+function storeRaw(k,v){try{localStorage.setItem(PFX+k,v)}catch(e){}}
+/* Gespeichert wird erst in einer Schreibpause: das Speichern vieler Striche hält den Stift sonst kurz an */
 var dirty={},saveT=0;
-function markDirty(s){dirty[s.key]=s;clearTimeout(saveT);saveT=setTimeout(flush,250)}
-function flush(){for(var k in dirty){var s=dirty[k];if(s.key==='tafel')saveTafel();else store(k,s.strokes.length?s.dump():null)}dirty={}}
+function markDirty(s){dirty[s.key]=s;s._js=null;saveSoon()}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(function(){if(act||penIsOn())saveSoon();else flush()},900)}
+/* Text einer Fläche merken, damit unveränderte Tafel-Seiten nicht jedes Mal neu erzeugt werden */
+function dumpStr(s){return s._js||(s._js=JSON.stringify(s.dump()))}
+function flush(){clearTimeout(saveT);for(var k in dirty){var s=dirty[k];if(s.key==='tafel')saveTafel();else if(s.strokes.length)storeRaw(k,dumpStr(s));else store(k,null)}dirty={}}
 addEventListener('pagehide',flush);
 document.addEventListener('visibilitychange',function(){if(document.hidden)flush()});
 
@@ -234,7 +241,10 @@ Surface.prototype.place=function(s){if(s.m){var f=null,c=this.g.childNodes,i0=0;
 Surface.prototype.unit=function(){return 1};
 Surface.prototype.begin=function(e){var m=st.mode==='mark';
  return this.make([this.pt(e)],m?MARK[st.color]:COLORS[st.color][0],r1((m?st.mw:st.pw)*this.unit()),m,0)};
-Surface.prototype.add=function(s,e){var p=this.pt(e),l=s.pts[s.pts.length-1];if(Math.abs(l[0]-p[0])+Math.abs(l[1]-p[1])<1.2*this.scale())return;s.pts.push(p);s.el.setAttribute('d',pathD(s.pts))};
+Surface.prototype.add=function(s,e){var p=this.pt(e),l=s.pts[s.pts.length-1];if(Math.abs(l[0]-p[0])+Math.abs(l[1]-p[1])<1.2*this.scale())return;s.pts.push(p);later(s)};
+/* höchstens einmal pro Bild neu zeichnen, egal wie viele Punkte der Stift liefert */
+var rq=[],rqR=0;
+function later(s){if(rq.indexOf(s)<0)rq.push(s);if(!rqR)rqR=requestAnimationFrame(function(){rqR=0;var l=rq;rq=[];l.forEach(upd)})}
 Surface.prototype.redraw=function(s){upd(s)};
 function upd(s){if(isNote(s)){var L=noteLayout(s),x0=s.pts[0][0]-L.w/2,y0=s.pts[0][1]-L.h/2,o=L.w*0.025;
   [[s.sh,o],[s.bgr,0]].forEach(function(a){a[0].setAttribute('x',r1(x0+a[1]));a[0].setAttribute('y',r1(y0+a[1]));a[0].setAttribute('width',r1(L.w));a[0].setAttribute('height',r1(L.h));a[0].setAttribute('rx',r1(L.w*0.025))});
@@ -252,8 +262,7 @@ Surface.prototype.drop=function(s){var i=this.strokes.indexOf(s);if(i>=0)this.st
 Surface.prototype.erase=function(e){var p=this.pt(e),k=this.scale(),hit=[];
  this.strokes.forEach(function(s){var r=12*k+s.w/2;
   if(s.e){if(isNote(s))return;var bb=ibox(s),pd=10*k;if(p[0]>=bb[0]-pd&&p[0]<=bb[2]+pd&&p[1]>=bb[1]-pd&&p[1]<=bb[3]+pd)hit.push(s);return}
-  if(s.l){for(var j=0;j<s.pts.length;j++){if(segDist(p,s.pts[j],s.pts[j+1]||s.pts[j])<r){hit.push(s);return}}return}
-  for(var i=0;i<s.pts.length;i++){var dx=s.pts[i][0]-p[0],dy=s.pts[i][1]-p[1];if(dx*dx+dy*dy<r*r){hit.push(s);break}}});
+  for(var j=0;j<s.pts.length;j++){if(segDist(p,s.pts[j],s.pts[j+1]||s.pts[j])<r){hit.push(s);return}}});
  var me=this;hit.forEach(function(s){me.drop(s)});return hit};
 Surface.prototype.restore=function(list){var me=this;list.forEach(function(s){me.place(s);me.strokes.push(s)})};
 Surface.prototype.dump=function(){return this.strokes.map(function(s){var o={c:s.c,w:s.w,p:s.pts.map(function(q){return [r1(q[0]),r1(q[1])]})};if(s.m)o.m=1;if(s.l)o.l=s.l;if(s.e){o.e=s.e;if(s.b)o.b=s.b;if(s.bg)o.bg=s.bg;if(s.ar&&s.ar!==1)o.ar=r1(s.ar*1000)/1000}return o})};
@@ -314,8 +323,10 @@ function surfAt(e){if(st.blatt)return st.blatt;if(st.tafel)return pages[pi];var 
  if(el){if(paper&&paper.contains(el)&&animOn())return animSurf();var w=el.closest('[data-sheet]');if(w&&w._pz)return w._pz}
  return pageSurf()}
 function sizeLayer(){layer.style.height='0px';layer.style.width='0px';var de=document.documentElement;layer.style.width=de.scrollWidth+'px';layer.style.height=de.scrollHeight+'px'}
-sizeLayer();addEventListener('resize',sizeLayer);addEventListener('load',sizeLayer);
-if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(sizeLayer)}).observe(document.body);
+/* gebündelt: Safari meldet beim Scrollen laufend neue Größen (Adressleiste), jedes Messen kostet ein ganzes Layout */
+var szT=0;function sizeSoon(){clearTimeout(szT);szT=setTimeout(sizeLayer,120)}
+sizeLayer();addEventListener('resize',sizeSoon);addEventListener('load',sizeLayer);
+if(window.ResizeObserver)new ResizeObserver(sizeSoon).observe(document.body);
 
 /* Tafel: Seiten als A4-Blatt (hoch/quer) oder endlos, Papier kariert/liniert/leer */
 /* A4 im Tafel-Maßstab: 2 Kästchen (56 px) = 1 cm, also 21 × 29,7 cm wie Geodreieck und Zirkel */
@@ -341,17 +352,19 @@ function tview(){var pg=pages[pi],f=pfmt(pg),bg=(pg&&pg.bg)||'k',z=tv.z,sz=FMT[f
   else if(bg==='n'){tafel.style.backgroundImage='none'}
   else{tafel.style.backgroundImage='';tafel.style.backgroundSize=(28*z)+'px '+(28*z)+'px'}
   tafel.style.backgroundPosition=tv.x+'px '+tv.y+'px'}
- document.querySelectorAll('#pz-tbg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.bg===bg)});
- document.querySelectorAll('#pz-tfmt button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
- if(sel)selBox();if(typeof gScale==='function')gScale()}
+ if(tview.k!==bg+f){tview.k=bg+f;
+  document.querySelectorAll('#pz-tbg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.bg===bg)});
+  document.querySelectorAll('#pz-tfmt button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)})}
+ if(sel)selBox();gScaleSoon()}
+var tvR=0;function tviewSoon(){if(!tvR)tvR=requestAnimationFrame(function(){tvR=0;tview()})}
 var pclip=(function(){var c=mk('clipPath',{id:'pz-pclip'},tsv.querySelector('defs'));return mk('rect',{x:0,y:0,width:1176,height:1663},c)})();
 /* Blatt auf Bildschirmbreite einpassen (oben ausgerichtet); endlos: 100 % */
 function tfit(){var sz=FMT[pfmt(pages[pi])];if(!sz){tv={z:1,x:0,y:0};tview();return}
  var vw=innerWidth,vh=innerHeight,top=70,side=vw>700?110:16,z=Math.min((vw-2*side)/sz[0],1.6);
  if(sz[0]>sz[1])z=Math.min(z,(vh-top-16)/sz[1]);z=Math.max(0.2,z);tv={z:z,x:(vw-sz[0]*z)/2,y:top};tview()}
-function tzoom(nz,cx,cy){nz=Math.max(0.2,Math.min(5,nz));tv.x=cx-(cx-tv.x)/tv.z*nz;tv.y=cy-(cy-tv.y)/tv.z*nz;tv.z=nz;tview()}
+function tzoom(nz,cx,cy){nz=Math.max(0.2,Math.min(5,nz));tv.x=cx-(cx-tv.x)/tv.z*nz;tv.y=cy-(cy-tv.y)/tv.z*nz;tv.z=nz;tviewSoon()}
 var tdata=load('tafel')||null,tbgs=load('tafelbg')||[],tfmts=load('tafelfmt')||[],pages=(tdata||[[]]).map(function(d,i){var p=new Surface('tafel',tw,tbox,'z',d);p.bg=tbgs[i]||'k';p.fmt=tfmts[i]||(tdata?'e':'h');return p}),pi=0;
-function saveTafel(){var any=pages.some(function(p){return p.strokes.length});store('tafel',any?pages.map(function(p){return p.dump()}):null);store('tafelbg',any?pages.map(function(p){return p.bg||'k'}):null);store('tafelfmt',any?pages.map(function(p){return pfmt(p)}):null)}
+function saveTafel(){var any=pages.some(function(p){return p.strokes.length});if(any)storeRaw('tafel','['+pages.map(dumpStr).join(',')+']');else store('tafel',null);store('tafelbg',any?pages.map(function(p){return p.bg||'k'}):null);store('tafelfmt',any?pages.map(function(p){return pfmt(p)}):null)}
 function tmenus(which){[['pz-tmenu','pz-tpg'],['pz-tsmenu','pz-tshare']].forEach(function(a){var on=a[0]===which;document.getElementById(a[0]).hidden=!on;document.getElementById(a[1]).setAttribute('aria-expanded',on)});var d=document.getElementById('pz-tdel');d.textContent='Seite löschen';d._sure=0}
 function showPage(fit){pages.forEach(function(p,i){p.show(i===pi)});
  document.getElementById('pz-tpg').textContent='Seite '+(pi+1)+' / '+pages.length+' ▾';
@@ -420,18 +433,32 @@ function makePDF(imgs){var parts=[],len=0,offs=[];
  return new Blob(parts,{type:'application/pdf'})}
 
 /* Tafel: ein Finger verschiebt, zwei Finger zoomen; Mac: Scrollen verschiebt, Pinch/Strg+Scrollen zoomt */
-var tt={};
-var ttL={};
-tafel.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'||e.target.closest('#pz-thead')||palm()||bigP(e))return;if(Object.keys(tt).filter(function(k){return k!=='_s'}).length===0){ttL={id:e.pointerId};lpBegin(ttL,e.clientX,e.clientY)}else lpCancel(ttL);tt0=[e.clientX,e.clientY,performance.now(),Object.keys(tt).filter(function(k){return k!=='_s'}).length];tt[e.pointerId]=[e.clientX,e.clientY];tt._s=null});
-tafel.addEventListener('pointermove',function(e){if(e.pointerType!=='touch'||!tt[e.pointerId])return;if(ttL.id===e.pointerId&&lpMove(ttL,e.clientX,e.clientY)){tt[e.pointerId]=[e.clientX,e.clientY];return}if(tt0&&Math.abs(e.clientX-tt0[0])+Math.abs(e.clientY-tt0[1])>8)lpCancel(ttL);var o=tt[e.pointerId],ids=Object.keys(tt).filter(function(k){return k!=='_s'});
- if(ids.length===1){tv.x+=e.clientX-o[0];tv.y+=e.clientY-o[1];tt[e.pointerId]=[e.clientX,e.clientY];tview();return}
- tt[e.pointerId]=[e.clientX,e.clientY];var a=tt[ids[0]],b=tt[ids[1]],cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,d=Math.hypot(a[0]-b[0],a[1]-b[1]);
- if(!tt._s){tt._s={d:d,cx:cx,cy:cy};return}
- tv.x+=cx-tt._s.cx;tv.y+=cy-tt._s.cy;tzoom(tv.z*d/tt._s.d,cx,cy);tt._s={d:d,cx:cx,cy:cy}});
-var tt0=null;
-function ttEnd(e){if(ttL.id===e.pointerId&&lpEnd(ttL)){delete tt[e.pointerId];tt._s=null;return}if(e.type==='pointerup'&&tt0&&Math.abs(e.clientX-tt0[0])+Math.abs(e.clientY-tt0[1])<8&&sel&&!inSel(e)&&!e.target.closest('#pz-thead')){clearSel();delete tt[e.pointerId];tt._s=null;return}if(e.type==='pointerup'&&tt0&&tt0[3]===0&&tt[e.pointerId]&&st.mode==='text'&&Math.abs(e.clientX-tt0[0])+Math.abs(e.clientY-tt0[1])<8&&performance.now()-tt0[2]<500&&!e.target.closest('#pz-thead'))textTap(e,true);delete tt[e.pointerId];tt._s=null}
-tafel.addEventListener('pointerup',ttEnd);tafel.addEventListener('pointercancel',ttEnd);
-tafel.addEventListener('wheel',function(e){e.preventDefault();if(e.ctrlKey)tzoom(tv.z*Math.exp(-e.deltaY*0.01),e.clientX,e.clientY);else{tv.x-=e.deltaX;tv.y-=e.deltaY;tview()}},{passive:false});
+/* gilt für Tafel und Blatt: V = {x,y,z}-Ansicht */
+function panZoom(el,head,V,show,zoom){var P={t:{},L:{}},s=null,p0=null;
+ P.reset=function(){P.t={};s=null;p0=null;lpEnd(P.L);P.L={}};
+ el.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'||e.target.closest(head)||penIsOn()||palmG||bigP(e))return;
+  var n=Object.keys(P.t).length,doubt=palm();if(P.L.lift)return;
+  if(doubt&&inSel(e))return;
+  if(n===0&&!doubt){P.L={id:e.pointerId};lpBegin(P.L,e.clientX,e.clientY)}else lpCancel(P.L);
+  p0=doubt?null:[e.clientX,e.clientY,performance.now(),n];s=null;
+  P.t[e.pointerId]={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),doubt:doubt,ok:!writing()}});
+ el.addEventListener('pointermove',function(e){var o=P.t[e.pointerId];if(e.pointerType!=='touch'||!o)return;var X=e.clientX,Y=e.clientY;
+  if(P.L.id===e.pointerId&&lpMove(P.L,X,Y)){o.x=X;o.y=Y;return}
+  var d=Math.hypot(X-o.x0,Y-o.y0);if(d>8)lpCancel(P.L);
+  if(!o.ok&&swipe(d,performance.now()-o.t,o.doubt)){o.ok=true;o.x=X;o.y=Y}
+  var ids=Object.keys(P.t);
+  if(ids.length===1){if(!o.ok)return;var v=V();v.x+=X-o.x;v.y+=Y-o.y;o.x=X;o.y=Y;show();return}
+  o.x=X;o.y=Y;var a=P.t[ids[0]],b=P.t[ids[1]];if(!a.ok&&!b.ok)return;
+  var cx=(a.x+b.x)/2,cy=(a.y+b.y)/2,D=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
+  if(s){var w=V();w.x+=cx-s.cx;w.y+=cy-s.cy;zoom(w.z*D/s.d,cx,cy)}s={d:D,cx:cx,cy:cy}});
+ function end(e){if(!P.t[e.pointerId])return;delete P.t[e.pointerId];s=null;
+  if(P.L.id===e.pointerId&&lpEnd(P.L))return;
+  if(e.type!=='pointerup'||!p0||Math.abs(e.clientX-p0[0])+Math.abs(e.clientY-p0[1])>=8||e.target.closest(head))return;
+  if(sel&&!inSel(e)){clearSel();return}
+  if(p0[3]===0&&st.mode==='text'&&performance.now()-p0[2]<500)textTap(e,true)}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);return P}
+var TP=panZoom(tafel,'#pz-thead',function(){return tv},tviewSoon,tzoom);
+tafel.addEventListener('wheel',function(e){e.preventDefault();if(e.ctrlKey)tzoom(tv.z*Math.exp(-e.deltaY*0.01),e.clientX,e.clientY);else{tv.x-=e.deltaX;tv.y-=e.deltaY;tviewSoon()}},{passive:false});
 
 /* ---------- Lineal mit Winkelanzeige ----------
    Finger/Maus ziehen = verschieben, runder Griff = drehen, zwei Finger = drehen;
@@ -514,6 +541,8 @@ function gCm(){
  var w=el&&el.closest('[data-sheet]');if(w)return w.getBoundingClientRect().width/21;
  return 37.8}
 function gScale(){if(typeof GD==='undefined'||!GD||!GD.on)return;var c=gCm();if(Math.abs(c-GD.cm)/GD.cm>0.004){gBuild(c);gview()}}
+/* beim Zoomen erst am Ende neu aufbauen */
+function gScaleSoon(){clearTimeout(gScale._t);gScale._t=setTimeout(gScale,120)}
 function gview(){gd.style.transform='translate('+(GD.x-GD.L/2)+'px,'+(GD.y-GD.H)+'px) rotate('+GD.a+'deg)';
  var d=((Math.round(-GD.a)%360)+360)%360;if(d>180)d=d-360;var ga=document.getElementById('pz-gang');if(ga)ga.textContent=Math.abs(d)+'°'}
 function setGeo(on){GD.on=on;if(on&&!GD.x){GD.x=innerWidth/2;GD.y=innerHeight/2+GD.H/2}gd.style.display=on?'block':'none';gview();if(on)gScale();sync()}
@@ -625,8 +654,9 @@ var blatt=document.createElement('div');blatt.id='pz-blatt';blatt.hidden=true;
 blatt.innerHTML='<div class="pz-head"><button type="button" id="pz-bclose" title="Zurück zur Seite (Esc)">✕ Schließen</button><button type="button" id="pz-bfit" title="Ganzes Blatt zeigen">Ganzes Blatt</button><button type="button" id="pz-bwide" title="Auf Breite zoomen">Breite</button><button type="button" id="pz-bzoom" title="Zoom">100 %</button></div><div id="pz-bv"></div>';
 var bsv=mk('svg',{'class':'pz-bsv'});blatt.appendChild(bsv);document.body.appendChild(blatt);
 var bv=blatt.querySelector('#pz-bv'),bvw={z:1,x:0,y:0},bOld=null;
-function bview(){bv.style.transform='translate('+bvw.x+'px,'+bvw.y+'px) scale('+bvw.z+')';document.getElementById('pz-bzoom').textContent=Math.round(bvw.z*100)+' %';if(sel)selBox();gScale()}
-function bzoom(nz,cx,cy){nz=Math.max(0.2,Math.min(6,nz));bvw.x=cx-(cx-bvw.x)/bvw.z*nz;bvw.y=cy-(cy-bvw.y)/bvw.z*nz;bvw.z=nz;bview()}
+function bview(){bv.style.transform='translate('+bvw.x+'px,'+bvw.y+'px) scale('+bvw.z+')';document.getElementById('pz-bzoom').textContent=Math.round(bvw.z*100)+' %';if(sel)selBox();gScaleSoon()}
+var bvR=0;function bviewSoon(){if(!bvR)bvR=requestAnimationFrame(function(){bvR=0;bview()})}
+function bzoom(nz,cx,cy){nz=Math.max(0.2,Math.min(6,nz));bvw.x=cx-(cx-bvw.x)/bvw.z*nz;bvw.y=cy-(cy-bvw.y)/bvw.z*nz;bvw.z=nz;bviewSoon()}
 function bfit(wide){var W=innerWidth,H=innerHeight,top=70;bvw.z=wide?(W-24)/794:Math.min((W-24)/794,(H-top-12)/1123);bvw.x=(W-794*bvw.z)/2;bvw.y=top;bview()}
 function openBlatt(s){if(!s||!s.wrap)return;if(ed)edCommit();clearSel();hidePaste();if(st.tafel)setTafel(false);
  var src=s.wrap.querySelector('.sheet')||s.wrap.firstElementChild,cl=src.cloneNode(true);cl.classList.add('pz-clone');
@@ -634,7 +664,7 @@ function openBlatt(s){if(!s||!s.wrap)return;if(ed)edCommit();clearSel();hidePast
  bv.innerHTML='';bv.appendChild(cl);
  var ov=s.g.parentNode;bOld={s:s,ov:ov,box:s.box,m:st.mode,ph:panel.hidden};bv.appendChild(ov);s.box=function(){return bv.getBoundingClientRect()};
  st.blatt=s;blatt.hidden=false;if(st.mode==='off'||st.mode==='erase'&&false)st.mode='pen';openPanel();bfit(innerWidth<innerHeight);sync()}
-function closeBlatt(){if(!st.blatt)return;if(ed)edCommit();setTimeout(gScale,0);clearSel();hidePaste();var o=bOld;o.s.wrap.appendChild(o.ov);o.s.box=o.box;bv.innerHTML='';st.blatt=null;blatt.hidden=true;bOld=null;act=null;bt={};bt0=null;
+function closeBlatt(){if(!st.blatt)return;finishAct();if(ed)edCommit();setTimeout(gScale,0);clearSel();hidePaste();var o=bOld;o.s.wrap.appendChild(o.ov);o.s.box=o.box;bv.innerHTML='';st.blatt=null;blatt.hidden=true;bOld=null;BP.reset();
  /* Modus von vorher wiederherstellen: war der Stift aus, ist er wieder aus und die Seite scrollt normal */
  if(o.m==='off'){st.mode='off';if(o.ph){panel.hidden=true;fab.setAttribute('aria-expanded','false')}}sync()}
 document.getElementById('pz-bclose').onclick=closeBlatt;
@@ -642,18 +672,8 @@ document.getElementById('pz-bfit').onclick=function(){bfit(false)};
 document.getElementById('pz-bwide').onclick=function(){bfit(true)};
 document.getElementById('pz-bzoom').onclick=function(){var cx=innerWidth/2,cy=innerHeight/2;bzoom(1,cx,cy)};
 /* ein Finger verschiebt, zwei Finger zoomen; Mac: Scrollen verschiebt, Pinch/Strg+Scrollen zoomt */
-var bt={};
-var btL={};
-blatt.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'||e.target.closest('.pz-head')||palm()||bigP(e))return;if(Object.keys(bt).filter(function(k){return k!=='_s'}).length===0){btL={id:e.pointerId};lpBegin(btL,e.clientX,e.clientY)}else lpCancel(btL);bt0=[e.clientX,e.clientY,performance.now(),Object.keys(bt).filter(function(k){return k!=='_s'}).length];bt[e.pointerId]=[e.clientX,e.clientY];bt._s=null});
-blatt.addEventListener('pointermove',function(e){if(e.pointerType!=='touch'||!bt[e.pointerId])return;if(btL.id===e.pointerId&&lpMove(btL,e.clientX,e.clientY)){bt[e.pointerId]=[e.clientX,e.clientY];return}if(bt0&&Math.abs(e.clientX-bt0[0])+Math.abs(e.clientY-bt0[1])>8)lpCancel(btL);var o=bt[e.pointerId],ids=Object.keys(bt).filter(function(k){return k!=='_s'});
- if(ids.length===1){bvw.x+=e.clientX-o[0];bvw.y+=e.clientY-o[1];bt[e.pointerId]=[e.clientX,e.clientY];bview();return}
- bt[e.pointerId]=[e.clientX,e.clientY];var a=bt[ids[0]],b=bt[ids[1]],cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,d=Math.hypot(a[0]-b[0],a[1]-b[1]);
- if(!bt._s){bt._s={d:d,cx:cx,cy:cy};return}
- bvw.x+=cx-bt._s.cx;bvw.y+=cy-bt._s.cy;bzoom(bvw.z*d/bt._s.d,cx,cy);bt._s={d:d,cx:cx,cy:cy}});
-var bt0=null;
-function btEnd(e){if(btL.id===e.pointerId&&lpEnd(btL)){delete bt[e.pointerId];bt._s=null;return}if(e.type==='pointerup'&&bt0&&Math.abs(e.clientX-bt0[0])+Math.abs(e.clientY-bt0[1])<8&&sel&&!inSel(e)&&!e.target.closest('.pz-head')){clearSel();delete bt[e.pointerId];bt._s=null;return}if(e.type==='pointerup'&&bt0&&bt0[3]===0&&bt[e.pointerId]&&st.mode==='text'&&Math.abs(e.clientX-bt0[0])+Math.abs(e.clientY-bt0[1])<8&&performance.now()-bt0[2]<500&&!e.target.closest('.pz-head'))textTap(e,true);delete bt[e.pointerId];bt._s=null}
-blatt.addEventListener('pointerup',btEnd);blatt.addEventListener('pointercancel',btEnd);
-blatt.addEventListener('wheel',function(e){e.preventDefault();if(e.ctrlKey)bzoom(bvw.z*Math.exp(-e.deltaY*0.01),e.clientX,e.clientY);else{bvw.x-=e.deltaX;bvw.y-=e.deltaY;bview()}},{passive:false});
+var BP=panZoom(blatt,'.pz-head',function(){return bvw},bviewSoon,bzoom);
+blatt.addEventListener('wheel',function(e){e.preventDefault();if(e.ctrlKey)bzoom(bvw.z*Math.exp(-e.deltaY*0.01),e.clientX,e.clientY);else{bvw.x-=e.deltaX;bvw.y-=e.deltaY;bviewSoon()}},{passive:false});
 blatt.addEventListener('touchmove',function(e){if(!e.target.closest('.pz-head'))e.preventDefault()},{passive:false});
 addEventListener('resize',function(){if(st.blatt&&sel)selBox()});
 /* Knopf „Blatt groß“ auf jedem Arbeitsblatt */
@@ -670,26 +690,27 @@ if(window.visualViewport){visualViewport.addEventListener('resize',pinVV);visual
 /* ---------- Laserpointer ---------- */
 var lc=document.createElement('canvas');lc.id='pz-laser';document.body.appendChild(lc);
 var cx=lc.getContext('2d'),lstr=[],dot=null,dotT=0,dotPen=false,raf=0;
-function sizeLaser(){var dpr=window.devicePixelRatio||1;lc.style.width=innerWidth+'px';lc.style.height=innerHeight+'px';lc.width=innerWidth*dpr;lc.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-sizeLaser();addEventListener('resize',sizeLaser);if(window.visualViewport)visualViewport.addEventListener('resize',sizeLaser);
+/* Größe nur setzen, wenn der Laser gebraucht wird und sich etwas geändert hat: die Leinwand neu anzulegen ist teuer */
+function sizeLaser(){var dpr=window.devicePixelRatio||1,key=innerWidth+'x'+innerHeight+'x'+dpr;if(lc._k===key)return;lc._k=key;lc.style.width=innerWidth+'px';lc.style.height=innerHeight+'px';lc.width=innerWidth*dpr;lc.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+lc.style.display='none';addEventListener('resize',function(){if(raf)sizeLaser()});
 /* Laserlinie bleibt voll sichtbar, solange der Stift aufliegt, und verblasst erst nach dem Abheben */
 var FADE=900;
 function tick(){raf=0;var now=performance.now();cx.clearRect(0,0,innerWidth,innerHeight);
  lstr=lstr.filter(function(l){return !l.end||now-l.end<FADE});
  cx.lineCap='round';cx.lineJoin='round';
  lstr.forEach(function(l){if(l.p.length<2)return;var k=l.end?1-(now-l.end)/FADE:1;
-  cx.strokeStyle='rgba(255,40,40,'+(0.9*k).toFixed(3)+')';cx.lineWidth=4+3*k;cx.shadowColor='rgba(255,0,0,.8)';cx.shadowBlur=14*k;
-  cx.beginPath();cx.moveTo(l.p[0][0],l.p[0][1]);for(var i=1;i<l.p.length;i++)cx.lineTo(l.p[i][0],l.p[i][1]);cx.stroke()});
- cx.shadowBlur=0;
+    cx.beginPath();cx.moveTo(l.p[0][0],l.p[0][1]);for(var i=1;i<l.p.length;i++)cx.lineTo(l.p[i][0],l.p[i][1]);
+  /* Leuchten aus breiten, blassen Linien statt Weichzeichner (der ruckelt auf dem iPad bei langen Strichen) */
+  [[18,.1],[11,.2],[0,.9]].forEach(function(g){cx.strokeStyle='rgba(255,40,40,'+(g[1]*k).toFixed(3)+')';cx.lineWidth=4+3*k+g[0]*k;cx.stroke()})});
  /* Punkt: bei Maus sichtbar, bis sie die Seite verlässt; beim Stift nur, solange er da ist */
  var show=dot&&st.mode==='laser'&&(dotPen?now-dotT<120:now-dotT<4000);
  if(show){var g=cx.createRadialGradient(dot.x,dot.y,0,dot.x,dot.y,22);g.addColorStop(0,'rgba(255,60,60,.55)');g.addColorStop(1,'rgba(255,0,0,0)');
   cx.fillStyle=g;cx.beginPath();cx.arc(dot.x,dot.y,22,0,7);cx.fill();
   cx.fillStyle='#ff2a2a';cx.beginPath();cx.arc(dot.x,dot.y,7,0,7);cx.fill();
   cx.fillStyle='rgba(255,255,255,.85)';cx.beginPath();cx.arc(dot.x-2,dot.y-2,2.2,0,7);cx.fill()}
- if(lstr.length||show)raf=requestAnimationFrame(tick)}
+ if(lstr.length||show)raf=requestAnimationFrame(tick);else lc.style.display='none'}
 function kick(){if(!raf)raf=requestAnimationFrame(tick)}
-function laserMove(e,down,first){if(down)clearTimeout(lgT);dot={x:e.clientX,y:e.clientY};dotT=performance.now();dotPen=e.pointerType==='pen'&&!down;
+function laserMove(e,down,first){sizeLaser();lc.style.display='';if(down)clearTimeout(lgT);dot={x:e.clientX,y:e.clientY};dotT=performance.now();dotPen=e.pointerType==='pen'&&!down;
  if(down){if(first||!lstr.length||lstr[lstr.length-1].end)lstr.push({p:[],end:0});lstr[lstr.length-1].p.push([e.clientX,e.clientY])}kick()}
 /* Nach dem Abheben kurz warten: setzt der Stift in dieser Zeit wieder an, bleiben alle Laserstriche stehen
    und verblassen erst gemeinsam, wenn endgültig abgehoben wurde. */
@@ -747,7 +768,7 @@ function toClient(surf,q){var r=surf.box(),k=surf.scale();return [r.left+q[0]/k,
 function inPoly(p,poly){var c=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var a=poly[i],b=poly[j];
  if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 function selBox(){if(!sel)return;var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,pad=0;
- sel.items.forEach(function(it){var k=it.s.scale();it.list.forEach(function(s){var qs=s.pts;if(s.e){var bb=ibox(s);qs=[[bb[0],bb[1]],[bb[2],bb[3]]]}else pad=Math.max(pad,s.w/2/k);qs.forEach(function(q){var c=toClient(it.s,q);x0=Math.min(x0,c[0]);y0=Math.min(y0,c[1]);x1=Math.max(x1,c[0]);y1=Math.max(y1,c[1])})})});
+ sel.items.forEach(function(it){var k=it.s.scale(),R=it.s.box();it.list.forEach(function(s){var qs=s.pts;if(s.e){var bb=ibox(s);qs=[[bb[0],bb[1]],[bb[2],bb[3]]]}else pad=Math.max(pad,s.w/2/k);qs.forEach(function(q){var c=[R.left+q[0]/k,R.top+q[1]/k];x0=Math.min(x0,c[0]);y0=Math.min(y0,c[1]);x1=Math.max(x1,c[0]);y1=Math.max(y1,c[1])})})});
  pad+=8;var H=hostR();sel.b=[x0-pad-H.left,y0-pad-H.top,x1+pad-H.left,y1+pad-H.top];
  var host=hostEl();if(selDiv.parentNode!==host)host.appendChild(selDiv);
  var ox=0,oy=0;
@@ -769,6 +790,8 @@ pasteBar.style.cssText=selBar.style.cssText+';flex-wrap:wrap;max-width:calc(100v
 [selBar,pasteBar].forEach(function(b){
  b.addEventListener('pointerdown',function(e){e.stopPropagation()});
  b.addEventListener('pointerup',function(e){e.stopPropagation()});
+ /* sonst sperrt die Ebene das Antippen mit dem Stift (und mit dem Finger kurz nach dem Schreiben) */
+ ['touchstart','touchmove'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
  b.addEventListener('click',function(e){e.stopPropagation();var t=e.target.closest('button');if(!t)return;var a=t.dataset.a;
   if(a==='write'){var n=selNote();if(n){clearSel();noteOpen(n.s,n.it)}}else if(a==='copy'){copySel();clearSel()}else if(a==='cut'){copySel();deleteSel()}else if(a==='dup')dupSel();else if(a==='del')deleteSel();
   else if(a==='paste'){hidePaste();pasteAt(b._x,b._y)}
@@ -815,10 +838,10 @@ function deleteSel(){if(!sel)return;var parts=sel.items.map(function(it){it.list
 function recolorSel(){if(!sel)return;var parts=sel.items.map(function(it){var old=it.list.map(function(s){return s.c});
  it.list.forEach(function(s){recolor(s,s.m?MARK[st.color]:COLORS[st.color][0])});markDirty(it.s);return {s:it.s,rc:{list:it.list.slice(),old:old}}});push({parts:parts})}
 function lassoSelect(poly){var items=[];
- visible().forEach(function(surf){var list=surf.strokes.filter(function(s){var pts=s.pts;
+ visible().forEach(function(surf){var R=surf.box(),k=surf.scale(),list=surf.strokes.filter(function(s){var pts=s.pts;
    if(s.e){var bb=ibox(s);pts=[[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2]]}
    else if(s.l===1&&pts.length===2)pts=[pts[0],[(pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2],pts[1]];
-   var n=0;pts.forEach(function(q){if(inPoly(toClient(surf,q),poly))n++});return n/pts.length>=0.6});
+   var n=0;pts.forEach(function(q){if(inPoly([R.left+q[0]/k,R.top+q[1]/k],poly))n++});return n/pts.length>=0.6});
   if(list.length)items.push({s:surf,list:list})});
  if(items.length){sel={items:items};addKids();selBox()}}
 function lassoPath(poly){if(!lassoG)return;var H=hostR(),ox=-H.left,oy=-H.top;
@@ -979,15 +1002,17 @@ function tapOff(e){if(sel&&!inSel(e)){clearSel();return true}hidePaste();return 
 var INTER='button,a,select,input,textarea,label,summary,[role=button]';
 var act=null,lastPt=[innerWidth/2,innerHeight/2];
 addEventListener('pointermove',function(e){lastPt=[e.clientX,e.clientY]},true);
-function under(e){var zv=(typeof zk!=='undefined')?zk.style.visibility:'';if(typeof zk!=='undefined')zk.style.visibility='hidden';var r_=under0(e);if(typeof zk!=='undefined')zk.style.visibility=zv;return r_}
-function under0(e){var host=hostEl(),pe=host.style.pointerEvents,rp=rul.style.pointerEvents,gv=gd.style.visibility;host.style.pointerEvents='none';rul.style.pointerEvents='none';gd.style.visibility='hidden';
- var el=document.elementFromPoint(e.clientX,e.clientY);host.style.pointerEvents=pe;rul.style.pointerEvents=rp;gd.style.visibility=gv;return el}
+function under(e){var skip=[hostEl(),rul,gd,zk],l=document.elementsFromPoint(e.clientX,e.clientY);
+ for(var i=0;i<l.length;i++)if(!skip.some(function(x){return x.contains(l[i])}))return l[i];return null}
 function fireTap(e){var el=under(e);if(!el)return false;var t=el.closest(INTER);if(!t||t.closest('#pz-bar'))return false;
  if(t.tagName==='SELECT'||t.tagName==='INPUT'||t.tagName==='TEXTAREA'){t.focus();return true}t.click();return true}
 function down(e,onTafel){
  if(e.button>0)return;
- if(e.pointerType==='touch'){if(onTafel||palm()||bigP(e))return;act={touch:true,id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:0};lpBegin(act,e.clientX,e.clientY);return}
- e.preventDefault();
+ if(e.pointerType==='touch'){if(onTafel||penIsOn())return;
+  /* zweiter Finger: kein langes Drücken, kein Antippen */
+  if(act&&act.touch){if(!act.lift)finishAct();return}
+  if(palm()||bigP(e))return;finishAct();act={touch:true,id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:0};lpBegin(act,e.clientX,e.clientY);return}
+ e.preventDefault();finishAct();
  try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
  act={id:e.pointerId,sx:e.clientX,sy:e.clientY,t0:performance.now(),moved:0,gone:[]};
  if(st.mode==='laser'){laserMove(e,true,true);return}
@@ -1009,6 +1034,9 @@ function moveEv(e){
  e.preventDefault();
  act.moved=Math.max(act.moved,Math.abs(e.clientX-act.sx)+Math.abs(e.clientY-act.sy));
  var list=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(!list.length)list=[e];
+ /* hier zählt nur die letzte Stelle */
+ if(act.drag||act.rul||act.straight||st.mode==='sticker')list=[e];
+ var es=st.mode==='erase'?surfAt(e):null;
  list.forEach(function(ev){
   if(st.mode==='laser')laserMove(ev,true,false);
   else if(st.mode==='sticker'&&act.s){act.s.pts=[act.surf.pt(ev)];upd(act.s)}
@@ -1017,7 +1045,7 @@ function moveEv(e){
    if(act.rul){var q=rulProj(ev,act.rul);act.s.pts=[act.s.pts[0],act.surf.pt({clientX:q[0],clientY:q[1]})];act.surf.redraw(act.s)}
    else if(act.straight){act.s.pts=[act.s.pts[0],lineEnd(act.surf,act.s.pts[0],act.surf.pt(ev),act.s)];act.surf.redraw(act.s)}
    else{var sm=smooth(act,ev);act.surf.add(act.s,{clientX:sm[0],clientY:sm[1]});act.raw=ev;holdMove(act,ev)}}
-  else if(st.mode==='erase'){var s=st.blatt||(st.tafel?pages[pi]:surfAt(ev));if(s){var g=s.erase(ev);if(g.length)act.gone.push({s:s,l:g})}}
+  else if(st.mode==='erase'){if(es){var g=es.erase(ev);if(g.length)act.gone.push({s:es,l:g})}}
   else if(st.mode==='lasso'){
    if(act.drag){var dx=ev.clientX-act.drag.x,dy=ev.clientY-act.drag.y;act.drag.x=ev.clientX;act.drag.y=ev.clientY;act.drag.dx+=dx;act.drag.dy+=dy;
     sel.items.forEach(function(it){var k=it.s.scale();it.list.forEach(function(s){move(s,dx*k,dy*k)})});selBox()}
@@ -1039,7 +1067,7 @@ function up(e,onTafel){
  if(a.txt){if(tap&&!onTafel&&!a.txt.hit&&fireTap(e))return;if(tap)edOpen(a.txt.s,a.txt.hit,a.txt.x,a.txt.y);return}
  if(tap&&!onTafel&&!a.drag&&fireTap(e)){lassoEnd();if(a.s)a.surf.drop(a.s);a.gone.forEach(function(x){x.s.restore(x.l)});return}
  if(st.mode==='lasso'){lassoEnd();
-  if(a.drag){if(a.drag.dx||a.drag.dy){push({parts:sel.items.map(function(it){var k=it.s.scale();markDirty(it.s);return {s:it.s,mv:{list:it.list.slice(),dx:a.drag.dx*k,dy:a.drag.dy*k}}})})}return}
+  if(a.drag){dragDone(a);return}
   if(a.poly&&a.poly.length>4)lassoSelect(a.poly);
   else if(tap&&!sel)showPaste(e.clientX,e.clientY,true);
   return}
@@ -1071,7 +1099,11 @@ function commit(a){var parts=[];
  if(a.s){parts.push({s:a.surf,add:a.s})}
  var m=[];a.gone.forEach(function(x){var f=m.filter(function(p){return p.s===x.s})[0];if(f)f.del=f.del.concat(x.l);else m.push({s:x.s,del:x.l.slice()})});parts=parts.concat(m);
  if(parts.length){push({parts:parts});parts.forEach(function(p){markDirty(p.s)})}}
-function cancel(e){if(act&&act.id===e.pointerId){if(st.mode==='laser'&&!act.touch)laserUp();if(act.touch)lpEnd(act);clearTimeout(act.holdT);lassoEnd();if(!act.touch&&!act.poly&&!act.drag)commit(act);act=null}}
+function dragDone(a){if(sel&&(a.drag.dx||a.drag.dy))push({parts:sel.items.map(function(it){var k=it.s.scale();markDirty(it.s);return {s:it.s,mv:{list:it.list.slice(),dx:a.drag.dx*k,dy:a.drag.dy*k}}})})}
+/* laufende Aktion sauber beenden (Abbruch durch iOS, verlorenes Loslassen, Werkzeugwechsel): nichts bleibt ungespeichert stehen */
+function finishAct(){var a=act;act=null;if(!a)return;clearTimeout(a.holdT);if(a.touch){lpEnd(a);return}
+ lassoEnd();if(st.mode==='laser')laserUp();if(a.drag)dragDone(a);else if(!a.poly)commit(a)}
+function cancel(e){if(act&&act.id===e.pointerId)finishAct()}
 [[layer,false],[tafel,true],[blatt,true]].forEach(function(h){var el=h[0],t=h[1];
  el.addEventListener('pointerdown',function(e){if(t&&e.target.closest('#pz-thead,.pz-head'))return;down(e,t)});
  el.addEventListener('pointermove',moveEv);
@@ -1084,17 +1116,20 @@ function cancel(e){if(act&&act.id===e.pointerId){if(st.mode==='laser'&&!act.touc
 /* Finger scrollt nativ (mit Schwung); nur der Apple Pencil und ein angehobenes Objekt blockieren das Scrollen */
 function isStylus(e){for(var i=0;i<e.touches.length;i++)if(e.touches[i].touchType==='stylus')return true;return false}
 layer.addEventListener('touchstart',function(e){if(st.mode!=='off'&&(isStylus(e)||palm()))e.preventDefault()},{passive:false});
-layer.addEventListener('touchmove',function(e){if(st.mode!=='off'&&(isStylus(e)||palmG||(act&&(!act.touch||act.lift))))e.preventDefault()},{passive:false});
+layer.addEventListener('touchmove',function(e){if(st.mode!=='off'&&e.cancelable&&(isStylus(e)||palmG||heldTouch()||(act&&(!act.touch||act.lift))))e.preventDefault()},{passive:false});
 tafel.addEventListener('touchmove',function(e){if(!e.target.closest('#pz-thead'))e.preventDefault()},{passive:false});
 /* Handflächenauflage: solange der Stift aufliegt, schwebt (iPads mit Hover) oder vor weniger als 1 s aktiv war,
    zählen neue Finger-/Handberührungen nicht (kein Scrollen, kein Antippen). Liegt die Hand schon vor dem Stift auf,
    bleibt die Ansicht beim Aufsetzen des Stifts stehen (kein Zurückspringen, damit der Strich dort landet, wo man hinzielt).
    Zusätzlich (9.12.2026) wird der Handballen auch VOR dem Stift erkannt:
    - großflächige Berührung (Handballen, Handkante) scrollt nie; in der Schreibphase (Stift vor < 4 s benutzt) gilt eine kleinere Grenze
-   - in der Schreibphase scrollt eine Berührung nur, wenn sie zügig losgewischt wird; eine Hand, die erst aufliegt und dann rutscht, scrollt nicht
+   - in der Schreibphase scrollt eine Berührung sofort nur, wenn sie zügig losgewischt wird
+   Zweifelsfälle (22.12.2026) werden nicht mehr verworfen, sondern festgehalten: kleine Rutscher der Hand bewegen nichts,
+   ab HOLD_PX Weg ist es ein Finger, und die Seite folgt ihm (per Skript, mit Ausrollen). Vorher war der Finger
+   bis zum Abheben tot, wenn er kurz nach dem Schreiben oder langsam aufgesetzt wurde.
    Wird eine Berührung als Handballen erkannt, springt die Ansicht an die Stelle zurück, an der die Berührung begann,
    und bleibt dort, bis die Hand abgehoben ist. Normales Finger-Wischen scrollt weiter nativ mit Schwung. */
-var PALM=1000,WRITE=4000,PALM_R=40,PALM_RW=30,PALM_SLOW=250,PALM_MOVE=8;
+var PALM=1000,WRITE=4000,PALM_R=40,PALM_RW=30,PALM_SLOW=250,PALM_MOVE=8,HOLD_PX=24,HOLD_T=400;
 var penT=-1e9,penOn=0,palmN=0,palmLock=null,palmG=0,palmUntil=0,tk={},gStart=null;
 /* Stift gilt als aufliegend, bis pointerup kommt; geht das verloren (z. B. App-Wechsel), nach 5 s ohne Stift-Ereignis zurücksetzen */
 function penIsOn(){if(penOn&&performance.now()-penT>5000)penOn=0;return penOn}
@@ -1106,44 +1141,70 @@ function onTool(el){if(!el||!el.closest)return false;if(el.closest('#pz-ruler,#p
  return [selH,selBar,pasteBar,edBox,edOpt].some(function(x){return x.contains(el)})}
 function palmTouches(){return palmN}
 function writing(){return performance.now()-penT<WRITE}
-function palmR(){return writing()?PALM_RW:PALM_R}
+/* Echte Fingergröße lernen (Berührungen auf der Leiste und bei ausgeschaltetem Stift): wie groß Safari einen Finger meldet,
+   hängt von Gerät und Hand ab. Die Grenze für „Hand“ liegt immer deutlich darüber. */
+var fingR=[];try{fingR=JSON.parse(localStorage.getItem('pz1:finger')||'[]').filter(function(v){return typeof v==='number'}).slice(-12)}catch(e){fingR=[]}
+function fingAdd(t){var r=Math.max(t.radiusX||0,t.radiusY||0);if(r>2&&r<50){fingR.push(Math.round(r*10)/10);if(fingR.length>12)fingR.shift();palmR.f=0;
+ clearTimeout(fingAdd.t);fingAdd.t=setTimeout(function(){try{localStorage.setItem('pz1:finger',JSON.stringify(fingR))}catch(e){}},1500)}}
+function palmR(){if(!palmR.f){var l=fingR.slice().sort(function(a,b){return a-b});palmR.f=l.length>=3?Math.min(65,1.4*l[Math.floor(l.length*0.75)]):1}
+ return Math.max(writing()?PALM_RW:PALM_R,palmR.f)}
+/* Ist das ein Finger, der schieben will? d = Weg in px, dt = Dauer in ms, doubt = Stift war beim Aufsetzen gerade erst weg */
+function swipe(d,dt,doubt){if(doubt)return d>=HOLD_PX&&(dt<=HOLD_T||!palm());return d>=PALM_MOVE&&(dt<=PALM_SLOW||d>=HOLD_PX)}
+function heldTouch(){for(var i in tk)if(tk[i].js)return true;return false}
+/* sofort springen: Seiten mit scroll-behavior:smooth würden sonst gegen den Finger anrollen */
+function jump(x,y){scrollTo({left:x,top:y,behavior:'instant'})}
+var glR=0;function glideStop(){cancelAnimationFrame(glR);glR=0}
+function glide(vx,vy){glideStop();var l=performance.now(),x=scrollX,y=scrollY;(function f(){glR=requestAnimationFrame(function(){var n=performance.now(),dt=Math.min(40,n-l),k=Math.pow(0.998,dt);l=n;
+ x-=vx*dt;y-=vy*dt;vx*=k;vy*=k;jump(x,y);if(Math.hypot(vx,vy)>0.03&&Math.abs(scrollY-y)+Math.abs(scrollX-x)<3)f();else glR=0})})()}
 function bigT(t){return Math.max(t.radiusX||0,t.radiusY||0)>=palmR()}
 function bigP(e){return Math.max(e.width||0,e.height||0)>=2*palmR()}
-function lifting(){return (act&&act.touch&&(act.lift||act.menu))||ttL.lift||btL.lift}
+function lifting(){return (act&&act.touch&&(act.lift||act.menu))||TP.L.lift||BP.L.lift}
 function dropTouches(){
- Object.keys(tt).forEach(function(k){delete tt[k]});Object.keys(bt).forEach(function(k){delete bt[k]});lpCancel(ttL);lpCancel(btL);
+ TP.reset();BP.reset();
  Object.keys(rg).forEach(function(k){if(/^\d+$/.test(k))delete rg[k]});rg.two=null;Object.keys(gg).forEach(function(k){if(/^\d+$/.test(k))delete gg[k]});gg.two=null;
- if(act&&act.touch){lpCancel(act);act=null}}
-function markPalm(back){if(palmG)return;palmG=1;dropTouches();
+ if(act&&act.touch)finishAct()}
+function markPalm(back){if(palmG)return;palmG=1;glideStop();dropTouches();
  if(st.tafel||st.blatt)return;
- if(back&&gStart){palmLock=gStart.slice();if(scrollX!==gStart[0]||scrollY!==gStart[1])scrollTo(gStart[0],gStart[1])}
+ if(back&&gStart){palmLock=gStart.slice();if(scrollX!==gStart[0]||scrollY!==gStart[1])jump(gStart[0],gStart[1])}
  else if(!palmLock)palmLock=[scrollX,scrollY]}
 /* über Touch-Events zählen: beim nativen Scrollen bricht iOS die Pointer-Events der Hand ab, die Touch-Events laufen weiter */
 function palmCount(e){var n=0;for(var i=0;i<e.touches.length;i++)if(e.touches[i].touchType!=='stylus')n++;return n}
-addEventListener('touchstart',function(e){var before=palmN,fresh=0;palmN=palmCount(e);
+addEventListener('touchstart',function(e){glideStop();var before=palmN,fresh=0;palmN=palmCount(e);
  for(var j=0;j<e.changedTouches.length;j++)if(e.changedTouches[j].touchType!=='stylus')fresh++;
  /* iOS hat ein Touch-Ende verschluckt (z. B. Systemgeste): alte Hand-Sperre auflösen, sonst bleibt das Scrollen blockiert */
  if(before&&palmN===fresh){before=0;palmG=0;palmLock=null;tk={}}
  if(!before){gStart=[scrollX,scrollY];palmUntil=0}
  var now=performance.now();
  for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(t.touchType==='stylus')continue;
-  tk[t.identifier]={x:t.clientX,y:t.clientY,t:now,ok:onTool(t.target)?1:0};
-  if(st.mode!=='off'&&!lifting()&&bigT(t))markPalm(true)}},{capture:true,passive:true});
-addEventListener('touchmove',function(e){if(st.mode==='off'||palmG)return;var now=performance.now();
- for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i],k=tk[t.identifier];if(t.touchType==='stylus'||!k||k.ok)continue;
-  if(lifting()){k.ok=1;continue}
-  if(bigT(t)){markPalm(true);return}
-  if(Math.abs(t.clientX-k.x)+Math.abs(t.clientY-k.y)>=PALM_MOVE){
-   if(writing()&&now-k.t>PALM_SLOW){markPalm(true);return}
-   k.ok=1}}},{capture:true,passive:true});
-function palmEnd(e){palmN=palmCount(e);for(var i=0;i<e.changedTouches.length;i++)delete tk[e.changedTouches[i].identifier];
+  var tool=onTool(t.target);
+  tk[t.identifier]={x:t.clientX,y:t.clientY,t:now,ok:tool?1:0,
+   /* js: die Ebene sperrt gleich das native Scrollen, ein Finger wird dann per Skript bewegt; dead: Hand neben dem schreibenden Stift */
+   js:!tool&&st.mode!=='off'&&layer.contains(t.target)&&palm()?1:0,doubt:palm(),dead:penIsOn()?1:0};
+  if(e.touches.length===1&&!palm()&&(st.mode==='off'||(t.target.closest&&t.target.closest('#pz-bar'))))fingAdd(t);
+  if(st.mode!=='off'&&!tool&&!lifting()&&bigT(t))markPalm(true)}},{capture:true,passive:true});
+addEventListener('touchmove',function(e){if(st.mode==='off'||palmG)return;var now=performance.now(),pen=penIsOn();
+ for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i],k=tk[t.identifier];if(t.touchType==='stylus'||!k)continue;
+  if(pen)k.dead=1;if(k.dead||(k.ok&&!k.js))continue;
+  if(lifting()){k.ok=1;k.js=0;continue}
+  if(!k.ok){
+   if(bigT(t)){markPalm(true);return}
+   if(st.tafel||st.blatt)continue; /* dort entscheidet panZoom() */
+   var d=Math.hypot(t.clientX-k.x,t.clientY-k.y);if(d<PALM_MOVE)continue;
+   if(!k.js){if(!writing()||now-k.t<=PALM_SLOW||!e.cancelable){k.ok=1;continue}k.js=1}
+   if(palmN>1||!swipe(d,now-k.t,k.doubt))continue;
+   k.ok=1;palmLock=null;k.bx=scrollX+t.clientX;k.by=scrollY+t.clientY;k.lx=t.clientX;k.ly=t.clientY;k.lt=now;k.vx=k.vy=0;continue}
+  var dt=Math.max(1,now-k.lt);k.vx+=((t.clientX-k.lx)/dt-k.vx)*0.4;k.vy+=((t.clientY-k.ly)/dt-k.vy)*0.4;k.lx=t.clientX;k.ly=t.clientY;k.lt=now;
+  jump(k.bx-t.clientX,k.by-t.clientY)}},{capture:true,passive:true});
+function palmEnd(e){palmN=palmCount(e);for(var i=0;i<e.changedTouches.length;i++){var id=e.changedTouches[i].identifier,k=tk[id];delete tk[id];
+  if(e.type==='touchend'&&k&&k.js&&k.ok&&!k.dead&&!palmG&&performance.now()-k.lt<80&&Math.hypot(k.vx,k.vy)>0.15)glide(k.vx,k.vy)}
  if(!palmN){if(palmG&&palmLock)palmUntil=performance.now()+600;else palmLock=null;palmG=0;tk={}}}
 addEventListener('touchend',palmEnd,{capture:true,passive:true});
 /* App- oder Tab-Wechsel mitten in einer Berührung: kein Ende kommt an, darum alles zurücksetzen */
-document.addEventListener('visibilitychange',function(){if(!document.hidden)return;penOn=0;palmG=0;palmN=0;palmLock=null;palmUntil=0;tk={};dropTouches();
- if(act&&!act.touch){clearTimeout(act.holdT);lassoEnd();if(!act.poly&&!act.drag)commit(act)}act=null});addEventListener('touchcancel',palmEnd,{capture:true,passive:true});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)return;penOn=0;palmG=0;palmN=0;palmLock=null;palmUntil=0;tk={};glideStop();dropTouches();finishAct();flush()});addEventListener('touchcancel',palmEnd,{capture:true,passive:true});
 addEventListener('pointerdown',function(e){
- if(e.pointerType!=='pen')return;penT=performance.now();penOn=1;
+ /* erster Finger einer neuen Berührung: Reste einer verlorenen alten Berührung wegräumen (sonst zählt sie als zweiter Finger) */
+ if(e.pointerType==='touch'&&e.isPrimary)dropTouches();
+ if(e.pointerType!=='pen')return;glideStop();penT=performance.now();penOn=1;
  if(!palmTouches()||st.mode==='off'||e.target.closest&&e.target.closest('#pz-bar,#pz-timer'))return;
  /* Hand lag schon auf: Ansicht festhalten und die Hand ab jetzt ignorieren */
  markPalm(false)},true);
@@ -1151,16 +1212,17 @@ addEventListener('pointermove',function(e){if(e.pointerType==='pen')penT=perform
 function palmUp(e){if(e.pointerType==='pen'){penT=performance.now();penOn=0;if(!palmG)palmLock=null}}
 addEventListener('pointerup',palmUp,true);addEventListener('pointercancel',palmUp,true);
 /* schon laufendes Scrollen der aufliegenden Hand festhalten (auch kurz nach dem Abheben, gegen den Schwung) */
+addEventListener('wheel',glideStop,{passive:true});
 addEventListener('scroll',function(){if(!palmLock)return;
  if(!penIsOn()&&!palmG&&performance.now()>palmUntil){palmLock=null;return}
- if(scrollX!==palmLock[0]||scrollY!==palmLock[1])scrollTo(palmLock[0],palmLock[1])},{passive:true});
+ if(scrollX!==palmLock[0]||scrollY!==palmLock[1])jump(palmLock[0],palmLock[1])},{passive:true});
 
 /* ---------- Präsentationsmodus ---------- */
 var fsDoc=document.documentElement,usedFs=false;
 function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
 /* tatsächlich sichtbare Höhe (iPad-Web-App, Safari-Leisten) statt 100vh */
 /* beim Zoomen mit zwei Fingern nicht nachführen, sonst schrumpft das Blatt gegen den Zoom */
-function setVH(){var vv=window.visualViewport;if(vv&&vv.scale>1.02)return;var h=vv?vv.height:innerHeight;document.documentElement.style.setProperty('--pz-vh',h+'px')}
+function setVH(){var vv=window.visualViewport;if(vv&&vv.scale>1.02)return;var h=vv?vv.height:innerHeight;if(setVH.h===h)return;setVH.h=h;document.documentElement.style.setProperty('--pz-vh',h+'px')}
 addEventListener('resize',setVH);if(window.visualViewport)visualViewport.addEventListener('resize',setVH);setVH();
 function setPres(on){if(on===st.pres)return;st.pres=on;document.body.classList.toggle('pz-pres',on);setVH();
  if(on&&!document.getElementById('pz-back')){var bk=document.querySelector('a.back');if(bk){var a=document.createElement('a');a.id='pz-back';a.href=bk.getAttribute('href');a.textContent=bk.textContent.trim()||'← Zurück';document.body.appendChild(a)}}
@@ -1219,15 +1281,15 @@ function sync(){
  var cc=document.getElementById('pz-ccustom');if(cc)cc.value=mk_?MARK[st.color]:COLORS[st.color][0];
  var pv=document.getElementById('pz-wprev');pv.style.height=w+'px';pv.style.background=mk_?MARK[st.color]:COLORS[st.color][0];pv.style.opacity=mk_?.6:1;
  layer.className=st.mode==='off'||ovHost()?'':'on'+(st.mode==='laser'?' laser':st.mode==='lasso'?' lasso':'');
- tafel.className=blatt.className=st.mode==='laser'?'laser':st.mode==='lasso'?'lasso':'';
+ [tafel,blatt].forEach(function(el){el.classList.toggle('laser',st.mode==='laser');el.classList.toggle('lasso',st.mode==='lasso')});
  fab.innerHTML=st.mode==='sticker'&&st.stk.indexOf('svg:')===0?'<img src="'+xmUrl(st.stk.slice(4))+'" alt="" style="width:32px;height:32px">':st.mode==='sticker'?'<span style="font-size:26px;line-height:1;font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">'+(BADGES.indexOf(st.stk)>=0?'🏷️':st.stk)+'</span>':big(I[st.mode==='off'?'pen':st.mode]||I.pen,28);
  fab.style.boxShadow=st.mode==='off'?'':'0 0 0 4px '+(st.mode==='laser'?'#ff2a2a':st.mode==='mark'?MARK[st.color]:inkMode()?COLORS[st.color][0]:'#6D3FE8')+',0 8px 22px -8px rgba(20,30,90,.6)';
  if(st.mode!=='laser'){dot=null;kick()}}
 /* Leiste eingeklappt lassen, wenn man sie selbst eingeklappt hat; das Werkzeug bleibt dabei aktiv */
 var userCollapsed=false;
 function openPanel(force){if(userCollapsed&&!force)return;panel.hidden=false;fab.setAttribute('aria-expanded','true')}
-function setMode(m){if(ed)edCommit();if(m!=='lasso')clearSel();hidePaste();st.mode=m;act=null;if(m!=='off')openPanel();sync()}
-function setTafel(on){if(ed)edCommit();clearSel();if(on&&st.blatt)closeBlatt();setTimeout(gScale,0);st.tafel=on;tafel.hidden=!on;if(on&&st.mode!=='laser'&&st.mode!=='mark')st.mode='pen';act=null;if(on)openPanel();sync()}
+function setMode(m){finishAct();if(ed)edCommit();if(m!=='lasso')clearSel();hidePaste();st.mode=m;if(m!=='off')openPanel();sync()}
+function setTafel(on){finishAct();TP.reset();if(ed)edCommit();clearSel();if(on&&st.blatt)closeBlatt();setTimeout(gScale,0);st.tafel=on;tafel.hidden=!on;if(on&&st.mode!=='laser'&&st.mode!=='mark')st.mode='pen';if(on)openPanel();sync()}
 function pickColor(i){st.color=i;saveSettings();if(ed)ta.style.color=COLORS[i][0];if(sel){recolorSel();sync();return}if(!inkMode()&&st.mode!=='text'&&st.mode!=='sticker')setMode('pen');else sync()}
 function toggleW(on){if(on)closePops('w');wpop.hidden=!on;document.getElementById('pz-wbtn').setAttribute('aria-expanded',on)}
 function togglePop(id,btn,on){if(on)closePops(id);var p=document.getElementById(id);p.hidden=!on;document.getElementById(btn).setAttribute('aria-expanded',on)}
@@ -1302,7 +1364,7 @@ tmEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
  if(a==='x')setTimerOpen(false);else if(a==='go')tmGo();else if(a==='+')tmAdd(60000);else if(a==='-')tmAdd(-60000);else tmSet(+a*60000)});
 /* verschieben: überall auf dem Fenster außer auf den Knöpfen; aufgelegte Hand zählt nicht, solange der Stift schreibt */
 var tmg=null;
-tmEl.addEventListener('pointerdown',function(e){e.stopPropagation();if(e.target.closest('button'))return;if(e.pointerType==='touch'&&palm())return;
+tmEl.addEventListener('pointerdown',function(e){e.stopPropagation();if(e.target.closest('button'))return;if(handOff(e))return;
  e.preventDefault();try{tmEl.setPointerCapture(e.pointerId)}catch(_){}tmg={id:e.pointerId,dx:e.clientX-TM.x,dy:e.clientY-TM.y}});
 tmEl.addEventListener('pointermove',function(e){if(!tmg||tmg.id!==e.pointerId)return;e.preventDefault();TM.x=e.clientX-tmg.dx;TM.y=e.clientY-tmg.dy;tmPlace()});
 function tmEnd(e){if(tmg&&tmg.id===e.pointerId){tmg=null;tmSave()}}
