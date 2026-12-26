@@ -91,6 +91,8 @@
   body.q-voll{overflow:hidden}
   body.q-voll #quiz{position:fixed;inset:0;z-index:40;border-radius:0!important;margin:0;padding:3vh 5vw!important;overflow:auto;align-content:space-evenly}
 }
+@font-face{font-family:Nunito;src:url(Nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Overpass;src:url(Overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Caveat;src:url(Caveat.ttf) format("truetype");font-weight:400 700;font-display:block}
 @keyframes frage{to{transform:scale(1.45)}}
 @keyframes nein{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
