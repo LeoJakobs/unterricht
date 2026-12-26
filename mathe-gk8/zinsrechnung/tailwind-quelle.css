@@ -1,0 +1,96 @@
+/* Quelle für tailwind.css. Neu bauen: npx @tailwindcss/cli -i input.css -o tailwind.css
+   Farbwelt: Schullogo. --f ist die Farbe des gerade offenen Themas. */
+@import "tailwindcss" source(none);
+@source "../zins8/index.html";
+@source "../zins8/training.js";
+@theme{
+  --font-sans:Nunito,ui-rounded,system-ui,sans-serif;
+  --color-bg:light-dark(#EFF7F7,#0D1B21);
+  --color-card:light-dark(#FFFFFF,#152A33);
+  --color-ink:light-dark(#123746,#E6F0F2);
+  --color-mut:light-dark(#4D6572,#A3BAC3);
+  --color-line:light-dark(#D3E3E7,#2A4A56);
+  --color-tief:#123746;
+  --color-petrol:#17607E;
+  --color-tuerkis:#7AC9C8;
+  --color-orange:#F26522;
+  --color-gelb:#F7D651;
+  --color-kapital:#C8202F;
+  --color-zinsen:#1F6FB8;
+  --color-satz:#3B7F26;
+  --breakpoint-xs:34rem;
+}
+@layer base{
+  :root{color-scheme:light dark}
+  :root[data-theme=light]{color-scheme:light}
+  :root[data-theme=dark]{color-scheme:dark}
+  body{@apply bg-bg text-ink font-sans text-[17px] font-semibold overflow-x-clip}
+  button,a{@apply cursor-pointer}
+  :focus-visible{outline:3px solid var(--color-petrol);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+}
+@layer components{
+  /* griffige Knöpfe: dicke Unterkante, geben beim Tippen nach */
+  .knopf{@apply inline-flex items-center justify-center gap-2 min-h-13 px-5 rounded-2xl border-2 border-b-[5px] border-line bg-card text-ink font-extrabold text-[17px] whitespace-nowrap transition-transform active:translate-y-0.5 disabled:opacity-45 disabled:cursor-default}
+  .knopf-haupt{@apply bg-orange border-orange text-[#1B0D04] font-black;border-bottom-color:#B9430F}
+  .karte{@apply bg-card rounded-3xl border-2 border-line shadow-[0_18px_40px_-24px_rgb(18_55_70/.5)]}
+  /* Bereichsleiste */
+  #tabs a{@apply flex items-center justify-center gap-2 min-h-12 px-4 rounded-xl font-extrabold text-base text-tief no-underline transition-colors hover:bg-tief/8}
+  #tabs a[aria-current=page]{@apply bg-tief text-white}
+  #tabs svg{@apply size-5 flex-none}
+  @media(max-width:47.99rem){#tabs a{@apply flex-col gap-0.5 px-1 py-1.5 text-[13px]}}
+  /* Tafel */
+  .paper{@apply bg-[#fdfdfa] rounded-3xl overflow-hidden border-2 border-line shadow-[0_18px_40px_-24px_rgb(18_55_70/.5)]}
+  .paper>svg{@apply block w-full h-auto}
+  #anim{max-width:max(320px,min(100%,calc((100dvh - 200px)*1.5625)));margin-inline:auto}
+  #scnbtns button{@apply grid place-items-center w-9 h-12}
+  #scnbtns i{@apply block size-3.5 rounded-full border-[3px] border-ink transition-all}
+  #scnbtns [aria-pressed=true] i{@apply w-7;background:var(--f);border-color:var(--color-ink)}
+  .frage{animation:frage 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  /* Aufgaben-Folie */
+  .lp-bar{justify-content:flex-end!important}
+  /* Arbeitsblätter */
+  .sheets{@apply grid md:grid-cols-2 gap-5 mb-10}
+  .sheetwrap{@apply relative bg-white border border-line rounded-lg overflow-hidden shadow-[0_18px_40px_-24px_rgb(18_55_70/.5)];aspect-ratio:794/1123}
+  .sheetwrap img{@apply absolute inset-0 size-full block}
+  /* Training */
+  #tr-stufen button{@apply min-h-12 px-5 rounded-full border-2 border-line bg-card text-ink font-extrabold text-base transition-colors}
+  #tr-stufen button[aria-pressed=true]{background:var(--f);@apply text-tief border-tief}
+  .tr-text{@apply text-[clamp(21px,2.6vw,29px)] leading-snug font-extrabold max-w-[34em] mb-4}
+  .tr-frage{@apply mt-3 text-mut font-bold}
+  .tr-schritt{@apply grid grid-cols-[2.25rem_1fr] gap-3 items-start}
+  .tr-schritt>span{@apply grid place-items-center size-9 rounded-full font-black text-lg text-tief;background:var(--f)}
+  .tr-schritt p{@apply my-1}
+  .tr-schritt u{@apply no-underline text-mut}
+  .tr-schritt.tipp{@apply grid-cols-1 rounded-2xl px-4 py-3 bg-[light-dark(#FFF3C4,#3A3312)]}
+  .tr-ant{@apply rounded-2xl px-4 py-3 font-black text-[22px] bg-[light-dark(#E3F3DA,#1F3A22)]}
+  .k{color:light-dark(#C8202F,#FF8A93)}.z{color:light-dark(#1F6FB8,#7DB9F0)}.p{color:light-dark(#377C23,#93D47C)}
+  .br{@apply inline-flex flex-col align-middle text-center leading-tight mx-[.15em]}
+  .br>span{@apply px-[.3em]}.br>span+span{border-top:2px solid currentColor}
+  .ds{@apply flex items-stretch max-w-[460px] tabular-nums}
+  .ds table{@apply flex-1 table-fixed border-separate border-spacing-0 border-2 border-line rounded-2xl overflow-hidden}
+  .ds th,.ds td{@apply h-12 px-1.5 text-center border-line}
+  .ds tr>*+*{@apply border-l-2}.ds td{@apply border-t-2}
+  .ds th{@apply font-extrabold;background:color-mix(in srgb,var(--f) 38%,var(--color-card))}
+  .ops{@apply flex flex-col justify-center w-[74px] flex-none pt-12}
+  .ops i{@apply not-italic font-extrabold text-[17px] h-12 flex items-center gap-1 whitespace-nowrap}
+  .ops.l i{@apply justify-end pr-1.5}.ops.r i{@apply pl-1.5}
+  .ops.l i::after,.ops.r i::before{content:"↓";color:var(--color-mut)}
+  .luecke{@apply text-mut}
+  /* Quiz */
+  .q-satz mark{@apply bg-gelb text-tief rounded-[.25em] px-[.22em] py-[.02em] whitespace-nowrap}
+  .q-satz mark.an{@apply text-white}
+  .q-satz mark.K,#q-knoepfe [data-w=K]{@apply bg-kapital}
+  .q-satz mark.Z,#q-knoepfe [data-w=Z]{@apply bg-zinsen}
+  .q-satz mark.P,#q-knoepfe [data-w=P]{@apply bg-satz}
+  #q-knoepfe button{@apply rounded-3xl border-[3px] border-b-8 border-white/90 text-white font-black leading-none p-1.5 text-[clamp(17px,3.2vw,44px)] min-h-[clamp(88px,13vw,176px)] transition-transform active:translate-y-1}
+  #q-knoepfe small{@apply block text-[.6em] font-bold mt-[.35em]}
+  #q-knoepfe button:disabled{@apply opacity-30 cursor-default}
+  #q-knoepfe button.ja{@apply opacity-100;outline:6px solid var(--color-gelb);outline-offset:3px}
+  #q-knoepfe button.nein{animation:nein .35s}
+  body.q-voll{overflow:hidden}
+  body.q-voll #quiz{position:fixed;inset:0;z-index:40;border-radius:0!important;margin:0;padding:3vh 5vw!important;overflow:auto;align-content:space-evenly}
+}
+@font-face{font-family:Caveat;src:url(Caveat.ttf) format("truetype");font-weight:400 700;font-display:block}
+@keyframes frage{to{transform:scale(1.45)}}
+@keyframes nein{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
